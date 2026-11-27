@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#07182e">
   <link rel="icon" href="data:,">
-  <title>GoBuilder ERP | Software de gestión para constructoras</title>
+  <title>GoBuilder ERP (borrador v2) | Software de gestión para constructoras</title>
   <meta name="description" content="Gestiona obras, presupuestos, costes y documentación con GoBuilder ERP. Un software diseñado para mejorar el control de tus proyectos de construcción.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
@@ -13,11 +14,14 @@
   <meta property="og:title" content="GoBuilder ERP | Software de gestión para constructoras">
   <meta property="og:description" content="Gestiona obras, presupuestos, costes y documentación con GoBuilder ERP. Un software diseñado para mejorar el control de tus proyectos de construcción.">
   <!-- TODO: añadir canonical, og:url e imagen social cuando se confirme el dominio de GO NET. -->
-  <link rel="stylesheet" href="../assets/css/styles.css?v=5">
+  <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/css/styles.css?v=6">
   <link rel="stylesheet" href="../assets/css/brand.css?v=10">
+  <link rel="stylesheet" href="../assets/css/gobuilder-v2.css?v=16">
   <script src="../assets/js/script.js?v=4" defer></script>
+  <script src="../assets/js/gobuilder-v2-process.js?v=3" defer></script>
+  <script src="../assets/js/gobuilder-v2-cta.js?v=5" defer></script>
 </head>
-<body>
+<body class="gobuilder-v2">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
@@ -61,7 +65,7 @@
           <p class="hero-note">Menos tareas manuales, información más clara y mayor control sobre cada proyecto.</p>
         </div>
         <div class="hero-product">
-          <div class="hero-photo"><img src="../assets/img/hero.webp" width="1672" height="941" alt="Profesional con casco y móvil supervisando una obra en construcción" fetchpriority="high" decoding="async"></div>
+          <div class="hero-photo"><img src="../assets/img/hero.webp" width="1672" height="941" alt="Profesional con casco y móvil supervisando una obra en construcción" fetchpriority="high"></div>
           <div class="hero-overview" aria-labelledby="overview-title">
             <div class="overview-top"><span>GoBuilder ERP</span><svg class="icon" aria-hidden="true"><use href="#icon-northeast"/></svg></div>
             <h2 id="overview-title" class="overview-title">Tu obra,<br>bajo control.</h2>
@@ -115,24 +119,117 @@
 
     <section id="gobuilder" class="section product-section" aria-labelledby="product-title">
       <div class="container product-grid">
-        <figure class="product-placeholder" aria-labelledby="product-caption">
-          <!-- TODO: reemplazar por captura real GoBuilder -->
-          <div class="placeholder-header"><span>GO NET / GOBUILDER ERP</span><svg class="icon" aria-hidden="true"><use href="#icon-northeast"/></svg></div>
-          <div class="placeholder-content"><svg class="placeholder-icon icon" aria-hidden="true"><use href="#icon-image"/></svg><span class="placeholder-product-name">GoBuilder<span>ERP</span></span><p>Gestión financiera, operativa<br>y documental.</p></div>
-          <figcaption id="product-caption">Espacio reservado para una captura real de GoBuilder ERP.</figcaption>
-        </figure>
+        <figure class="product-shot"><img src="../assets/img/Porta%CC%81til_con_panel_GO_Builder.webp" width="1448" height="1086" loading="lazy" alt="Portátil mostrando el panel de control de GoBuilder ERP con resumen de facturación, cobros y pagos, y gráficos de ventas y proveedores"></figure>
         <div class="product-copy"><p class="eyebrow">Conoce GoBuilder ERP</p><h2 id="product-title">Del presupuesto al cierre de obra, sin perder el control.</h2><p>GoBuilder ERP está diseñado para reunir la información económica, operativa y documental de tus proyectos de construcción. Consulta cómo avanza cada obra, revisa los costes y trabaja con los datos que necesitas para gestionar el día a día.</p><p class="product-conclusion">Un entorno de trabajo más organizado. Una visión más completa de tus proyectos.</p><a class="button button-dark" href="./">Conocer GoBuilder ERP <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></div>
       </div>
     </section>
 
     <section id="como-funciona" class="section process-section" aria-labelledby="process-title">
       <div class="container">
-        <div class="section-heading"><p class="eyebrow">Tu proyecto, paso a paso</p><h2 id="process-title">Cada etapa de tu obra, conectada.</h2><p>Una explicación conceptual del recorrido habitual de un proyecto en GoBuilder, sin simular operaciones en tiempo real.</p></div>
-        <ol class="process-grid">
-          <li><span class="step-number" aria-hidden="true">01</span><h3>Prepara tus presupuestos</h3><p>Calcula los costes previstos, prepara ofertas y organiza la información inicial del proyecto.</p></li>
-          <li><span class="step-number" aria-hidden="true">02</span><h3>Planifica el trabajo</h3><p>Organiza recursos, materiales, compras y actividades para ejecutar la obra.</p></li>
-          <li><span class="step-number" aria-hidden="true">03</span><h3>Registra los avances</h3><p>Lleva el seguimiento de los trabajos realizados, las horas empleadas y los costes asociados.</p></li>
-          <li><span class="step-number" aria-hidden="true">04</span><h3>Analiza los resultados</h3><p>Compara lo previsto con lo ejecutado, revisa la rentabilidad y gestiona la facturación del proyecto.</p></li>
+        <div class="section-heading"><p class="eyebrow">Tu proyecto, paso a paso</p><h2 id="process-title">Cada etapa de tu obra, conectada.</h2><p>Del primer presupuesto al análisis final, cada fase se apoya en la información de la anterior.</p></div>
+        <ol class="pv-timeline" role="list">
+
+          <li class="pv-step pv-step--1">
+            <span class="pv-node" aria-hidden="true">01</span>
+            <div class="pv-text"><h3>Prepara tus presupuestos</h3><p>Calcula los costes previstos, prepara ofertas y organiza la información inicial del proyecto.</p></div>
+            <!-- Ilustración decorativa: sustituir por captura real de GoBuilder (paso 1) -->
+            <div class="pv-art" aria-hidden="true">
+              <div class="pv-tilt">
+                <div class="pv-card">
+                  <div class="pv-doc">
+                    <div class="pv-doc__head">
+                      <span class="pv-doc__logo"></span>
+                      <span class="pv-doc__lines"><span class="pv-sk" style="width:64%"></span><span class="pv-sk pv-sk--lt" style="width:40%"></span></span>
+                      <span class="pv-pill">Oferta · v2</span>
+                    </div>
+                    <div class="pv-doc__cols"><span class="pv-sk pv-sk--lt"></span><span class="pv-sk pv-sk--lt"></span><span class="pv-sk pv-sk--lt"></span></div>
+                    <div class="pv-row" style="--i:0;--w:86%"><span class="pv-sk"></span><span class="pv-sk"></span><span class="pv-sk"></span></div>
+                    <div class="pv-row" style="--i:1;--w:62%"><span class="pv-sk"></span><span class="pv-sk"></span><span class="pv-sk"></span></div>
+                    <div class="pv-row" style="--i:2;--w:94%"><span class="pv-sk"></span><span class="pv-sk"></span><span class="pv-sk"></span></div>
+                    <div class="pv-row" style="--i:3;--w:70%"><span class="pv-sk"></span><span class="pv-sk"></span><span class="pv-sk"></span></div>
+                    <div class="pv-row" style="--i:4;--w:80%"><span class="pv-sk"></span><span class="pv-sk"></span><span class="pv-sk"></span></div>
+                    <div class="pv-row pv-row--total" style="--i:5"><span class="pv-sk"></span><span class="pv-sk pv-sk--accent"></span></div>
+                  </div>
+                </div>
+                <span class="pv-chip"><span class="pv-chip__icon"><svg class="icon" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span>Aprobado</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="pv-step pv-step--2">
+            <span class="pv-node" aria-hidden="true">02</span>
+            <div class="pv-text"><h3>Planifica el trabajo</h3><p>Organiza recursos, materiales, compras y actividades para ejecutar la obra.</p></div>
+            <!-- Ilustración decorativa: sustituir por captura real de GoBuilder (paso 2) -->
+            <div class="pv-art" aria-hidden="true">
+              <div class="pv-tilt">
+                <div class="pv-card">
+                  <div class="pv-gantt">
+                    <div class="pv-g-head"><span class="pv-g-label pv-sk pv-sk--lt"></span><span class="pv-g-ticks"><span class="pv-sk pv-sk--lt"></span><span class="pv-sk pv-sk--lt"></span><span class="pv-sk pv-sk--lt"></span><span class="pv-sk pv-sk--lt"></span></span></div>
+                    <div class="pv-g-body">
+                      <span class="pv-g-cols"><span></span><span></span><span></span><span></span></span>
+                      <div class="pv-g-row" style="--i:0;--s:0%;--w:34%"><span class="pv-g-label pv-sk"></span><span class="pv-g-track"><span class="pv-g-bar"></span></span></div>
+                      <div class="pv-g-row" style="--i:1;--s:18%;--w:42%"><span class="pv-g-label pv-sk"></span><span class="pv-g-track"><span class="pv-g-bar pv-g-bar--soft"></span></span></div>
+                      <div class="pv-g-row" style="--i:2;--s:34%;--w:30%"><span class="pv-g-label pv-sk"></span><span class="pv-g-track"><span class="pv-g-bar"></span></span></div>
+                      <div class="pv-g-row" style="--i:3;--s:52%;--w:36%"><span class="pv-g-label pv-sk"></span><span class="pv-g-track"><span class="pv-g-bar pv-g-bar--soft"></span></span></div>
+                      <div class="pv-g-row" style="--i:4;--s:66%;--w:30%"><span class="pv-g-label pv-sk"></span><span class="pv-g-track"><span class="pv-g-bar"></span></span></div>
+                    </div>
+                  </div>
+                </div>
+                <span class="pv-chip"><span class="pv-chip__icon"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>En plazo</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="pv-step pv-step--3">
+            <span class="pv-node" aria-hidden="true">03</span>
+            <div class="pv-text"><h3>Registra los avances</h3><p>Lleva el seguimiento de los trabajos realizados, las horas empleadas y los costes asociados.</p></div>
+            <!-- Ilustración decorativa: sustituir por captura real de GoBuilder (paso 3) -->
+            <div class="pv-art" aria-hidden="true">
+              <div class="pv-tilt">
+                <div class="pv-card pv-card--phone">
+                  <div class="pv-phone">
+                    <span class="pv-phone__notch"></span>
+                    <p class="pv-phone__title">Parte de trabajo</p>
+                    <div class="pv-check pv-check--on" style="--i:0"><span class="pv-box"><svg viewBox="0 0 16 16"><path pathLength="1" d="m3.5 8.5 3 3 6-7"/></svg></span><span class="pv-sk" style="width:74%"></span></div>
+                    <div class="pv-check pv-check--on" style="--i:1"><span class="pv-box"><svg viewBox="0 0 16 16"><path pathLength="1" d="m3.5 8.5 3 3 6-7"/></svg></span><span class="pv-sk" style="width:58%"></span></div>
+                    <div class="pv-check pv-check--on" style="--i:2"><span class="pv-box"><svg viewBox="0 0 16 16"><path pathLength="1" d="m3.5 8.5 3 3 6-7"/></svg></span><span class="pv-sk" style="width:84%"></span></div>
+                    <div class="pv-check" style="--i:3"><span class="pv-box"><svg viewBox="0 0 16 16"><path pathLength="1" d="m3.5 8.5 3 3 6-7"/></svg></span><span class="pv-sk" style="width:50%"></span></div>
+                    <span class="pv-phone__btn"></span>
+                  </div>
+                </div>
+                <span class="pv-chip"><span class="pv-chip__icon"><svg class="icon" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span>Registrado</span>
+              </div>
+            </div>
+          </li>
+
+          <li class="pv-step pv-step--4">
+            <span class="pv-node" aria-hidden="true">04</span>
+            <div class="pv-text"><h3>Analiza los resultados</h3><p>Compara lo previsto con lo ejecutado, revisa la rentabilidad y gestiona la facturación del proyecto.</p></div>
+            <!-- Ilustración decorativa: sustituir por captura real de GoBuilder (paso 4) -->
+            <div class="pv-art" aria-hidden="true">
+              <div class="pv-tilt">
+                <div class="pv-card pv-card--chart">
+                  <svg class="pv-chart" viewBox="0 0 240 150" focusable="false">
+                    <rect x="14" y="12" width="8" height="8" rx="2" fill="#cfd9e4"/><rect x="27" y="14" width="34" height="4" rx="2" fill="#dfe6ee"/>
+                    <rect x="74" y="12" width="8" height="8" rx="2" fill="#00C5E8"/><rect x="87" y="14" width="34" height="4" rx="2" fill="#dfe6ee"/>
+                    <path d="M14 50h212M14 80h212M14 110h212" stroke="#e3eaf1" stroke-width="1"/>
+                    <path d="M14 130h212" stroke="#cfd9e4" stroke-width="1"/>
+                    <g class="pv-bars">
+                      <rect class="pv-bar pv-bar--a" style="--i:0" x="20" y="92" width="12" height="38" rx="2" fill="#cfd9e4"/><rect class="pv-bar pv-bar--b" style="--i:0" x="35" y="100" width="12" height="30" rx="2" fill="#00C5E8"/>
+                      <rect class="pv-bar pv-bar--a" style="--i:1" x="55" y="78" width="12" height="52" rx="2" fill="#cfd9e4"/><rect class="pv-bar pv-bar--b" style="--i:1" x="70" y="86" width="12" height="44" rx="2" fill="#00C5E8"/>
+                      <rect class="pv-bar pv-bar--a" style="--i:2" x="90" y="70" width="12" height="60" rx="2" fill="#cfd9e4"/><rect class="pv-bar pv-bar--b" style="--i:2" x="105" y="74" width="12" height="56" rx="2" fill="#00C5E8"/>
+                      <rect class="pv-bar pv-bar--a" style="--i:3" x="125" y="58" width="12" height="72" rx="2" fill="#cfd9e4"/><rect class="pv-bar pv-bar--b" style="--i:3" x="140" y="60" width="12" height="70" rx="2" fill="#00C5E8"/>
+                      <rect class="pv-bar pv-bar--a" style="--i:4" x="160" y="46" width="12" height="84" rx="2" fill="#cfd9e4"/><rect class="pv-bar pv-bar--b" style="--i:4" x="175" y="56" width="12" height="74" rx="2" fill="#00C5E8"/>
+                      <rect class="pv-bar pv-bar--a" style="--i:5" x="195" y="34" width="12" height="96" rx="2" fill="#cfd9e4"/><rect class="pv-bar pv-bar--b" style="--i:5" x="210" y="42" width="12" height="88" rx="2" fill="#00C5E8"/>
+                    </g>
+                    <path class="pv-line" pathLength="1" d="M33.5 84 L68.5 70 L103.5 62 L138.5 50 L173.5 38 L208.5 26" fill="none" stroke="#07182e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle class="pv-line-dot" cx="208.5" cy="26" r="3.5" fill="#07182e" stroke="#F4F6FC" stroke-width="1.5"/>
+                  </svg>
+                </div>
+                <span class="pv-chip"><span class="pv-chip__icon"><svg class="icon" viewBox="0 0 24 24"><path d="M4 3v17h17M8 15l4-5 4 2 5-7"/></svg></span>Previsto vs. ejecutado</span>
+              </div>
+            </div>
+          </li>
         </ol>
       </div>
     </section>
@@ -162,7 +259,15 @@
     </section>
 
     <section id="precios" class="section pricing-section" aria-labelledby="pricing-title">
-      <div class="container"><div class="pricing-panel"><div><p class="eyebrow">Encuentra tu solución</p><h2 id="pricing-title">Conoce las opciones disponibles para tu empresa.</h2><p>Consulta las alternativas comerciales de GO NET y descubre qué opción se adapta a las necesidades de tu equipo.</p></div><a class="button button-dark" href="../precios/">Consultar planes y precios <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></div></div>
+      <div class="container"><div class="pricing-panel">
+        <div class="pc-copy">
+          <p class="eyebrow">Encuentra tu solución</p>
+          <h2 id="pricing-title">Encuentra la forma de empezar con GoBuilder.</h2>
+          <p>Te contamos qué opciones encajan mejor con tu empresa y cómo ponerlo en marcha.</p>
+          <div class="pc-actions"><a class="button button-white" href="../precios/">Consultar planes y precios <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a><a class="text-link" href="../contacto/">Hablar con el equipo <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></div>
+        </div>
+        <figure class="pc-shot"><div class="pc-enter"><div class="pc-card"><span class="pc-plane" aria-hidden="true"></span><div class="pc-photo"><img src="../assets/img/obra_en_la_tablet.jpg" width="1086" height="1448" loading="lazy" alt="Jefe de obra consultando GoBuilder ERP en una tablet en la obra"><span class="pc-glare" aria-hidden="true"></span></div></div></div></figure>
+      </div></div>
     </section>
 
     <section id="preguntas-frecuentes" class="section faq-section" aria-labelledby="faq-title">

@@ -1,4 +1,12 @@
 /* GO NET: producto, tipografía y espacio. */
+/* Inter variable autoalojada (subconjunto latino, pesos 100–900). Sin peticiones externas. */
+@font-face {
+  font-family:Inter;
+  font-style:normal;
+  font-weight:100 900;
+  font-display:swap;
+  src:url("../fonts/inter-latin.woff2") format("woff2")
+}
 :root {
   --ink:#171e2b;
   --text:#59616d;

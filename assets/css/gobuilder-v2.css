@@ -1,0 +1,858 @@
+/* GoBuilder ERP - borrador v2 (gobuilder-erp/index-v2.html).
+   Las reglas de este borrador se añaden aquí, todas scoped bajo .gobuilder-v2,
+   sin tocar los CSS compartidos (styles.css, brand.css, home.css).
+   Usa la paleta original de brand.css. */
+
+/* Botón de contorno del hero ("Explorar funcionalidades"): en reposo se mantiene el estilo base
+   (borde 1px, peso 500, flecha 1,65). El engrosado ocurre SOLO en hover; el fondo NO cambia en
+   hover: sigue transparente como en reposo (se ve el fondo del hero), anulando el background: white
+   que brand.css aplica en .hero .text-link:hover. En hover texto, contorno y flecha usan #254CFF (contraste 5,90:1
+   sobre blanco, AA; verificar sobre el fondo real del hero); la flecha lo hereda por currentColor. Especificidad (0,4,0) > .hero .text-link:hover
+   de brand.css (0,3,0). El contorno de 1,5px es un borde real (border-width: 1.5px, sin box-shadow);
+   el padding se reduce .5px por lado (de 10px 24px a 9.5px 23.5px) para compensar el borde
+   extra y que el botón no cambie de tamaño ni mueva su contenido. */
+.gobuilder-v2 .hero .text-link:hover {
+  background: transparent;
+  color: #254CFF;
+  border-color: #254CFF;
+  border-width: 1.5px;
+  padding: 9.5px 23.5px;
+  box-shadow: none;
+  font-weight: 600;
+}
+.gobuilder-v2 .hero .text-link:hover .icon {
+  stroke-width: 1.5; /* la flecha hereda #254CFF por currentColor */
+}
+
+/* Botón principal del hero ("Conocer GoBuilder ERP"): el reposo se mantiene navy (brand.css).
+   Solo en hover pasa a #254CFF con texto blanco (contraste 5,90:1); hover a #254CFF pedido por el
+   usuario. Especificidad (0,4,0) > .button-blue:hover de brand.css (0,2,0). El círculo de la flecha
+   sigue blanco; solo la flecha pasa de navy a #254CFF en hover para integrarse con el nuevo fondo. */
+.gobuilder-v2 .hero .button-blue:hover {
+  background: #254CFF;
+  box-shadow: 0 10px 20px -12px rgba(37, 76, 255, .55);
+}
+/* Flecha del círculo: .icon usa stroke:currentColor, así que basta con cambiar color.
+   Especificidad (0,5,0) > .button .icon y .button-white .icon de brand.css (0,2,0). */
+.gobuilder-v2 .hero .button-blue:hover .icon {
+  color: #254CFF;
+}
+
+/* Checks del panel navy del hero ("Tu obra, bajo control"): los tres en cian #00C5E8, iguales
+   (brand.css los pone en sky #a9def5 y el último en #c9b6ee). Contraste sobre #07182e: 8,61:1.
+   Especificidad (0,4,1) > .overview-bullets li:last-child > .icon de brand.css (0,3,1). */
+.gobuilder-v2 .hero-overview .overview-bullets li > .icon {
+  color: #00C5E8;
+}
+
+/* Flecha ↗ de la cabecera del panel: cian #00C5E8 (8,61:1 sobre #07182e).
+   Especificidad (0,3,0) > .overview-top > .icon de brand.css (0,2,0). */
+.gobuilder-v2 .hero-overview .overview-top > .icon {
+  color: #00C5E8;
+}
+
+/* Texto "GoBuilder ERP" de la cabecera: brand.css lo hereda de .overview-top (sky #a9def5);
+   se fija en cian #00C5E8 (8,61:1 sobre #07182e). Especificidad (0,3,1) > .overview-top (0,1,0). */
+.gobuilder-v2 .hero-overview .overview-top > span {
+  color: #00C5E8;
+}
+
+/* Sección "Beneficios": las 4 tarjetas unificadas (brand.css da a la 1.ª navy, a la 2.ª azul claro
+   y a la 4.ª icono morado). Fondo #F4F6FC; h3 navy #07182e (16,48:1 sobre #F4F6FC) y p en
+   var(--text) #4b5e72 (6,18:1, AA). Icono #254CFF sobre círculo #D5DEFF: 4,42:1 (>= 3:1, válido
+   para gráficos/iconos). Especificidad (1,2,0)/(1,3,0)/(1,4,0) > .benefit-card:first-child .icon-box
+   y .benefit-card:nth-child(4) .icon-box de brand.css (0,3,0); sin !important. */
+.gobuilder-v2 #beneficios .benefit-card {
+  background: #F4F6FC;
+  color: #07182e;
+}
+.gobuilder-v2 #beneficios .benefit-card h3 {
+  color: #07182e;
+}
+.gobuilder-v2 #beneficios .benefit-card p {
+  color: var(--text);
+}
+.gobuilder-v2 #beneficios .benefit-card .icon-box {
+  background: #D5DEFF;
+  color: #254CFF;
+}
+.gobuilder-v2 #beneficios .benefit-card .icon-box .icon {
+  color: #254CFF;
+}
+/* Hover de tarjeta: solo el fondo pasa a #EEF1FF (texto, icono y círculo no cambian).
+   Especificidad (1,3,0) > .benefit-card:first-child / :nth-child(2) de brand.css (0,2,0); sin !important. */
+.gobuilder-v2 #beneficios .benefit-card:hover {
+  background: #EEF1FF;
+}
+
+/* Funcionalidades: la 2.ª tarjeta replica el aspecto de la 1.ª y la 3.ª (azul marino).
+   Valores = .feature-card base de brand.css; especificidad con id > .feature-card:nth-child(2) de brand.css; sin !important. */
+.gobuilder-v2 #funcionalidades .features-grid > .feature-card:nth-child(2) {
+  color: white;
+  background: #102b48;
+  border-color: #39526c;
+}
+.gobuilder-v2 #funcionalidades .features-grid > .feature-card:nth-child(2) .feature-card-top {
+  color: #a9def5;
+}
+.gobuilder-v2 #funcionalidades .features-grid > .feature-card:nth-child(2) .feature-card-top > span {
+  color: #b7cbe0;
+}
+.gobuilder-v2 #funcionalidades .features-grid > .feature-card:nth-child(2) .check-list {
+  border-color: #4e6681;
+}
+.gobuilder-v2 #funcionalidades .features-grid > .feature-card:nth-child(2) .check-list li {
+  color: #d6e3ef;
+}
+.gobuilder-v2 #funcionalidades .features-grid > .feature-card:nth-child(2) .check-list li::before {
+  border-color: #a9def5;
+}
+
+/* Funcionalidades: eyebrow "Un sistema, múltiples posibilidades" en blanco #FFFFFF y 14px
+   (brand.css: 12px / peso 500, color #b3dffd con .features-section .eyebrow). El punto ::before
+   lo sigue por currentColor; se sube de 5px a 6px para mantener la proporción con 14px.
+   Contraste del blanco sobre el navy #07182e de la sección: 17,81:1 (sobre #061A40: 17,08:1),
+   muy por encima del mínimo WCAG AA de 4,5:1.
+   Especificidad (1,2,0) > .features-section .eyebrow de brand.css (0,2,0); sin !important.
+   No se tocan line-height ni márgenes, para no desplazar el título. */
+.gobuilder-v2 #funcionalidades .section-heading > .eyebrow {
+  color: #fff;
+  font-size: 14px;
+}
+.gobuilder-v2 #funcionalidades .section-heading > .eyebrow::before {
+  width: 6px;
+  height: 6px;
+}
+
+/* Funcionalidades: numeración (01/02/03), iconos y checks de las 3 tarjetas en #254CFF.
+   Ratio de #254CFF sobre el fondo de tarjeta #102b48: 2,43:1. WCAG exige 3:1 para iconos y check
+   gráfico (NO se cumple) y 4,5:1 para el texto de los números (12px) (NO se cumple). Valor pedido
+   por el usuario; revisar si se quiere cumplir AA.
+   El icono usa stroke:currentColor, basta con color. El check es un ::before con border-color.
+   :nth-child(n) iguala la especificidad de las reglas de la 2.ª tarjeta de arriba (1,5,x); gana
+   por orden de aparición. Sin !important. */
+.gobuilder-v2 #funcionalidades .features-grid > .feature-card:nth-child(n) .feature-card-top > span {
+  color: #254CFF;
+}
+.gobuilder-v2 #funcionalidades .features-grid > .feature-card:nth-child(n) .feature-card-top > .icon {
+  color: #254CFF;
+}
+.gobuilder-v2 #funcionalidades .features-grid > .feature-card:nth-child(n) .check-list li::before {
+  border-color: #254CFF;
+}
+
+/* Captura real del panel de GoBuilder ERP (sustituye el espacio reservado de la sección producto).
+   Misma radio y fondo que el placeholder original; la imagen ocupa el ancho de la columna. */
+.gobuilder-v2 .product-shot { margin: 0; border-radius: 26px; overflow: hidden; background: #e9f2f8; }
+.gobuilder-v2 .product-shot img { display: block; width: 100%; height: auto; }
+
+/* Captura del panel: en escritorio la columna de la imagen es un 20 % más ancha
+   (proporción 3 : 2 frente a 1 : 1: 60 % y 40 %, con la imagen un 20 % más ancha). En móvil va apilada, sin cambios. */
+@media (min-width: 1024px) {
+  .gobuilder-v2 #gobuilder .product-grid { grid-template-columns: 3fr 2fr; }
+}
+
+/* Botón "Conocer GoBuilder ERP" de la sección de producto: mismo comportamiento que el del hero.
+   Reposo navy (brand.css); en hover fondo #254CFF con texto blanco y la flecha del círculo en #254CFF. */
+.gobuilder-v2 #gobuilder .button-dark:hover {
+  background: #254CFF;
+  box-shadow: 0 10px 20px -12px rgba(37, 76, 255, .55);
+}
+.gobuilder-v2 #gobuilder .button-dark:hover .icon {
+  color: #254CFF;
+}
+
+/* Línea lateral de la frase de cierre de la sección de producto: #254CFF (sobre blanco, 5,90:1). */
+.gobuilder-v2 #gobuilder .product-conclusion { border-left-color: #254CFF; }
+
+
+/* =====================================================================================
+   PROCESO · «Cada etapa de tu obra, conectada» (#como-funciona)
+   Timeline vertical en zigzag. Todo con prefijo .pv-* bajo .gobuilder-v2.
+   Enfoque progresivo: el estado base ES el estado final (sin JS, o con
+   prefers-reduced-motion, todo se ve completo y estático). Los estados "ocultos
+   antes de animar" solo existen bajo .pv-js (clase que añade el JS al <html>) y
+   dentro de @media (prefers-reduced-motion: no-preference).
+   Colores: 01 y 02 #254CFF · 03 #7437F5 · 04 #00C5E8. Sin degradados ni sombras fuertes.
+   ===================================================================================== */
+
+/* ---- 1. Contenedor, variables y raíl central --------------------------------------- */
+.gobuilder-v2 #como-funciona { overflow-x: clip; } /* los chips asoman fuera de la tarjeta: sin scroll horizontal */
+
+.gobuilder-v2 .pv-timeline {
+  --pv-node: 44px;                                  /* diámetro del nodo */
+  --pv-gap: 16px;                                   /* hueco nodo - contenido (móvil) */
+  --pv-art-h: 272px;                                /* alto fijo de la ilustración */
+  --pv-rail-x: calc(var(--pv-node) / 2);            /* posición horizontal del raíl */
+  --pv-rail-top: calc(var(--pv-node) / 2);          /* el raíl nace en el centro del 1.er nodo */
+  --pv-cover-top: var(--pv-node);                   /* tapa del raíl bajo el último nodo */
+  --pv-rail-track: #dfe6ee;
+  --pv-rail-fill: #254CFF;
+  --pv-bg: #fff;
+  position: relative;
+  isolation: isolate;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+/* Pista gris (::before) y relleno (::after). El relleno crece con --pv-progress (0..1),
+   que escribe el JS según el scroll; sin JS vale 1 (raíl lleno). */
+.gobuilder-v2 .pv-timeline::before,
+.gobuilder-v2 .pv-timeline::after {
+  content: "";
+  position: absolute;
+  top: var(--pv-rail-top);
+  bottom: 0;
+  left: calc(var(--pv-rail-x) - 1px);
+  width: 2px;
+  border-radius: 1px;
+  z-index: 0;
+}
+.gobuilder-v2 .pv-timeline::before { background: var(--pv-rail-track); }
+.gobuilder-v2 .pv-timeline::after {
+  background: var(--pv-rail-fill);
+  transform-origin: 50% 0;
+  transform: scaleY(var(--pv-progress, 1));
+}
+
+/* ---- 2. Paso (móvil primero: raíl a la izquierda, una columna) --------------------- */
+.gobuilder-v2 .pv-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--pv-node) minmax(0, 1fr);
+  column-gap: var(--pv-gap);
+  align-items: start;
+  margin: 0;
+  padding: 0;
+}
+.gobuilder-v2 .pv-step + .pv-step { margin-top: clamp(48px, 9vw, 72px); }
+.gobuilder-v2 .pv-step--1,
+.gobuilder-v2 .pv-step--2 { --pv-accent: #254CFF; --pv-on: #fff; }
+.gobuilder-v2 .pv-step--3 { --pv-accent: #7437F5; --pv-on: #fff; }
+.gobuilder-v2 .pv-step--4 { --pv-accent: #00C5E8; --pv-on: #07182e; }
+
+/* Tapa blanca: oculta el raíl por debajo del último nodo (paso 04) para que termine en él. */
+.gobuilder-v2 .pv-step:last-child::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: var(--pv-rail-x);
+  width: 8px;
+  margin-left: -4px;
+  top: var(--pv-cover-top);
+  bottom: 0;
+  background: var(--pv-bg);
+}
+
+/* ---- 3. Nodo numerado -------------------------------------------------------------- */
+.gobuilder-v2 .pv-node {
+  position: relative;
+  z-index: 2;
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--pv-node);
+  height: var(--pv-node);
+  border: 2px solid var(--pv-accent);
+  border-radius: 50%;
+  background: var(--pv-bg);
+  color: var(--pv-on);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.3px;
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+}
+/* Disco de relleno (círculo sólido del color del paso) */
+.gobuilder-v2 .pv-node::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--pv-accent);
+}
+/* Anillo del pulso (en reposo invisible) */
+.gobuilder-v2 .pv-node::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border: 2px solid var(--pv-accent);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+/* ---- 4. Texto ---------------------------------------------------------------------- */
+.gobuilder-v2 .pv-text {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  padding-top: 6px;
+  max-width: 460px;
+}
+.gobuilder-v2 .pv-text h3 {
+  margin: 0;
+  color: var(--navy);
+  font-size: clamp(20px, 2.1vw, 22px);
+  letter-spacing: -.5px;
+}
+.gobuilder-v2 .pv-text p {
+  margin: 10px 0 0;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+/* ---- 5. Lienzo de la ilustración (tarjeta + chip) ---------------------------------- */
+.gobuilder-v2 .pv-art {
+  grid-column: 2;
+  grid-row: 2;
+  position: relative;
+  min-width: 0;
+  height: var(--pv-art-h);
+  margin-top: 22px;
+  perspective: 900px;
+}
+.gobuilder-v2 .pv-tilt {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.gobuilder-v2 .pv-card {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 18px;
+  overflow: hidden;
+  background: #F4F6FC;
+  border: 1px solid #d8e3eb;
+  border-radius: 22px;
+}
+
+/* Piezas de skeleton (sin datos reales) */
+.gobuilder-v2 .pv-sk {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: #dfe6ee;
+}
+.gobuilder-v2 .pv-sk--lt { background: #e8eef5; }
+.gobuilder-v2 .pv-sk--accent { background: #254CFF; }
+
+/* Chip flotante: asoma fuera del borde de la tarjeta (offset negativo) */
+.gobuilder-v2 .pv-chip {
+  position: absolute;
+  z-index: 3;
+  top: -14px;
+  right: -8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 6px;
+  background: #fff;
+  border: 1px solid #d8e3eb;
+  border-radius: 100px;
+  box-shadow: 0 6px 14px -10px rgba(7, 24, 46, .22);   /* sombra muy suave */
+  color: var(--navy);                                  /* 17,81:1 sobre blanco */
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+.gobuilder-v2 .pv-step--2 .pv-chip,
+.gobuilder-v2 .pv-step--3 .pv-chip { top: auto; bottom: -14px; }
+.gobuilder-v2 .pv-chip__icon {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--pv-accent);
+  color: var(--pv-on);
+}
+.gobuilder-v2 .pv-chip__icon .icon { width: 13px; height: 13px; stroke-width: 2.4; }
+
+/* ---- 6. Ilustración 01 · documento de presupuesto ---------------------------------- */
+.gobuilder-v2 .pv-doc {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: min(100%, 360px);
+  height: 100%;
+  margin-inline: auto;
+  padding: 14px 14px 10px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #d8e3eb;
+  border-radius: 12px;
+}
+.gobuilder-v2 .pv-doc__head { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid #e3eaf1; }
+.gobuilder-v2 .pv-doc__logo { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 7px; background: #D5DEFF; }
+.gobuilder-v2 .pv-doc__lines { flex: 1 1 auto; display: grid; gap: 6px; min-width: 0; }
+.gobuilder-v2 .pv-pill {
+  flex: 0 0 auto;
+  padding: 5px 10px;
+  border-radius: 100px;
+  background: #D5DEFF;
+  color: var(--navy);                               /* 12,6:1 sobre #D5DEFF */
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+.gobuilder-v2 .pv-doc__cols,
+.gobuilder-v2 .pv-row { display: grid; grid-template-columns: 16% 1fr 20%; gap: 10px; align-items: center; }
+.gobuilder-v2 .pv-doc__cols { margin-top: 2px; }
+.gobuilder-v2 .pv-doc__cols .pv-sk { height: 6px; }
+.gobuilder-v2 .pv-row { padding-block: 5px; border-top: 1px solid #eef2f6; }
+.gobuilder-v2 .pv-row .pv-sk:nth-child(2) { width: var(--w, 80%); }
+.gobuilder-v2 .pv-row--total { grid-template-columns: 1fr 24%; margin-top: auto; padding-top: 9px; border-top-color: #d8e3eb; }
+.gobuilder-v2 .pv-row--total .pv-sk:first-child { width: 36%; justify-self: end; }
+.gobuilder-v2 .pv-row--total .pv-sk--accent { height: 10px; }
+
+/* ---- 7. Ilustración 02 · mini Gantt ------------------------------------------------ */
+.gobuilder-v2 .pv-gantt { display: flex; flex-direction: column; gap: 12px; height: 100%; }
+.gobuilder-v2 .pv-g-head,
+.gobuilder-v2 .pv-g-row { display: grid; grid-template-columns: 24% minmax(0, 1fr); gap: 14px; align-items: center; }
+.gobuilder-v2 .pv-g-ticks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.gobuilder-v2 .pv-g-ticks .pv-sk { width: 60%; height: 6px; }
+.gobuilder-v2 .pv-g-head .pv-g-label { height: 6px; width: 70%; }
+.gobuilder-v2 .pv-g-body { position: relative; flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-around; }
+/* Columnas de fondo: cuatro líneas verticales muy suaves (sólidas, sin degradado) */
+.gobuilder-v2 .pv-g-cols {
+  position: absolute;
+  inset: -4px 0 -4px calc(24% + 14px);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  pointer-events: none;
+}
+.gobuilder-v2 .pv-g-cols span { border-left: 1px solid #e3eaf1; }
+.gobuilder-v2 .pv-g-row { position: relative; }
+.gobuilder-v2 .pv-g-label { width: 78%; }
+.gobuilder-v2 .pv-g-track { position: relative; display: block; height: 14px; }
+.gobuilder-v2 .pv-g-bar {
+  position: absolute;
+  top: 0;
+  left: var(--s);
+  width: var(--w);
+  height: 100%;
+  border-radius: 7px;
+  background: #254CFF;
+  transform-origin: 0 50%;                          /* crece de izquierda a derecha */
+}
+.gobuilder-v2 .pv-g-bar--soft { background: #9DB0FF; }
+
+/* ---- 8. Ilustración 03 · móvil con checklist --------------------------------------- */
+.gobuilder-v2 .pv-card--phone { padding-block: 16px; }
+.gobuilder-v2 .pv-phone {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  width: min(100%, 168px);
+  height: 100%;
+  margin-inline: auto;
+  padding: 10px 14px 14px;
+  background: #fff;
+  border: 2px solid var(--navy);
+  border-radius: 24px;
+}
+.gobuilder-v2 .pv-phone__notch { align-self: center; width: 34px; height: 5px; border-radius: 3px; background: #dfe6ee; }
+.gobuilder-v2 .pv-phone .pv-phone__title { margin: 4px 0 2px; color: var(--navy); font-size: 12px; font-weight: 700; line-height: 1.3; }
+.gobuilder-v2 .pv-check { display: flex; align-items: center; gap: 9px; padding-bottom: 10px; border-bottom: 1px solid #eef2f6; }
+.gobuilder-v2 .pv-box {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid #b9c6d6;
+  border-radius: 5px;
+  background: #fff;
+}
+.gobuilder-v2 .pv-box svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;                             /* check oculto por defecto... */
+}
+.gobuilder-v2 .pv-check--on .pv-box { background: #7437F5; border-color: #7437F5; }
+.gobuilder-v2 .pv-check--on .pv-box svg { stroke-dashoffset: 0; }   /* ...y dibujado en los marcados */
+.gobuilder-v2 .pv-phone__btn { display: block; margin-top: auto; height: 26px; border-radius: 8px; background: #7437F5; }
+
+/* ---- 9. Ilustración 04 · gráfico previsto / ejecutado ------------------------------ */
+.gobuilder-v2 .pv-card--chart { display: flex; align-items: center; padding: 14px; }
+.gobuilder-v2 .pv-chart { display: block; width: 100%; height: 100%; }
+.gobuilder-v2 .pv-bar { transform-box: fill-box; transform-origin: 50% 100%; }   /* crecen desde la base */
+.gobuilder-v2 .pv-line { stroke-dasharray: 1; stroke-dashoffset: 0; }            /* pathLength=1 */
+
+/* ---- 10. Escritorio (>= 1024px): zigzag con raíl central --------------------------- */
+@media (min-width: 1024px) {
+  .gobuilder-v2 .pv-timeline {
+    --pv-node: 56px;
+    --pv-art-h: 300px;
+    --pv-pad: 28px;                                 /* aire entre el contenido y el raíl */
+    --pv-rail-x: 50%;
+    --pv-rail-top: calc(var(--pv-art-h) / 2);
+    --pv-cover-top: calc(50% + var(--pv-node) / 2);
+  }
+  .gobuilder-v2 .pv-node { font-size: 17px; }
+  .gobuilder-v2 .pv-step {
+    grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr);
+    column-gap: 0;
+    align-items: center;
+    min-height: var(--pv-art-h);
+  }
+  .gobuilder-v2 .pv-step + .pv-step { margin-top: 56px; }
+  .gobuilder-v2 .pv-node { grid-column: 2; justify-self: center; }
+  .gobuilder-v2 .pv-text { padding-top: 0; }
+  .gobuilder-v2 .pv-art { grid-row: 1; width: calc(100% - var(--pv-pad)); max-width: 520px; margin-top: 0; }
+
+  /* Impares: texto a la izquierda, ilustración a la derecha */
+  .gobuilder-v2 .pv-step:nth-child(odd) .pv-text { grid-column: 1; justify-self: end; padding-right: var(--pv-pad); }
+  .gobuilder-v2 .pv-step:nth-child(odd) .pv-art { grid-column: 3; justify-self: start; margin-left: var(--pv-pad); }
+  /* Pares: ilustración a la izquierda, texto a la derecha */
+  .gobuilder-v2 .pv-step:nth-child(even) .pv-art { grid-column: 1; justify-self: end; margin-right: var(--pv-pad); }
+  .gobuilder-v2 .pv-step:nth-child(even) .pv-text { grid-column: 3; justify-self: start; padding-left: var(--pv-pad); }
+
+  /* Chips por el lado exterior de la tarjeta */
+  .gobuilder-v2 .pv-chip { right: -18px; }
+  .gobuilder-v2 .pv-step--2 .pv-chip,
+  .gobuilder-v2 .pv-step--4 .pv-chip { right: auto; left: -18px; }
+}
+
+/* Móviles estrechos */
+@media (max-width: 479px) {
+  .gobuilder-v2 .pv-timeline { --pv-node: 38px; --pv-gap: 14px; --pv-art-h: 268px; }
+  .gobuilder-v2 .pv-node { font-size: 13px; }
+  .gobuilder-v2 .pv-card { padding: 14px; }
+  .gobuilder-v2 .pv-doc { padding: 12px 10px 8px; }
+  .gobuilder-v2 .pv-pill { padding: 4px 8px; font-size: 10px; }
+}
+
+/* ---- 11. Movimiento (solo sin prefers-reduced-motion) ------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+
+  /* 11.1 Raíl: empieza vacío y lo rellena el JS con el scroll (sin JS vale 1: lleno) */
+  .pv-js .gobuilder-v2 .pv-timeline { --pv-progress: 0; }
+
+  /* 11.2 Estados previos a la entrada (el paso aún no tiene .is-in) */
+  .pv-js .gobuilder-v2 .pv-step {
+    --pv-dx: 0px;                                   /* el texto entra desde su lado (ver escritorio) */
+    --pv-dy: 18px;
+  }
+  .pv-js .gobuilder-v2 .pv-step:not(.is-in) .pv-text { opacity: 0; transform: translate3d(var(--pv-dx), var(--pv-dy), 0); }
+  .pv-js .gobuilder-v2 .pv-step:not(.is-in) .pv-art { opacity: 0; transform: translate3d(0, 28px, 0); }
+  .pv-js .gobuilder-v2 .pv-step:not(.is-in) .pv-node { color: var(--navy); }
+  .pv-js .gobuilder-v2 .pv-step:not(.is-in) .pv-node::before { transform: scale(0); }
+
+  .pv-js .gobuilder-v2 .pv-step:not(.is-in) .pv-row { opacity: 0; transform: translate3d(0, 10px, 0); }
+  .pv-js .gobuilder-v2 .pv-step:not(.is-in) .pv-g-bar { transform: scaleX(0); }
+  .pv-js .gobuilder-v2 .pv-step:not(.is-in) .pv-g-row > .pv-sk { opacity: 0; }
+  .pv-js .gobuilder-v2 .pv-step:not(.is-in) .pv-check--on .pv-box { background: #fff; border-color: #b9c6d6; }
+  .pv-js .gobuilder-v2 .pv-step:not(.is-in) .pv-check--on .pv-box svg { stroke-dashoffset: 1; }
+  .pv-js .gobuilder-v2 .pv-step:not(.is-in) .pv-phone__btn { opacity: 0; }
+  .pv-js .gobuilder-v2 .pv-step:not(.is-in) .pv-bar { transform: scaleY(0); }
+  .pv-js .gobuilder-v2 .pv-step:not(.is-in) .pv-line { stroke-dashoffset: 1; }
+  .pv-js .gobuilder-v2 .pv-step:not(.is-in) .pv-line-dot { opacity: 0; }
+  .pv-js .gobuilder-v2 .pv-step:not(.is-in) .pv-chip { opacity: 0; scale: .7; }
+
+  /* 11.3 Transiciones de entrada (con delays escalonados) */
+  .pv-js .gobuilder-v2 .pv-node { transition: color 240ms ease .2s, opacity 400ms ease, transform 500ms cubic-bezier(.2, .8, .3, 1); }
+  .pv-js .gobuilder-v2 .pv-node::before { transition: transform 520ms cubic-bezier(.3, .7, .3, 1); }
+  .pv-js .gobuilder-v2 .pv-text { transition: opacity 650ms ease .15s, transform 800ms cubic-bezier(.2, .7, .2, 1) .15s; }
+  .pv-js .gobuilder-v2 .pv-art { transition: opacity 650ms ease .3s, transform 900ms cubic-bezier(.2, .7, .2, 1) .3s; }
+
+  .pv-js .gobuilder-v2 .pv-row { transition: opacity 450ms ease, transform 550ms cubic-bezier(.2, .7, .2, 1); transition-delay: calc(.55s + var(--i) * 90ms); }
+  .pv-js .gobuilder-v2 .pv-g-bar { transition: transform 900ms cubic-bezier(.2, .7, .2, 1); transition-delay: calc(.6s + var(--i) * 130ms); }
+  .pv-js .gobuilder-v2 .pv-g-row > .pv-sk { transition: opacity 400ms ease; transition-delay: calc(.5s + var(--i) * 130ms); }
+  .pv-js .gobuilder-v2 .pv-box { transition: background-color 180ms ease, border-color 180ms ease; transition-delay: calc(.75s + var(--i) * 420ms); }
+  .pv-js .gobuilder-v2 .pv-box svg { transition: stroke-dashoffset 320ms ease; transition-delay: calc(.85s + var(--i) * 420ms); }
+  .pv-js .gobuilder-v2 .pv-phone__btn { transition: opacity 400ms ease 2.2s; }
+  .pv-js .gobuilder-v2 .pv-bar { transition: transform 800ms cubic-bezier(.2, .7, .2, 1); transition-delay: calc(.55s + var(--i) * 110ms); }
+  .pv-js .gobuilder-v2 .pv-bar--b { transition-delay: calc(.65s + var(--i) * 110ms); }
+  .pv-js .gobuilder-v2 .pv-line { transition: stroke-dashoffset 1500ms cubic-bezier(.4, 0, .2, 1) 1.1s; }
+  .pv-js .gobuilder-v2 .pv-line-dot { transition: opacity 300ms ease 2.5s; }
+  .pv-js .gobuilder-v2 .pv-chip { transition: opacity 450ms ease .95s, scale 600ms cubic-bezier(.2, .9, .3, 1.25) .95s, translate 260ms ease-out; }
+
+  /* 11.4 Pulso del nodo al activarse (una sola vez) */
+  .pv-js .gobuilder-v2 .pv-step.is-in .pv-node::after { animation: pv-pulse 900ms ease-out .3s both; }
+  @keyframes pv-pulse {
+    from { opacity: .55; transform: scale(1); }
+    to   { opacity: 0;   transform: scale(1.75); }
+  }
+
+  /* 11.5 Flote suave de los chips (3-4 px), desfasado entre pasos */
+  .gobuilder-v2 .pv-chip { animation: pv-float 4.6s ease-in-out infinite alternate; }
+  .gobuilder-v2 .pv-step--2 .pv-chip { animation-duration: 5.2s; animation-delay: -1.4s; }
+  .gobuilder-v2 .pv-step--3 .pv-chip { animation-duration: 4.2s; animation-delay: -2.2s; }
+  .gobuilder-v2 .pv-step--4 .pv-chip { animation-duration: 5.6s; animation-delay: -.8s; }
+  @keyframes pv-float {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-4px); }
+  }
+
+  /* 11.7 Entrada del texto desde su lado (solo en el zigzag de escritorio) */
+  @media (min-width: 1024px) {
+    .pv-js .gobuilder-v2 .pv-step { --pv-dy: 0px; }
+    .pv-js .gobuilder-v2 .pv-step:nth-child(odd) { --pv-dx: -44px; }
+    .pv-js .gobuilder-v2 .pv-step:nth-child(even) { --pv-dx: 44px; }
+  }
+}
+
+/* ---- 12. Inclinación 3D con ratón (solo puntero fino, escritorio, sin reduced-motion)
+        El JS escribe --pv-rx / --pv-ry (máx. 8deg) y --pv-cx / --pv-cy (parallax de chips). */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .gobuilder-v2 .pv-tilt {
+    transform: rotateX(var(--pv-rx, 0deg)) rotateY(var(--pv-ry, 0deg));
+    transition: transform 280ms ease-out;
+    will-change: transform;
+  }
+  .gobuilder-v2 .pv-chip { translate: var(--pv-cx, 0px) var(--pv-cy, 0px); }
+}
+
+/* Sección "Pensado para el sector de la construcción": el tercer icono usa los mismos colores
+   que los otros dos (brand.css lo pinta en morado: #d7c8f5 sobre #332951). */
+.gobuilder-v2 #diferenciales .difference-list article:last-child .icon-box {
+  color: var(--sky);
+  background: #1c3c5c;
+}
+
+
+/* =====================================================================================
+   CTA · «Encuentra la forma de empezar con GoBuilder» (#precios .pricing-panel)
+   Banner intermedio (no es una sección de precios). Todo con prefijo .pc-* bajo .gobuilder-v2.
+   Panel navy #07182e (radio 26px, overflow hidden): texto a la izquierda y foto vertical del
+   jefe de obra a la derecha, que sobresale del panel. En móvil, foto arriba y texto debajo. El estado base es el final: sin JS o con prefers-reduced-motion todo es estático.
+   Contrastes sobre #07182e: blanco 17,81:1; eyebrow #00C5E8 8,61:1; párrafo blanco al 70 % 9,12:1.
+   ===================================================================================== */
+
+/* ---- 1. Panel y columna de texto --------------------------------------------------- */
+.gobuilder-v2 #precios .pricing-panel {
+  --pc-px: 26px;                                    /* mismo padding que el panel base (styles.css) */
+  --pc-py: 32px;
+  position: relative;
+  overflow: hidden;
+  padding: var(--pc-py) var(--pc-px);
+  background: #07182e;
+  border-radius: 26px;
+  color: #fff;
+}
+.gobuilder-v2 #precios .pricing-panel h2 { color: #fff; }
+.gobuilder-v2 #precios .pricing-panel p:not(.eyebrow) { color: rgba(255, 255, 255, .7); }
+.gobuilder-v2 #precios .pricing-panel .eyebrow { color: #00C5E8; }
+.gobuilder-v2 #precios .pricing-panel > .pc-copy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  max-width: 560px;
+}
+
+/* Acciones: botón principal blanco (.button-white) + enlace de texto blanco */
+.gobuilder-v2 .pc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 26px;
+  margin-top: 28px;
+}
+.gobuilder-v2 .pc-actions .button {
+  max-width: 100%;                                  /* a 320px el texto envuelve en vez de desbordar */
+  text-align: left;
+}
+.gobuilder-v2 .pc-actions .text-link { color: #fff; }
+
+/* ---- 2. Tarjeta de foto (móvil: ENCIMA del texto, sin sobresalir, rotación fija + flote) ----
+   Compatible con Safari: sin capas 3D anidadas ni profundidad en Z. La perspectiva va en UNA sola función
+   del transform de la tarjeta; los wrappers solo hacen movimientos 2D:
+   .pc-shot (posición + flote translateY) > .pc-enter (entrada translateY + opacity)
+   > .pc-card (perspective + rotateY/rotateX) > .pc-plane (marco, translate 2D) y .pc-photo (foto + brillo).
+   Ningún ancestro de la tarjeta recorta (overflow) en escritorio; el recorte redondeado va en .pc-photo. */
+.gobuilder-v2 #precios .pricing-panel > .pc-shot {
+  order: -1;                                        /* arriba del texto en móvil */
+  align-self: center;
+  position: relative;
+  width: min(100%, 300px);
+  margin: 0;
+}
+.gobuilder-v2 .pc-enter,
+.gobuilder-v2 .pc-card {
+  position: relative;
+}
+.gobuilder-v2 .pc-card {
+  /* --pc-nx / --pc-ny (-1 a 1) los escribe el JS al seguir el puntero; sin JS valen 0 (reposo) */
+  transform: perspective(1200px) rotateY(calc(-6deg + var(--pc-nx, 0) * 8deg)) rotateX(calc(var(--pc-ny, 0) * -8deg));
+}
+.gobuilder-v2 .pc-photo {
+  position: relative;
+  height: 0;
+  padding-bottom: 133.3333%;                        /* proporción 3:4 por relleno (móvil) */
+  overflow: hidden;
+  border-radius: 20px;
+  background: #0d2a4a;
+  box-shadow: 0 30px 60px -20px rgba(7, 24, 46, .55);
+}
+.gobuilder-v2 .pc-photo img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gobuilder-v2 .pc-plane { display: none; }          /* el plano de profundidad solo en escritorio */
+.gobuilder-v2 .pc-glare {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--pc-gx, 50%) var(--pc-gy, 30%), rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 55%);
+}
+
+/* Flote y entrada (solo con movimiento permitido) */
+@media (prefers-reduced-motion: no-preference) {
+  /* Flote vertical lentísimo en reposo (2D, en el wrapper exterior) */
+  .gobuilder-v2 .pc-shot { animation: pc-float 6s ease-in-out infinite; }
+  .gobuilder-v2 .pc-shot.pc-active { animation-play-state: paused; }
+  /* Estado oculto previo: solo si el JS añadió html.pc-js (hay IntersectionObserver). Si el
+     observador no informa en 1,5 s, el JS quita pc-js y la tarjeta queda visible. */
+  .pc-js .gobuilder-v2 .pc-shot:not(.pc-in) .pc-enter { opacity: 0; }
+  /* Entrada una sola vez, al añadir .pc-in: sube 40 px con fundido y la tarjeta gira desde -25deg.
+     Los keyframes solo declaran "from"; el final es el valor de reposo (fill-mode backwards). */
+  .pc-js .gobuilder-v2 .pc-shot.pc-in .pc-enter { animation: pc-rise 900ms ease-out backwards; }
+  .pc-js .gobuilder-v2 .pc-shot.pc-in .pc-card { animation: pc-turn 900ms ease-out backwards; }
+}
+@keyframes pc-float {
+  0%, 100% { transform: translateY(-6px); }
+  50% { transform: translateY(6px); }
+}
+@keyframes pc-rise {
+  from { opacity: 0; transform: translateY(40px); }
+}
+@keyframes pc-turn {
+  from { transform: perspective(1200px) rotateY(-25deg) rotateX(var(--pc-rx0, 0deg)); }
+}
+
+/* ---- 4. Escritorio (>= 1024px): foto vertical a la derecha que sobresale 40 px por arriba y por abajo */
+@media (min-width: 1024px) {
+  .gobuilder-v2 #precios { padding-top: 56px; }     /* hueco para el saliente superior (la sección base tiene padding-top: 0) */
+  .gobuilder-v2 #precios .pricing-panel {
+    --pc-px: 50px;
+    --pc-py: 50px;
+    overflow: visible;                              /* la tarjeta sale del panel (y ningún ancestro recorta) */
+    min-height: 440px;
+    padding-right: calc(var(--pc-px) + 430px);      /* reserva la columna de la tarjeta */
+  }
+  .gobuilder-v2 #precios .pricing-panel > .pc-shot {
+    position: absolute;
+    top: -40px;
+    bottom: -40px;
+    right: var(--pc-px);
+    width: 390px;                                   /* alto = panel + 80 px (≈520 px), ancho fijo */
+    left: auto;                                     /* anclada a la derecha, nunca a la izquierda */
+    align-self: stretch;                            /* anula el center de móvil: si no, el alto se ajusta al contenido (0) */
+    height: auto;
+    order: 0;
+  }
+  .gobuilder-v2 .pc-enter, .gobuilder-v2 .pc-card { height: 100%; }
+  .gobuilder-v2 .pc-photo { height: 100%; padding-bottom: 0; }
+  .gobuilder-v2 .pc-card {
+    --pc-rx0: 4deg;                                 /* inclinación X de reposo (la usa también la entrada) */
+    transform: perspective(1200px) rotateY(calc(-10deg + var(--pc-nx, 0) * 8deg)) rotateX(calc(4deg + var(--pc-ny, 0) * -8deg));
+  }
+  /* Plano de profundidad: marco de 1 px #254CFF al 40 %, desplazado y por detrás; solo translate 2D
+     y se mueve en sentido contrario al tilt. Va antes que .pc-photo en el DOM, así queda debajo. */
+  .gobuilder-v2 .pc-plane {
+    display: block;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border: 1px solid rgba(37, 76, 255, .4);
+    border-radius: 20px;
+    pointer-events: none;
+    transform: translate(calc(24px - var(--pc-nx, 0) * 16px), calc(24px - var(--pc-ny, 0) * 16px));
+  }
+}
+
+/* ---- 5. Interacción (puntero fino, escritorio, sin reduced-motion) ------------------ */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .gobuilder-v2 .pc-glare { transition: opacity 250ms ease-out; }
+  .gobuilder-v2 .pc-shot.pc-active .pc-glare { opacity: 1; }
+}
+/* ---- 6. La flecha del botón avanza 4 px en hover/foco (también en ventanas estrechas) */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .gobuilder-v2 .pc-actions .button .icon { transition: transform 200ms ease-out; }
+  .gobuilder-v2 .pc-actions .button:hover .icon,
+  .gobuilder-v2 .pc-actions .button:focus-visible .icon { transform: translateX(4px); }
+}
+
+/* ---- 7. Botón blanco del banner #precios: hover/foco idéntico al botón principal del hero ----
+   Fondo #254CFF, texto blanco (5,90:1), misma sombra; el círculo de la flecha pasa a blanco con la
+   flecha en #254CFF (currentColor). Reposo sin cambios (blanco, texto navy, círculo navy).
+   Especificidad (1,4,0) > .button-white:hover de brand.css (0,2,0) y de styles.css. */
+.gobuilder-v2 #precios .pc-actions .button.button-white:hover,
+.gobuilder-v2 #precios .pc-actions .button.button-white:focus-visible {
+  color: #fff;
+  background: #254CFF;
+  box-shadow: 0 10px 20px -12px rgba(37, 76, 255, .55);
+}
+.gobuilder-v2 #precios .pc-actions .button.button-white:hover .icon,
+.gobuilder-v2 #precios .pc-actions .button.button-white:focus-visible .icon {
+  color: #254CFF;
+  background: #fff;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* Se conservan las transiciones previas del botón (fondo, borde, sombra) y se añade color */
+  .gobuilder-v2 #precios .pc-actions .button.button-white {
+    transition: color 160ms, background-color 160ms, border-color 160ms, box-shadow 160ms;
+  }
+  /* La flecha mantiene su desplazamiento de 4 px (200 ms) y suma el cambio de color/fondo */
+  .gobuilder-v2 #precios .pc-actions .button.button-white .icon {
+    transition: transform 200ms ease-out, color 160ms, background-color 160ms;
+  }
+}
+
+
+/* ---- 8. CTA #precios · pantallas grandes: cerrar el hueco texto-tarjeta -------------------
+   A partir de 1400px el panel mide 1304px (--container de brand.css) y entre el texto y la
+   tarjeta de foto queda demasiado vacío. Se acercan ambos hacia el centro de forma simétrica
+   (texto X a la derecha, tarjeta X a la izquierda): el conjunto sigue centrado y el hueco
+   se reduce en 2X. Solo cambian padding-left, padding-right y right; la tarjeta (390x520),
+   los tamaños de tipografía, colores y min-height (440px) no se tocan.
+   Ancho útil del texto = 1304 - padding-left - padding-right: 634px (>= 1400) y 594px (>= 1920),
+   siempre por encima de los 520px necesarios y del max-width de 560px de .pc-copy. */
+@media (min-width: 1400px) {
+  .gobuilder-v2 #precios .pricing-panel {
+    padding-left: calc(var(--pc-px) + 70px);        /* texto 70px hacia el centro */
+    padding-right: calc(var(--pc-px) + 70px + 430px); /* misma reserva de la tarjeta, desplazada 70px */
+  }
+  .gobuilder-v2 #precios .pricing-panel > .pc-shot {
+    right: calc(var(--pc-px) + 70px);               /* tarjeta 70px hacia el centro */
+  }
+}
+@media (min-width: 1920px) {
+  .gobuilder-v2 #precios .pricing-panel {
+    padding-left: calc(var(--pc-px) + 90px);
+    padding-right: calc(var(--pc-px) + 90px + 430px);
+  }
+  .gobuilder-v2 #precios .pricing-panel > .pc-shot {
+    right: calc(var(--pc-px) + 90px);
+  }
+}
