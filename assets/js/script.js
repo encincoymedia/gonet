@@ -36,6 +36,36 @@
       if (dropdown.open) closeDropdowns(dropdown);
     });
   });
+  /* Apertura con hover: solo con ratón en escritorio. Se abre al entrar y se cierra al salir con un
+     pequeño retardo (así se puede cruzar el hueco entre el título y el panel). En táctil, móvil y teclado
+     sigue funcionando como antes (toque o Enter/Espacio). Un clic de ratón sobre lo ya abierto por hover
+     no lo cierra. */
+  const hoverMode = window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)');
+  const CLOSE_DELAY = 180;
+  dropdowns.forEach(dropdown => {
+    const summary = dropdown.querySelector('summary');
+    let closeTimer = 0;
+    let openedByHover = false;
+    dropdown.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'mouse' || !hoverMode.matches) return;
+      clearTimeout(closeTimer);
+      closeDropdowns(dropdown);
+      if (!dropdown.open) { dropdown.open = true; openedByHover = true; }
+    });
+    dropdown.addEventListener('pointerleave', event => {
+      if (event.pointerType !== 'mouse' || !hoverMode.matches) return;
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => {
+        if (openedByHover) dropdown.open = false;
+        openedByHover = false;
+      }, CLOSE_DELAY);
+    });
+    summary.addEventListener('click', event => {
+      // event.detail === 0: activación por teclado, que sí alterna como siempre
+      if (hoverMode.matches && event.detail !== 0 && openedByHover) event.preventDefault();
+    });
+    dropdown.addEventListener('toggle', () => { if (!dropdown.open) openedByHover = false; });
+  });
   document.addEventListener('click', event => {
     if (!header.contains(event.target)) {
       const focusedInside = navigation.contains(document.activeElement);

@@ -21,7 +21,8 @@
 .site-header { border: 0; }
 .header-inner { min-height: 94px; gap: 24px; }
 .brand-official { padding: 0; min-height: 0; flex: 0 0 auto; line-height: 0; }
-.brand-official img { display: block; width: 132px; height: 66px; border-radius: 12px; object-fit: contain; }
+/* Logo (webp con transparencia, 898 x 367, para fondos claros): altura fija y ancho automático para no deformarlo */
+.brand-official img { display: block; width: auto; height: 83px; max-width: none; object-fit: contain; }
 .brand-net { color: var(--blue); }
 .main-nav { --nav-item-padding-inline: 16px; max-height: calc(100dvh - 102px); padding-top: 0; }
 .nav-home { display: flex; }
@@ -41,7 +42,10 @@
 .button { min-height: 54px; padding: 11px 23px; border-radius: 100px; gap: 18px; }
 .button .icon { width: 31px; height: 31px; padding: 7px; margin-right: -12px; border-radius: 50%; background: white; color: var(--navy); stroke-width: 1.8; }
 .button-blue, .button-dark { background: var(--navy); color: white; box-shadow: none; }
-.button-blue:hover, .button-dark:hover { background: #17395e; box-shadow: 0 8px 18px -12px #07182e90; }
+/* Hover de los botones azul marino (.button-blue y .button-dark) en todo el sitio: el mismo que el del botón del hero.
+   Fondo #254CFF con texto blanco (5,90:1), sombra azul y la flecha del círculo blanco en #254CFF. */
+.button-blue:hover, .button-dark:hover { background: #254CFF; box-shadow: 0 10px 20px -12px rgba(37, 76, 255, .55); }
+.button-blue:hover .icon, .button-dark:hover .icon { color: #254CFF; }
 .button-small { min-height: 46px; padding: 8px 20px; }
 .button-small .icon { width: 29px; height: 29px; }
 .button-white { color: var(--navy); background: white; }
@@ -161,6 +165,7 @@ h3 { letter-spacing: -.55px; }
 .final-content > p:not(.eyebrow) { color: #c2d5e8; }
 .site-footer { padding-top: 62px; }
 .footer-brand .brand { font-size: 36px; letter-spacing: -1.7px; }
+.footer-brand .brand-official img { height: 56px; }
 .footer-grid nav a:hover { text-decoration: underline; }
 .planned-page { background: #edf3f7; border-radius: 28px; width: calc(100% - 24px); margin-inline: auto; }
 .page-in-preparation { border-radius: 20px; }
@@ -173,7 +178,7 @@ h3 { letter-spacing: -.55px; }
 }
 @media (min-width: 768px) {
   .header-inner { min-height: 100px; }
-  .brand-official img { width: 146px; height: 73px; }
+  .brand-official img { width: auto; height: 88px; }
   .hero { width: calc(100% - 48px); padding: 62px 32px 22px; border-radius: 32px; }
   .hero h1 { letter-spacing: -3.2px; }
   .hero-title-line { display: block; }
@@ -212,6 +217,10 @@ h3 { letter-spacing: -.55px; }
   .process-grid li { padding: 27px; }
   .process-grid h3 { font-size: 20px; }
   .features-section .section-heading { max-width: 860px; }
+}
+/* Menú ancho de las páginas internas (con el logo mayor): padding lateral menor entre 1024 y 1279 px para que no se desborde */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  body:not(.corporate-home) .main-nav { --nav-item-padding-inline: 8px; }
 }
 @media (min-width: 1280px) {
   .header-inner { gap: 24px; }
