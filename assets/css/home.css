@@ -89,18 +89,7 @@
   .corporate-home .corporate-partners-grid { grid-template-columns: 1fr 1fr; gap: 60px; padding-block: 50px; }
   .corporate-home .corporate-resource-panel { grid-template-columns: 70px minmax(0, 1fr); gap: 40px; padding: 44px; }
 }
-@media (min-width: 1024px) {
-  .corporate-home .main-nav { gap: 2px; }
-  .corporate-home .main-nav .nav-direct, .corporate-home .main-nav .nav-dropdown > summary { font-size: 12px; }
-  .corporate-home .corporate-contact-link { display: none; }
-  .corporate-home .header-cta { gap: 12px; margin-left: 0; padding-left: 16px; font-size: 12px; }
-  .corporate-home .nav-home { display: flex; }
-}
 @media (min-width: 1280px) {
-  .corporate-home .main-nav { gap: 8px; }
-  .corporate-home .main-nav .nav-direct, .corporate-home .main-nav .nav-dropdown > summary { font-size: 13px; }
-  .corporate-home .corporate-contact-link { display: inline-flex; }
-  .corporate-home .header-cta { font-size: 13px; }
   .corporate-home .corporate-resource-panel { padding: 56px; }
 }
 

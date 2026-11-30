@@ -289,17 +289,9 @@ main:focus {
   font-size:17px;
   color:var(--blue)
 }
-a.nav-feature:hover,.account-dropdown .nav-feature:hover {
+a.nav-feature:hover {
   border-color:#a9c4fb;
   background:#f5f8ff
-}
-.nav-feature.nav-planned {
-  background:transparent;
-  border-color:transparent
-}
-.nav-feature .planned-label {
-  font-size:11px!important;
-  color:var(--muted)!important
 }
 .nav-solution {
   padding:14px
@@ -1357,9 +1349,6 @@ h3 {
 .nav-panel-grid {
   grid-template-columns:repeat(3,minmax(0,1fr));
   gap:16px
-}
-.nav-panel-grid-two {
-  grid-template-columns:1fr 1fr
 }
 .nav-feature {
   padding:24px;

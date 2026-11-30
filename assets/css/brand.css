@@ -36,8 +36,6 @@
 .nav-feature { border-radius: 18px; }
 .nav-feature > .icon { color: var(--blue); }
 .nav-feature:hover { background: var(--blue-light); }
-.account-dropdown .nav-feature { padding-left: 66px; padding-right: 18px; }
-.account-dropdown .nav-account-icon { position: absolute; top: 18px; left: 18px; width: 32px; height: 32px; margin: 0; stroke-width: 2; }
 .menu-toggle { border-radius: 100px; border-color: #c8d6e2; background: white; }
 .button { min-height: 54px; padding: 11px 23px; border-radius: 100px; gap: 18px; }
 .button .icon { width: 31px; height: 31px; padding: 7px; margin-right: -12px; border-radius: 50%; background: white; color: var(--navy); stroke-width: 1.8; }
@@ -198,12 +196,11 @@ h3 { letter-spacing: -.55px; }
 @media (min-width: 1024px) {
   .header-inner { min-height: 98px; gap: 16px; }
   .main-nav { --nav-item-padding-inline: 12px; gap: 2px; max-height: none; padding: 0; }
-  .nav-home { display: none; }
+  .nav-home { display: flex; }
+  .corporate-contact-link { display: none; }
   .main-nav .nav-dropdown > summary, .main-nav > .nav-direct { min-height: 48px; padding: 12px var(--nav-item-padding-inline); font-size: 12px; }
-  .account-dropdown .nav-feature { padding-left: 76px; padding-right: 24px; }
-  .account-dropdown .nav-account-icon { top: 24px; left: 24px; }
   .main-nav .nav-panel { width: min(1140px, calc(100vw - 96px)); border-radius: 0 0 24px 24px; }
-  .header-cta { margin-left: 0; white-space: nowrap; }
+  .header-cta { gap: 12px; margin-left: 0; padding-left: 16px; font-size: 12px; white-space: nowrap; }
   .hero { padding: 68px 38px 24px; }
   .hero h1 { letter-spacing: -4px; }
   .hero-intro { font-size: 18px; max-width: 875px; }
@@ -218,15 +215,13 @@ h3 { letter-spacing: -.55px; }
   .process-grid h3 { font-size: 20px; }
   .features-section .section-heading { max-width: 860px; }
 }
-/* Menú ancho de las páginas internas (con el logo mayor): padding lateral menor entre 1024 y 1279 px para que no se desborde */
-@media (min-width: 1024px) and (max-width: 1279px) {
-  body:not(.corporate-home) .main-nav { --nav-item-padding-inline: 8px; }
-}
 @media (min-width: 1280px) {
   .header-inner { gap: 24px; }
   .main-nav { --nav-item-padding-inline: 16px; gap: 8px; }
   .nav-home { display: flex; }
-  .main-nav .nav-dropdown > summary, .main-nav .account-dropdown > summary, .nav-direct { font-size: 13px; }
+  .corporate-contact-link { display: inline-flex; }
+  .main-nav .nav-dropdown > summary, .nav-direct { font-size: 13px; }
+  .header-cta { font-size: 13px; }
   .hero { width: calc(100% - 64px); padding: 70px 42px 24px; }
   .hero h1 { font-size: 88px; letter-spacing: -4.5px; }
   .hero-product { grid-template-columns: minmax(0, 2.5fr) minmax(320px, 1fr); }
