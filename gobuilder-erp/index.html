@@ -15,11 +15,12 @@
   <meta property="og:description" content="Gestiona obras, presupuestos, costes y documentación con GoBuilder ERP. Un software diseñado para mejorar el control de tus proyectos de construcción.">
   <!-- TODO: añadir canonical, og:url e imagen social cuando se confirme el dominio de GO NET. -->
   <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/css/styles.css?v=7">
-  <link rel="stylesheet" href="../assets/css/brand.css?v=16">
-  <link rel="stylesheet" href="../assets/css/gobuilder-v2.css?v=16">
-  <script src="../assets/js/script.js?v=6" defer></script>
+  <link rel="stylesheet" href="../assets/css/brand.css?v=17">
+  <link rel="stylesheet" href="../assets/css/gobuilder-v2.css?v=29">
+  <script src="../assets/js/script.js?v=7" defer></script>
   <script src="../assets/js/gobuilder-v2-process.js?v=3" defer></script>
   <script src="../assets/js/gobuilder-v2-cta.js?v=5" defer></script>
+  <script src="../assets/js/gobuilder-v2-plans.js?v=4" defer></script>
 </head>
 <body class="gobuilder-v2">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -61,7 +62,7 @@
           </div></div>
         </details>
         <a class="nav-direct" href="../soporte/">Recursos</a>
-        <a class="nav-direct" href="../precios/">Precios</a>
+        <a class="nav-direct" href="../gobuilder-erp/#planes">Precios</a>
         <a class="nav-direct corporate-contact-link" href="../contacto/">Contacto</a>
         <a class="button button-small button-dark header-cta" href="../contacto/">Hablar con nosotros <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
       </nav>
@@ -109,6 +110,18 @@
           <article class="problem-item"><span class="item-index">03 /</span><h3>Procesos que consumen tiempo</h3><p>Registrar datos varias veces y compartir información manualmente retrasa el trabajo de tu equipo.</p></article>
         </div>
       </div>
+    </section>
+
+    <section id="precios" class="section pricing-section" aria-labelledby="pricing-title">
+      <div class="container"><div class="pricing-panel">
+        <div class="pc-copy">
+          <p class="eyebrow">Encuentra tu solución</p>
+          <h2 id="pricing-title">Encuentra la forma de empezar con GoBuilder.</h2>
+          <p>Te contamos qué opciones encajan mejor con tu empresa y cómo ponerlo en marcha.</p>
+          <div class="pc-actions"><a class="button button-white" href="#planes">Consultar planes y precios <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a><a class="text-link" href="../contacto/">Hablar con el equipo <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></div>
+        </div>
+        <figure class="pc-shot"><div class="pc-enter"><div class="pc-card"><span class="pc-plane" aria-hidden="true"></span><div class="pc-photo"><img src="../assets/img/obra_en_la_tablet.jpg" width="1086" height="1448" loading="lazy" alt="Jefe de obra consultando GoBuilder ERP en una tablet en la obra"><span class="pc-glare" aria-hidden="true"></span></div></div></div></figure>
+      </div></div>
     </section>
 
     <section id="beneficios" class="section benefits-section" aria-labelledby="benefits-title">
@@ -263,6 +276,98 @@
       </div>
     </section>
 
+    <!-- Planes y precios · prefijo .plans-* (assets/css/gobuilder-v2.css, assets/js/gobuilder-v2-plans.js) -->
+    <section id="planes" class="section plans-section" aria-labelledby="plans-title">
+      <div class="container">
+        <div class="plans-head">
+          <p class="eyebrow plans-eyebrow">Planes y precios</p>
+          <h2 id="plans-title">Empieza gratis. Crece cuando lo necesites.</h2>
+          <p>Prueba GoBuilder ERP durante 6 meses sin coste y continúa después con el plan que mejor encaje con tu empresa.</p>
+        </div>
+
+        <div class="plans-grid">
+          <article class="plans-card plans-card--start" aria-labelledby="plan-start">
+            <h3 id="plan-start" class="plans-name">Build <strong>Start</strong></h3>
+            <p class="plans-price"><span class="plans-amount">Gratis</span></p>
+            <p class="plans-meta">6 meses · 1 usuario</p>
+            <p class="plans-desc">Empieza a construir tu gestión con GoBuilder, trabajando con tus propias obras.</p>
+            <ul class="plans-list">
+              <li><svg class="icon plans-check" aria-hidden="true"><use href="#icon-check"/></svg><span>GoBuilder ERP</span></li>
+              <li><svg class="icon plans-check" aria-hidden="true"><use href="#icon-check"/></svg><span>1 usuario</span></li>
+              <li><svg class="icon plans-check" aria-hidden="true"><use href="#icon-check"/></svg><span>Gestión financiera, operativa y documental</span></li>
+              <li><svg class="icon plans-check" aria-hidden="true"><use href="#icon-check"/></svg><span>Presupuesto (paso a proyecto manual)</span></li>
+            </ul>
+            <!-- El enlace de registro se define una sola vez en assets/js/script.js (SIGNUP_URL); el href de respaldo solo vale sin JavaScript. -->
+            <a class="button plans-btn plans-btn--outline" href="../contacto/" data-signup>Empezar gratis</a>
+          </article>
+
+          <article class="plans-card plans-card--pro" aria-labelledby="plan-pro">
+            <span class="plans-badge">Recomendado</span>
+            <div class="plans-card-head">
+              <h3 id="plan-pro" class="plans-name">Build <strong>Pro</strong></h3>
+              <!-- Selector Mensual / Anual (dentro de Build Pro): oculto hasta que lo activa assets/js/gobuilder-v2-plans.js (sin JS se ve el precio mensual). -->
+              <div class="plans-toggle" role="radiogroup" aria-label="Periodo de facturación" data-value="monthly" hidden>
+                <span class="plans-toggle-thumb" aria-hidden="true"></span>
+                <label class="plans-toggle-opt"><input type="radio" name="plans-billing" value="monthly" checked><span class="plans-toggle-face">Mensual</span></label>
+                <label class="plans-toggle-opt"><input type="radio" name="plans-billing" value="annual"><span class="plans-toggle-face">Anual <span class="plans-toggle-tag">-20 %</span></span></label>
+              </div>
+            </div>
+            <!-- Precios definidos una sola vez en assets/js/gobuilder-v2-plans.js (PRICES); el HTML es el respaldo mensual sin JS. -->
+            <div class="plans-pricebox" aria-live="polite" aria-atomic="true">
+              <p class="plans-price"><span class="plans-amount" data-plans-amount>39<span class="plans-cents">,99&nbsp;€</span></span><span class="plans-per">/mes</span></p>
+              <p class="plans-meta" data-plans-meta>IVA&nbsp;incluido · Hasta&nbsp;3&nbsp;usuarios</p>
+              <div class="plans-save"><div class="plans-save-inner"><span class="plans-saving" data-plans-saving></span></div></div>
+            </div>
+            <p class="plans-note">Al terminar tus 6 meses gratis.</p>
+            <p class="plans-desc">Todo GoBuilder para gestionar tus obras en equipo.</p>
+            <ul class="plans-list">
+              <li><svg class="icon plans-check" aria-hidden="true"><use href="#icon-check"/></svg><span>GoBuilder ERP completo</span></li>
+              <li><svg class="icon plans-check" aria-hidden="true"><use href="#icon-check"/></svg><span>Hasta 3 usuarios</span></li>
+              <li class="plans-pro-item"><svg class="icon plans-check plans-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg><span>Presupuestos <span class="plans-pill">Pro</span>: convierte un presupuesto aprobado en proyecto con un clic</span></li>
+              <li><svg class="icon plans-check" aria-hidden="true"><use href="#icon-check"/></svg><span>Gestión financiera, operativa y documental</span></li>
+              <li><svg class="icon plans-check" aria-hidden="true"><use href="#icon-check"/></svg><span>Soporte del equipo</span></li>
+            </ul>
+            <!-- TODO: enlace de pago pendiente -->
+            <button class="button plans-btn plans-btn--primary" type="button">Elegir Build Pro</button>
+          </article>
+
+          <article class="plans-card plans-card--premium" aria-labelledby="plan-premium">
+            <h3 id="plan-premium" class="plans-name">Build <strong>Premium</strong></h3>
+            <p class="plans-price"><span class="plans-amount">A medida</span></p>
+            <p class="plans-desc">GoBuilder personalizado para los procesos de tu empresa.</p>
+            <ul class="plans-list">
+              <li><svg class="icon plans-check" aria-hidden="true"><use href="#icon-check"/></svg><span>Todo lo de Build Pro</span></li>
+              <li><svg class="icon plans-check" aria-hidden="true"><use href="#icon-check"/></svg><span>Más de 3 usuarios</span></li>
+              <li><svg class="icon plans-check" aria-hidden="true"><use href="#icon-check"/></svg><span>Desarrollos a medida e integraciones</span></li>
+              <li><svg class="icon plans-check" aria-hidden="true"><use href="#icon-check"/></svg><span>Acompañamiento en la implantación</span></li>
+            </ul>
+            <!-- TODO: enlace pendiente -->
+            <button class="button plans-btn plans-btn--outline" type="button">Solicitar propuesta</button>
+          </article>
+        </div>
+
+        <p class="plans-help">¿Dudas sobre los planes? <a class="text-link" href="../contacto/">Habla con el equipo <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></p>
+      </div>
+    </section>
+
+    <section id="preguntas-frecuentes" class="section faq-section" aria-labelledby="faq-title">
+      <div class="container faq-grid">
+        <div class="faq-heading"><p class="eyebrow">Resolvemos tus dudas</p><h2 id="faq-title">Preguntas frecuentes sobre GoBuilder ERP.</h2><a class="text-link" href="../contacto/">Hablar con el equipo <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></div>
+        <div class="faq-list">
+          <details open><summary>¿Qué es GoBuilder ERP?<span class="faq-symbol" aria-hidden="true"></span></summary><div class="faq-answer"><p>Es un software de gestión empresarial para construcción que reúne herramientas para proyectos, presupuestos, costes, facturación y documentación.</p></div></details>
+          <details><summary>¿Puedo controlar los costes de cada obra?<span class="faq-symbol" aria-hidden="true"></span></summary><div class="faq-answer"><p>Sí. Incluye análisis de costes y herramientas para comparar presupuesto y ejecución.</p></div></details>
+          <details><summary>¿Puedo gestionar varias obras?<span class="faq-symbol" aria-hidden="true"></span></summary><div class="faq-answer"><p>El sistema incorpora gestión de proyectos, con registros y seguimiento asociados a cada uno.</p></div></details>
+          <details><summary>¿Permite registrar trabajos desde la obra?<span class="faq-symbol" aria-hidden="true"></span></summary><div class="faq-answer"><p>La solución contempla partes e informes diarios y opciones de registro móvil.</p></div></details>
+          <details><summary>¿Puedo organizar documentos de los proyectos?<span class="faq-symbol" aria-hidden="true"></span></summary><div class="faq-answer"><p>Sí. Cuenta con funciones de gestión documental para archivos de obra y documentos administrativos.</p></div></details>
+          <details><summary>¿Cómo puedo conocer los precios?<span class="faq-symbol" aria-hidden="true"></span></summary><div class="faq-answer"><p>Consulta los <a href="#planes">planes y precios</a> o <a href="../contacto/">contacta con GO NET</a> para información actualizada.</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section final-section" aria-labelledby="final-title">
+      <div class="container final-content"><p class="eyebrow">Empieza a trabajar con GoBuilder</p><h2 id="final-title">Tus proyectos merecen una gestión más sencilla.</h2><p>Descubre cómo GoBuilder ERP puede ayudarte a organizar tu empresa, controlar tus costes y mantener la información de tus obras en un solo lugar.</p><div class="button-group"><a class="button button-white" href="./">Conocer GoBuilder ERP <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a><a class="button button-outline-light" href="../contacto/">Contactar con el equipo <svg class="icon" aria-hidden="true"><use href="#icon-northeast"/></svg></a></div></div>
+    </section>
+
     <section id="servicios" class="section support-section" aria-labelledby="support-title">
       <div class="container">
         <div class="section-heading centered"><p class="eyebrow">Estamos para ayudarte</p><h2 id="support-title">La tecnología funciona mejor cuando tienes a quién consultar.</h2><p>Incorporar un nuevo sistema de gestión implica cambios en la forma de trabajar. El acceso a documentación, recursos de aprendizaje y soporte ayuda a que el equipo pueda avanzar con mayor claridad.</p></div>
@@ -275,43 +380,13 @@
         <p class="resource-note">Consulta al equipo la disponibilidad de documentación y videotutoriales.</p>
       </div>
     </section>
-
-    <section id="precios" class="section pricing-section" aria-labelledby="pricing-title">
-      <div class="container"><div class="pricing-panel">
-        <div class="pc-copy">
-          <p class="eyebrow">Encuentra tu solución</p>
-          <h2 id="pricing-title">Encuentra la forma de empezar con GoBuilder.</h2>
-          <p>Te contamos qué opciones encajan mejor con tu empresa y cómo ponerlo en marcha.</p>
-          <div class="pc-actions"><a class="button button-white" href="../precios/">Consultar planes y precios <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a><a class="text-link" href="../contacto/">Hablar con el equipo <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></div>
-        </div>
-        <figure class="pc-shot"><div class="pc-enter"><div class="pc-card"><span class="pc-plane" aria-hidden="true"></span><div class="pc-photo"><img src="../assets/img/obra_en_la_tablet.jpg" width="1086" height="1448" loading="lazy" alt="Jefe de obra consultando GoBuilder ERP en una tablet en la obra"><span class="pc-glare" aria-hidden="true"></span></div></div></div></figure>
-      </div></div>
-    </section>
-
-    <section id="preguntas-frecuentes" class="section faq-section" aria-labelledby="faq-title">
-      <div class="container faq-grid">
-        <div class="faq-heading"><p class="eyebrow">Resolvemos tus dudas</p><h2 id="faq-title">Preguntas frecuentes sobre GoBuilder ERP.</h2><a class="text-link" href="../contacto/">Hablar con el equipo <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></div>
-        <div class="faq-list">
-          <details open><summary>¿Qué es GoBuilder ERP?<span class="faq-symbol" aria-hidden="true"></span></summary><div class="faq-answer"><p>Es un software de gestión empresarial para construcción que reúne herramientas para proyectos, presupuestos, costes, facturación y documentación.</p></div></details>
-          <details><summary>¿Puedo controlar los costes de cada obra?<span class="faq-symbol" aria-hidden="true"></span></summary><div class="faq-answer"><p>Sí. Incluye análisis de costes y herramientas para comparar presupuesto y ejecución.</p></div></details>
-          <details><summary>¿Puedo gestionar varias obras?<span class="faq-symbol" aria-hidden="true"></span></summary><div class="faq-answer"><p>El sistema incorpora gestión de proyectos, con registros y seguimiento asociados a cada uno.</p></div></details>
-          <details><summary>¿Permite registrar trabajos desde la obra?<span class="faq-symbol" aria-hidden="true"></span></summary><div class="faq-answer"><p>La solución contempla partes e informes diarios y opciones de registro móvil.</p></div></details>
-          <details><summary>¿Puedo organizar documentos de los proyectos?<span class="faq-symbol" aria-hidden="true"></span></summary><div class="faq-answer"><p>Sí. Cuenta con funciones de gestión documental para archivos de obra y documentos administrativos.</p></div></details>
-          <details><summary>¿Cómo puedo conocer los precios?<span class="faq-symbol" aria-hidden="true"></span></summary><div class="faq-answer"><p>Consulta la <a href="../precios/">página de precios</a> o <a href="../contacto/">contacta con GO NET</a> para información actualizada.</p></div></details>
-        </div>
-      </div>
-    </section>
-
-    <section class="section final-section" aria-labelledby="final-title">
-      <div class="container final-content"><p class="eyebrow">Empieza a trabajar con GoBuilder</p><h2 id="final-title">Tus proyectos merecen una gestión más sencilla.</h2><p>Descubre cómo GoBuilder ERP puede ayudarte a organizar tu empresa, controlar tus costes y mantener la información de tus obras en un solo lugar.</p><div class="button-group"><a class="button button-white" href="./">Conocer GoBuilder ERP <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a><a class="button button-outline-light" href="../contacto/">Contactar con el equipo <svg class="icon" aria-hidden="true"><use href="#icon-northeast"/></svg></a></div></div>
-    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand"><a class="brand brand-official" href="../" aria-label="GO NET, inicio"><img src="../assets/img/logo_gonet_fondos_blancos.webp" width="898" height="367" alt="GoNet Dynamics Technologies" loading="lazy"></a><p>Soluciones de software para simplificar la gestión de empresas y proyectos de construcción.</p><a class="footer-email" href="mailto:info@gosolutions.ch">info@gosolutions.ch <svg class="icon" aria-hidden="true"><use href="#icon-northeast"/></svg></a></div>
       <nav aria-label="Funcionalidades"><h2>Funcionalidades</h2><ul><li><a href="../gestion-financiera/">Gestión financiera</a></li><li><a href="../gestion-operativa/">Gestión operativa</a></li><li><a href="../gestion-documental/">Gestión documental</a></li></ul></nav>
-      <nav aria-label="Soluciones y explora"><h2>Soluciones</h2><ul><li><a href="./">GoBuilder ERP</a></li></ul><h2 class="footer-subheading">Explora</h2><ul><li><a href="../custom-development/">Desarrollo a medida</a></li><li><a href="../become-partner/">Programa Partners</a></li><li><a href="../precios/">Precios</a></li><li><a href="../contacto/">Contacto</a></li></ul></nav>
+      <nav aria-label="Soluciones y explora"><h2>Soluciones</h2><ul><li><a href="./">GoBuilder ERP</a></li></ul><h2 class="footer-subheading">Explora</h2><ul><li><a href="../custom-development/">Desarrollo a medida</a></li><li><a href="../become-partner/">Programa Partners</a></li><li><a href="../gobuilder-erp/#planes">Precios</a></li><li><a href="../contacto/">Contacto</a></li></ul></nav>
       <nav aria-label="Recursos"><h2>Recursos</h2><ul><li><a href="../soporte/">Preguntas frecuentes</a></li><li><a href="../soporte/">Documentación GoBuilder</a></li><li><a href="../contacto/">Atención y soporte</a></li><li><span class="footer-pending">Videotutoriales · Próximamente</span></li><li><span class="footer-pending">Soporte remoto · Próximamente</span></li></ul></nav>
     </div>
     <div class="container footer-bottom"><p>© 2026 GO NET. Todos los derechos reservados.</p><nav aria-label="Legal"><a href="https://gosolutions.ch/Home/politica-de-privacidad">Política de privacidad</a><a href="https://gosolutions.ch/Home/cookies">Política de cookies</a><a href="https://gosolutions.ch/Home/terminos-y-condiciones">Términos y condiciones</a></nav></div>
