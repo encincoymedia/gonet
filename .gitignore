@@ -3,3 +3,4 @@ _revisar/
 *.ai
 Logotipo y variantes/
 .DS_Store
+.claude/
