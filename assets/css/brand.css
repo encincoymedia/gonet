@@ -103,7 +103,7 @@ h3 { letter-spacing: -.55px; }
 .benefit-card:first-child .icon-box { color: var(--navy); background: var(--sky); }
 .benefit-card:nth-child(2) { background: #dff1fb; }
 .benefit-card:nth-child(4) .icon-box { background: var(--purple-light); color: var(--purple); }
-.features-section { width: calc(100% - 24px); margin-inline: auto; padding-inline: 18px; border-radius: 26px; background: var(--navy); color: white; }
+.features-section { width: calc(100% - 24px); max-width: var(--container); margin-inline: auto; padding-inline: 18px; border-radius: 26px; background: var(--navy); color: white; }
 .features-section > .container { width: 100%; }
 .features-section .eyebrow { color: #b3dffd; }
 .features-section .section-heading > p:last-child { color: #bdcfe2; }
@@ -156,7 +156,7 @@ h3 { letter-spacing: -.55px; }
 .faq-list summary { min-height: 72px; font-size: 15px; }
 .faq-symbol { width: 26px; height: 26px; border-radius: 50%; background: white; }
 .faq-symbol::before, .faq-symbol::after { left: 6px; top: 12px; }
-.final-section { width: calc(100% - 24px); margin-inline: auto; border: 0; border-radius: 28px; background: var(--navy); color: white; padding-inline: 18px; }
+.final-section { width: calc(100% - 24px); max-width: var(--container); margin-inline: auto; border: 0; border-radius: 28px; background: var(--navy); color: white; padding-inline: 18px; }
 .final-section .container { width: 100%; }
 .final-section .eyebrow { color: #b3dffd; }
 .final-content h2 { max-width: 1040px; font-size: clamp(38px, 4.8vw, 68px); line-height: 1.05; letter-spacing: -2.2px; }

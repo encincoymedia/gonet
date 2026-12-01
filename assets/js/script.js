@@ -1,6 +1,14 @@
 /* Desplegables nativos y navegación por páginas; sin dependencias. */
 (() => {
   'use strict';
+  /* Enlace de registro de GoBuilder: se define aquí, una sola vez, y se aplica a todo enlace con data-signup
+     («Empezar gratis»). Se abre en la misma pestaña y sin parámetros.
+     TODO: URL provisional; cambiar cuando GoBuilder tenga su dominio definitivo. */
+  const SIGNUP_URL = 'https://www.gosolutions.ch/gobuilder/Home/Signup';
+  document.querySelectorAll('a[data-signup]').forEach(link => link.setAttribute('href', SIGNUP_URL));
+})();
+(() => {
+  'use strict';
   const header = document.querySelector('.site-header');
   const toggle = document.querySelector('.menu-toggle');
   const navigation = document.querySelector('#navegacion-principal');
@@ -93,8 +101,17 @@
   });
   const currentPath = location.pathname.replace(/\/$/, '') || '/';
   navigation.querySelectorAll('a[href]').forEach(link => {
-    const path = new URL(link.href, location.href).pathname.replace(/\/$/, '') || '/';
-    if (path === currentPath) link.setAttribute('aria-current', 'page');
+    const url = new URL(link.href, location.href);
+    const path = url.pathname.replace(/\/$/, '') || '/';
+    /* Los enlaces a un ancla (p. ej. «Precios» → gobuilder-erp/#planes) no marcan la página como actual. */
+    if (path === currentPath && !url.hash) link.setAttribute('aria-current', 'page');
+  });
+  /* Un enlace a un ancla de la propia página cierra el menú móvil para dejar ver la sección. */
+  navigation.addEventListener('click', event => {
+    const link = event.target.closest('a[href*="#"]');
+    if (!link) return;
+    const url = new URL(link.href, location.href);
+    if (url.pathname.replace(/\/$/, '') === currentPath && url.hash) setMenu(false);
   });
   desktop.addEventListener('change', syncViewport);
   syncViewport();

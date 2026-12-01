@@ -803,30 +803,40 @@
   .gobuilder-v2 .pc-actions .button:focus-visible .icon { transform: translateX(4px); }
 }
 
-/* ---- 7. Botón blanco del banner #precios: hover/foco idéntico al botón principal del hero ----
+/* ---- 7. Botón blanco del banner #precios y del bloque final: hover/foco idéntico al botón principal del hero ----
    Fondo #254CFF, texto blanco (5,90:1), misma sombra; el círculo de la flecha pasa a blanco con la
    flecha en #254CFF (currentColor). Reposo sin cambios (blanco, texto navy, círculo navy).
+   El botón del bloque final (.final-section) recibe el mismo tratamiento, con especificidad (0,5,0) en hover/foco.
    Especificidad (1,4,0) > .button-white:hover de brand.css (0,2,0) y de styles.css. */
 .gobuilder-v2 #precios .pc-actions .button.button-white:hover,
-.gobuilder-v2 #precios .pc-actions .button.button-white:focus-visible {
+.gobuilder-v2 .final-section .button.button-white:hover,
+.gobuilder-v2 #precios .pc-actions .button.button-white:focus-visible,
+.gobuilder-v2 .final-section .button.button-white:focus-visible {
   color: #fff;
   background: #254CFF;
   box-shadow: 0 10px 20px -12px rgba(37, 76, 255, .55);
 }
 .gobuilder-v2 #precios .pc-actions .button.button-white:hover .icon,
-.gobuilder-v2 #precios .pc-actions .button.button-white:focus-visible .icon {
+.gobuilder-v2 .final-section .button.button-white:hover .icon,
+.gobuilder-v2 #precios .pc-actions .button.button-white:focus-visible .icon,
+.gobuilder-v2 .final-section .button.button-white:focus-visible .icon {
   color: #254CFF;
   background: #fff;
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   /* Se conservan las transiciones previas del botón (fondo, borde, sombra) y se añade color */
-  .gobuilder-v2 #precios .pc-actions .button.button-white {
+  .gobuilder-v2 #precios .pc-actions .button.button-white,
+  .gobuilder-v2 .final-section .button.button-white {
     transition: color 160ms, background-color 160ms, border-color 160ms, box-shadow 160ms;
   }
   /* La flecha mantiene su desplazamiento de 4 px (200 ms) y suma el cambio de color/fondo */
-  .gobuilder-v2 #precios .pc-actions .button.button-white .icon {
+  .gobuilder-v2 #precios .pc-actions .button.button-white .icon,
+  .gobuilder-v2 .final-section .button.button-white .icon {
     transition: transform 200ms ease-out, color 160ms, background-color 160ms;
   }
+  /* En el botón final el avance de 4 px se define aquí (en #precios lo da la sección 6) */
+  .gobuilder-v2 .final-section .button.button-white:hover .icon,
+  .gobuilder-v2 .final-section .button.button-white:focus-visible .icon { transform: translateX(4px); }
 }
 
 
@@ -984,4 +994,21 @@ html.plans-js .plans-grid.is-in .plans-card:not(.plans-card--pro) { animation-de
   .gobuilder-v2 .plans-swap-out { transition: none; }
   .gobuilder-v2 .plans-swap-in { animation: none; }
   .gobuilder-v2 .plans-card:hover, .gobuilder-v2 .plans-card:focus-within { transform: none; }
+}
+
+/* ===== Bloque final: mismo ancho que .container =====
+   brand.css hace .final-section mas ancho que la columna de contenido.
+   Se iguala a .container (styles.css) con los mismos margenes y breakpoints. */
+.gobuilder-v2 .final-section {
+  width: min(var(--container), calc(100% - 40px));
+  max-width: none;
+}
+@media (min-width: 480px) {
+  .gobuilder-v2 .final-section { width: min(var(--container), calc(100% - 56px)); }
+}
+@media (min-width: 768px) {
+  .gobuilder-v2 .final-section { width: min(var(--container), calc(100% - 80px)); }
+}
+@media (min-width: 1024px) {
+  .gobuilder-v2 .final-section { width: min(var(--container), calc(100% - 96px)); }
 }

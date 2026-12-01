@@ -178,7 +178,26 @@
   fitBleed();
   window.addEventListener('resize', requestFit);
   window.addEventListener('load', fitBleed);
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  /* ---- Chips 01–04 (.dev-list): cada <li> pasa a <button aria-pressed>; sin JS quedan como texto ---- */
+  const chipList = root.querySelector('.dev-list');
+  const items = chipList ? [...chipList.children].map(li => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'dev-item';
+    b.setAttribute('aria-pressed', 'false');
+    b.append(...li.childNodes);
+    li.appendChild(b);
+    return b;
+  }) : [];
+  const mark = n => items.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    /* Estado final completo: chip 04 activo y los clics solo cambian el resaltado */
+    mark(items.length - 1);
+    items.forEach((b, i) => b.addEventListener('click', () => mark(i)));
+    return;
+  }
 
   root.classList.add('dev-js');
   const lines = [...visual.querySelectorAll('.dev-ln')];
@@ -218,6 +237,14 @@
     done: () => { chip.dataset.state = '3'; }
   };
 
+  /* Fases de los chips: índice de la PRIMERA línea de cada fase. Con las 13 líneas actuales:
+     0 → import … useFetch (0–3) · 1 → return ( · <Panel> · <Cabecera /> · <Form /> (4–7) · 2 → <Tabla /> · <Grafico /> (8–9)
+     3 → </Panel> · ); · } (10–12). Una fase acaba donde empieza la siguiente. */
+  const PHASES = [0, 4, 8, 10];
+  const phaseOf = index => PHASES.reduce((n, start, i) => (index >= start ? i : n), 0);
+  const phaseEnd = n => (n + 1 < PHASES.length ? PHASES[n + 1] : lines.length) - 1;
+  let finished = false;   // la escritura completa llegó al final al menos una vez desde el último reinicio
+
   const reset = () => {
     token += 1;
     lines.forEach(line => {
@@ -228,12 +255,44 @@
     chip.removeAttribute('data-state');
   };
 
-  const run = async () => {
+  /* Estado final de cada data-reveal sin animar (para los saltos): sin destello ni loader visible */
+  const settle = id => {
+    if (!id) return;
+    if (id === 'chip') { chip.dataset.state = '1'; chip.classList.add('is-on'); }
+    else if (id === 'loader') chip.dataset.state = '2';
+    else if (id === 'done') chip.dataset.state = '3';
+    else { const el = find(id); if (el) el.classList.add('is-on'); }
+  };
+  /* Deja escritas las líneas 0..last (con sus piezas del lienzo) y vacías las siguientes, sin transiciones.
+     reset() incrementa token, así que cualquier escritura en curso se detiene en su siguiente espera. */
+  const renderUpTo = last => {
     reset();
+    visual.classList.add('no-tr');
+    lines.forEach((line, index) => {
+      if (index > last) return;
+      line.classList.add('dev-written');
+      line.querySelector('.dev-t').style.maxWidth = 'none';
+      settle(line.dataset.reveal);
+    });
+    lines[last].classList.add('dev-end');
+    mark(phaseOf(last));
+    void visual.offsetWidth;
+    visual.classList.remove('no-tr');
+  };
+
+  /* Escribe desde la línea `from` hasta el final. from = 0 reinicia todo; from > 0 continúa sobre lo ya escrito. */
+  const run = async (from = 0) => {
+    if (from === 0) { reset(); finished = false; }
+    else {
+      token += 1;
+      lines.forEach(line => line.classList.remove('dev-end', 'is-typing'));
+    }
     const mine = token;
     state = 'running';
-    for (let index = 0; index < lines.length; index += 1) {
+    if (from > 0 && from < lines.length && !(await sleep(PAUSE, mine))) return;
+    for (let index = from; index < lines.length; index += 1) {
       const line = lines[index];
+      mark(phaseOf(index));
       const target = line.querySelector('.dev-t');
       const text = target.textContent;
       const indent = text.length - text.trimStart().length;
@@ -251,7 +310,9 @@
       if (index < lines.length - 1 && !(await sleep(PAUSE, mine))) return;
     }
     lines[lines.length - 1].classList.add('dev-end');
+    mark(PHASES.length - 1);
     state = 'done';
+    finished = true;
     doneAt = Date.now();
   };
 
@@ -269,6 +330,48 @@
   } else {
     run();
   }
+
+  /* ---- Chips: saltan a su fase y pausan; al soltar se continúa desde la línea siguiente a esa fase ----
+     hover (solo ratón con puntero fino) y foco de teclado pausan mientras duran; el clic (también táctil) pausa 6 s. */
+  const chipFine = window.matchMedia('(hover: hover) and (pointer: fine)');
+  let hovered = false, focused = false, holdTimer = 0, pausedAt = -1;
+  const jumpTo = n => {
+    if (state !== 'paused') state = 'paused';
+    pausedAt = phaseEnd(n);
+    renderUpTo(pausedAt);
+  };
+  const resume = () => {
+    if (hovered || focused || holdTimer || state !== 'paused') return;
+    if (finished) { renderUpTo(lines.length - 1); state = 'done'; return; }   // ya había terminado: estado final completo
+    run(pausedAt + 1);
+  };
+  items.forEach((b, i) => {
+    b.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'mouse' || !chipFine.matches) return;
+      hovered = true;
+      jumpTo(i);
+    });
+    b.addEventListener('pointerleave', event => {
+      if (event.pointerType !== 'mouse' || !hovered) return;
+      hovered = false;
+      resume();
+    });
+    b.addEventListener('focus', () => {
+      if (!b.matches(':focus-visible')) return;   // el foco por clic/toque lo gestiona el clic
+      focused = true;
+      jumpTo(i);
+    });
+    b.addEventListener('blur', () => {
+      if (!focused) return;
+      focused = false;
+      resume();
+    });
+    b.addEventListener('click', () => {
+      jumpTo(i);
+      clearTimeout(holdTimer);
+      holdTimer = setTimeout(() => { holdTimer = 0; resume(); }, 6000);
+    });
+  });
 
   /* Hover sobre una línea ya escrita: resalta su elemento del lienzo */
   const fine = window.matchMedia('(min-width: 960px) and (hover: hover) and (pointer: fine)');
@@ -454,5 +557,36 @@
     dev.style.setProperty('--px', 0);
     dev.style.setProperty('--py', 0);
     parTimer = setTimeout(() => dev.classList.remove('is-par'), 380);
+  });
+})();
+
+/* Preguntas frecuentes: con ratón, al pasar por una pregunta se despliega su respuesta y se cierran las demás (acordeón).
+   Se usa pointermove con 120 ms de intención, no pointerenter, para que el desplazamiento del contenido al abrir/cerrar
+   no despliegue en cascada la pregunta que queda bajo el cursor sin que este se mueva. El clic sigue funcionando como siempre
+   (táctil y teclado incluidos). Al salir de la lista queda abierta la última. */
+(() => {
+  'use strict';
+  const list = document.querySelector('#preguntas-frecuentes .faq-list');
+  if (!list) return;
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const items = [...list.querySelectorAll('details')];
+  let timer = 0;
+  let pending = null;
+  const openOnly = target => items.forEach(item => { item.open = item === target; });
+  items.forEach(item => {
+    item.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse' || !fine.matches || item.open || pending === item) return;
+      clearTimeout(timer);
+      pending = item;
+      timer = setTimeout(() => {
+        pending = null;
+        if (item.matches(':hover')) openOnly(item);
+      }, 120);
+    });
+    item.addEventListener('pointerleave', () => {
+      if (pending !== item) return;
+      clearTimeout(timer);
+      pending = null;
+    });
   });
 })();

@@ -18,10 +18,10 @@
   <meta property="og:image:alt" content="GoNet Dynamics Technologies">
   <!-- Dominio definitivo pendiente: no se añade canonical ni og:url. -->
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/css/styles.css?v=7">
-  <link rel="stylesheet" href="assets/css/brand.css?v=16">
-  <link rel="stylesheet" href="assets/css/home.css?v=75">
-  <script src="assets/js/script.js?v=6" defer></script>
-  <script src="assets/js/home.js?v=20" defer></script>
+  <link rel="stylesheet" href="assets/css/brand.css?v=17">
+  <link rel="stylesheet" href="assets/css/home.css?v=92">
+  <script src="assets/js/script.js?v=7" defer></script>
+  <script src="assets/js/home.js?v=22" defer></script>
 </head>
 <body class="corporate-home">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -64,7 +64,7 @@
           </div></div>
         </details>
         <a class="nav-direct" href="soporte/">Recursos</a>
-        <a class="nav-direct" href="precios/">Precios</a>
+        <a class="nav-direct" href="gobuilder-erp/#planes">Precios</a>
         <a class="nav-direct corporate-contact-link" href="contacto/">Contacto</a>
         <a class="button button-small button-dark header-cta" href="contacto/">Hablar con nosotros <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
       </nav>
@@ -175,13 +175,14 @@
       </div>
     </section>
 
+    <div class="container svc-duo">
     <section id="desarrollo-a-medida" class="section corporate-development dev" aria-labelledby="development-title" tabindex="-1">
-      <div class="container">
         <div class="dev-panel">
           <div class="dev-copy">
             <p class="eyebrow">Desarrollo a medida</p>
             <h2 id="development-title"><span class="dev-l">Cuando tu empresa</span> <span class="dev-l">necesita algo diferente.</span></h2>
             <p class="dev-lead">Cada negocio tiene sus propios procesos y desafíos. Diseñamos soluciones de software adaptadas a necesidades específicas, con el objetivo de facilitar el trabajo y mejorar la gestión de la información.</p>
+            <ul class="chip-list dev-list" aria-label="Qué incluye el desarrollo a medida"><li>Integraciones y APIs</li><li>Aplicaciones web a medida</li><li>Paneles y cuadros de mando</li><li>Automatización de procesos</li></ul>
             <a class="button button-dark" href="contacto/">Cuéntanos tu proyecto <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
           </div>
           <div class="dev-visual" aria-hidden="true">
@@ -223,11 +224,9 @@
           </div>
         </div>
         </div>
-      </div>
     </section>
 
     <section id="diseno-web" class="section corporate-web web" aria-labelledby="web-title" tabindex="-1">
-      <div class="container">
         <div class="web-panel">
           <div class="web-head">
             <div class="web-copy">
@@ -237,7 +236,7 @@
               <a class="button button-white" href="diseno-web/">Descubrir diseño web <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
             </div>
             <!-- La lista se convierte en grupo de botones (aria-pressed) con home.js; sin JS queda como texto. -->
-            <ul id="web-servicios" class="web-list" tabindex="-1" aria-label="Qué incluye el diseño web"><li><span class="web-n">01 /</span><span class="web-t">Diseño UX/UI</span></li><li><span class="web-n">02 /</span><span class="web-t">Desarrollo web responsive</span></li><li><span class="web-n">03 /</span><span class="web-t">Sitios corporativos</span></li><li><span class="web-n">04 /</span><span class="web-t">Estructura orientada a posicionamiento y conversión</span></li></ul>
+            <ul id="web-servicios" class="web-list chip-list" tabindex="-1" aria-label="Qué incluye el diseño web"><li><span class="web-n">01 /</span><span class="web-t">Diseño UX/UI</span></li><li><span class="web-n">02 /</span><span class="web-t">Desarrollo web responsive</span></li><li><span class="web-n">03 /</span><span class="web-t">Sitios corporativos</span></li><li><span class="web-n">04 /</span><span class="web-t">Estructura orientada a posicionamiento y conversión</span></li></ul>
           </div>
           <div class="web-stage">
             <p class="web-sr">Animación de un wireframe que se convierte en diseño web en portátil y móvil</p>
@@ -248,13 +247,13 @@
             </div>
           </div>
         </div>
-      </div>
     </section>
+    </div>
 
     <section id="enfoque" class="section process-section corporate-process" aria-labelledby="process-title">
-      <div class="container"><div class="section-heading centered"><p class="eyebrow">NUESTRO ENFOQUE</p><h2 id="process-title">La tecnología debe adaptarse a tu negocio. No al revés.</h2><p>Nuestro enfoque parte de entender qué necesita tu empresa, identificar las herramientas adecuadas y facilitar su incorporación al trabajo diario.</p></div>
+      <div class="container"><div class="section-heading split-heading"><div><p class="eyebrow">NUESTRO ENFOQUE</p><h2 id="process-title">La tecnología debe adaptarse a tu negocio. No al revés.</h2></div><p>Nuestro enfoque parte de entender qué necesita tu empresa, identificar las herramientas adecuadas y facilitar su incorporación al trabajo diario.</p></div>
         <!-- Etapas propuestas para marketing: confirmar alcance comercial antes de publicar compromisos. -->
-        <ol class="process-grid"><li><span class="step-number" aria-hidden="true">01</span><h3>Entender</h3><p>Escuchamos tus necesidades y los procesos que quieres mejorar.</p></li><li><span class="step-number" aria-hidden="true">02</span><h3>Definir</h3><p>Identificamos el alcance y la solución tecnológica más apropiada.</p></li><li><span class="step-number" aria-hidden="true">03</span><h3>Construir o configurar</h3><p>Preparamos la solución según el proyecto y sus requisitos.</p></li><li><span class="step-number" aria-hidden="true">04</span><h3>Acompañar</h3><p>Facilitamos orientación y recursos durante la puesta en marcha, según el servicio contratado.</p></li></ol>
+        <ol class="benefits-grid process-steps"><li class="benefit-card"><span class="icon-box step-box" aria-hidden="true">01</span><h3>Entender</h3><p>Escuchamos tus necesidades y los procesos que quieres mejorar.</p></li><li class="benefit-card"><span class="icon-box step-box" aria-hidden="true">02</span><h3>Definir</h3><p>Identificamos el alcance y la solución tecnológica más apropiada.</p></li><li class="benefit-card"><span class="icon-box step-box" aria-hidden="true">03</span><h3>Construir o configurar</h3><p>Preparamos la solución según el proyecto y sus requisitos.</p></li><li class="benefit-card"><span class="icon-box step-box" aria-hidden="true">04</span><h3>Acompañar</h3><p>Facilitamos orientación y recursos durante la puesta en marcha, según el servicio contratado.</p></li></ol>
       </div>
     </section>
 

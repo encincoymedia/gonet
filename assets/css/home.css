@@ -4,7 +4,11 @@
 .corporate-home .hero-intro { max-width: 870px; }
 .corporate-home .hero .eyebrow { letter-spacing: .6px; }
 .corporate-home .corporate-capabilities { padding-bottom: 0; }
-.corporate-home .corporate-capabilities .section-heading { margin-bottom: 36px; }
+.corporate-home :is(.corporate-capabilities, .corporate-process) .section-heading { margin-bottom: 36px; }
+/* "Nuestro enfoque": mismo diseño que "Qué hacemos" (cabecera en dos columnas y tarjetas benefit-card);
+   el número de cada paso va dentro del círculo en lugar del icono. */
+.corporate-home .process-steps { margin: 0; padding: 0; list-style: none; }
+.corporate-home .process-steps .step-box { font-size: 15px; font-weight: 600; letter-spacing: 0; line-height: 1; }
 .corporate-home .corporate-development { padding-top: calc(var(--space-section) + 64px); padding-bottom: 0; }
 .corporate-home .corporate-web { padding-top: var(--space-section); }
 .corporate-home .corporate-web .button { margin-top: 30px; }
@@ -29,36 +33,36 @@
    Hover (solo con ratón): la tarjeta sube 6 px y pasa a #EEF1FF con sombra azul suave; el círculo se rellena de #254CFF
    con el icono en blanco, que crece y gira un poco; una barra #254CFF se dibuja de izquierda a derecha en la base.
    Solo transform/opacity/color (Safari y Edge); con prefers-reduced-motion no hay movimiento. */
-.corporate-home .corporate-capabilities .benefit-card {
+.corporate-home :is(.corporate-capabilities, .corporate-process) .benefit-card {
   position: relative; overflow: hidden; background: #F4F6FC; color: #07182e;
   transition: transform .4s cubic-bezier(.2, .8, .2, 1), background-color .3s ease, box-shadow .4s ease;
 }
-.corporate-home .corporate-capabilities .benefit-card h3 { color: #07182e; }
-.corporate-home .corporate-capabilities .benefit-card p { color: var(--text); }
-.corporate-home .corporate-capabilities .benefit-card .icon-box {
+.corporate-home :is(.corporate-capabilities, .corporate-process) .benefit-card h3 { color: #07182e; }
+.corporate-home :is(.corporate-capabilities, .corporate-process) .benefit-card p { color: var(--text); }
+.corporate-home :is(.corporate-capabilities, .corporate-process) .benefit-card .icon-box {
   background: #D5DEFF; color: #254CFF;
   transition: background-color .3s ease, color .3s ease, transform .45s cubic-bezier(.2, .8, .2, 1);
 }
-.corporate-home .corporate-capabilities .benefit-card .icon-box .icon {
+.corporate-home :is(.corporate-capabilities, .corporate-process) .benefit-card .icon-box .icon {
   color: inherit; transition: transform .45s cubic-bezier(.2, .8, .2, 1);
 }
-.corporate-home .corporate-capabilities .benefit-card::after {
+.corporate-home :is(.corporate-capabilities, .corporate-process) .benefit-card::after {
   content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #254CFF;
   transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s cubic-bezier(.2, .8, .2, 1);
 }
 @media (hover: hover) {
-  .corporate-home .corporate-capabilities .benefit-card:hover {
+  .corporate-home :is(.corporate-capabilities, .corporate-process) .benefit-card:hover {
     background: #EEF1FF; transform: translateY(-6px); box-shadow: 0 22px 36px -24px rgba(37, 76, 255, .5);
   }
-  .corporate-home .corporate-capabilities .benefit-card:hover .icon-box { background: #254CFF; color: #fff; transform: scale(1.1); }
-  .corporate-home .corporate-capabilities .benefit-card:hover .icon-box .icon { transform: rotate(-8deg); }
-  .corporate-home .corporate-capabilities .benefit-card:hover::after { transform: scaleX(1); }
+  .corporate-home :is(.corporate-capabilities, .corporate-process) .benefit-card:hover .icon-box { background: #254CFF; color: #fff; transform: scale(1.1); }
+  .corporate-home :is(.corporate-capabilities, .corporate-process) .benefit-card:hover .icon-box .icon { transform: rotate(-8deg); }
+  .corporate-home :is(.corporate-capabilities, .corporate-process) .benefit-card:hover::after { transform: scaleX(1); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .corporate-home .corporate-capabilities .benefit-card, .corporate-home .corporate-capabilities .benefit-card .icon-box,
-  .corporate-home .corporate-capabilities .benefit-card .icon-box .icon, .corporate-home .corporate-capabilities .benefit-card::after { transition: none; }
-  .corporate-home .corporate-capabilities .benefit-card:hover, .corporate-home .corporate-capabilities .benefit-card:hover .icon-box,
-  .corporate-home .corporate-capabilities .benefit-card:hover .icon-box .icon { transform: none; }
+  .corporate-home :is(.corporate-capabilities, .corporate-process) .benefit-card, .corporate-home :is(.corporate-capabilities, .corporate-process) .benefit-card .icon-box,
+  .corporate-home :is(.corporate-capabilities, .corporate-process) .benefit-card .icon-box .icon, .corporate-home :is(.corporate-capabilities, .corporate-process) .benefit-card::after { transition: none; }
+  .corporate-home :is(.corporate-capabilities, .corporate-process) .benefit-card:hover, .corporate-home :is(.corporate-capabilities, .corporate-process) .benefit-card:hover .icon-box,
+  .corporate-home :is(.corporate-capabilities, .corporate-process) .benefit-card:hover .icon-box .icon { transform: none; }
 }
 
 /* Botón principal del hero ("Explorar soluciones"): mismo hover que el de la página de GoBuilder.
@@ -490,6 +494,7 @@
    data-reveal añade .is-on al elemento del lienzo cuando termina de escribirse (nada aparece antes). El estado base (arriba)
    es el FINAL, que es lo que ven sin JS y con reduced-motion. */
 .dev-js .dev-t { max-width: 0; }
+.dev-js .no-tr, .dev-js .no-tr * { transition: none !important; }   /* saltos desde los chips: sin transiciones */
 .dev-js .dev-caret { opacity: 0; animation: none; }
 .dev-js .dev-ln.is-typing .dev-caret { opacity: 1; }
 .dev-js .dev-ln.dev-end .dev-caret { opacity: 1; animation: dev-blink 1s linear infinite; }
@@ -664,3 +669,94 @@
 @media (max-width: 959px) {
   .web-stage { padding-bottom: 8px; }
 }
+
+/* Desarrollo a medida + Diseño web, debajo de GoBuilder (.svc-duo). Solo CSS; el HTML no cambia.
+   Tarjeta (igual en las dos): padding 12px y radio de .sol-panel (28 → 32px) →
+     1) escenario de ilustración arriba (order: -1), alto fijo --stage-h, radio 20px y fondo un tono distinto de la tarjeta;
+     2) contenido: eyebrow → h2 → párrafo → (chips 01–04) → botón abajo (margin-top: auto).
+   Las dos ilustraciones miden lo mismo: --ill-w = 80% del escenario, limitado por su alto (proporción 16:10).
+   Su interior ya escala por ancho (--u en código, cqw en portátil/móvil), así que basta con fijar el ancho. */
+.svc-duo { --stage-h: clamp(220px, 50vw, 320px); display: grid; gap: 24px; align-items: stretch; padding-block: var(--space-section); }
+.corporate-home .svc-duo > .section { display: flex; padding: 0; }
+.svc-duo .dev-panel, .svc-duo .web-panel { display: flex; flex: 1 1 auto; flex-direction: column; align-items: stretch; width: 100%; margin: 0; padding: 12px; border-radius: 28px; }
+
+/* 1) Escenario */
+.svc-duo .dev-visual, .svc-duo .web-stage {
+  --ill-w: min(80cqi, calc((var(--stage-h) - 48px) * 1.6));
+  container-type: inline-size; order: -1; position: relative; display: flex; align-items: center; justify-content: center;
+  flex: 0 0 auto; width: 100%; max-width: none; height: var(--stage-h); margin: 0; padding: 0; border-radius: 20px; overflow: hidden;
+}
+.svc-duo .dev-visual { background: #E6EAF4; }
+.svc-duo .web-stage { background: #0F2440; }
+
+/* Ventana de código: ancho --ill-w, 16:10, interior en --u = ancho de pantalla / 740 en todos los anchos */
+.svc-duo .dev-win { container-type: inline-size; flex: 0 0 auto; width: var(--ill-w); height: calc(var(--ill-w) / 1.6); aspect-ratio: auto; padding: calc(var(--ill-w) * .014); border-radius: calc(var(--ill-w) * .022); }
+.svc-duo .dev-screen { --u: calc(100cqw / 740); display: flex; flex-direction: column; height: 100%; }
+.svc-duo .dev-body { flex: 1 1 0%; min-height: 0; grid-template-columns: minmax(0, 45%) minmax(0, 55%); }
+.svc-duo .dev-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+/* Chip dentro de la barra de la ventana, a la derecha (la barra de URL ocupa como mucho el 38%, no se solapan).
+   Barra = 40/740 del ancho de pantalla ≈ 5,25% de --ill-w; chip ≈ 4,2% de --ill-w de alto, centrado en ella. */
+.svc-duo .dev-chip {
+  top: calc((var(--stage-h) - var(--ill-w) / 1.6) / 2 + var(--ill-w) * .0193);
+  right: calc((100cqi - var(--ill-w)) / 2 + var(--ill-w) * .03);
+  padding: calc(var(--ill-w) * .008) calc(var(--ill-w) * .016); font-size: calc(var(--ill-w) * .026);
+  box-shadow: 0 0 0 1px rgba(7, 24, 46, .08);
+}
+.svc-duo .dev-s { gap: .5em; }
+.svc-duo .dev-dot { width: .6em; height: .6em; }
+.svc-duo .dev-ok { width: 1em; height: 1em; }
+.svc-duo .dev-ok::after { left: 34%; top: 18%; width: 26%; height: 50%; border-width: 0 .14em .14em 0; }
+
+/* Portátil + móvil: mismo ancho aparente que la ventana de código */
+.svc-duo .web-devices { --off: 14%; --pr: .2326; flex: 0 0 auto; left: 0; width: var(--ill-w); margin: 0; padding-bottom: 0; }
+.svc-duo .web-lapw { margin-left: 6%; }
+
+/* 2) Contenido */
+.svc-duo .dev-copy, .svc-duo .web-head { display: flex; flex: 1 1 auto; flex-direction: column; align-items: flex-start; padding: clamp(24px, 3vw, 36px); }
+.svc-duo .web-copy { display: contents; }
+.svc-duo .dev .eyebrow, .svc-duo .web .eyebrow { display: flex; margin: 0 0 16px; }
+.svc-duo .dev-copy h2, .svc-duo .web-copy h2 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); line-height: 1.15; }
+.svc-duo .dev-lead, .svc-duo .web-lead { max-width: 46ch; margin: 16px 0 0; font-size: 16px; line-height: 1.6; }
+.corporate-home .svc-duo .dev-copy .button, .corporate-home .svc-duo .web-copy .button { order: 2; margin-top: auto; }
+.svc-duo .web-lead { margin-bottom: 0; }
+
+/* Chips (.chip-list): fila de pastillas entre el párrafo y el botón, común a las dos tarjetas.
+   En diseño web home.js convierte cada <li> en <button class="web-item" aria-pressed> sincronizado con la animación;
+   en desarrollo los chips son estáticos (sin estado activo). Solo cambian los colores según la tarjeta. */
+.svc-duo .chip-list { order: 1; display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 28px; padding: 0; list-style: none; }
+.svc-duo .chip-list li { display: block; max-width: 100%; margin: 0; }
+.svc-duo .chip-list .web-item, .svc-duo .chip-list .dev-item, .svc-duo .chip-list li:not(:has(button)) { display: inline-flex; font-family: inherit; align-items: center; width: auto; max-width: 100%; padding: 7px 14px; border: 0; border-radius: 100px; font-size: 14px; font-weight: 500; line-height: 1.3; letter-spacing: 0; text-wrap: balance; }
+.svc-duo .chip-list .web-t { font: inherit; letter-spacing: inherit; text-wrap: balance; }
+.svc-duo .dev-lead { margin-bottom: 0; }
+/* Tarjeta clara (desarrollo): gris azulado suave + navy; activo en azul de marca con texto blanco (≈ 6,5:1).
+   home.js convierte cada <li> en <button class="dev-item" aria-pressed> que sigue las fases de la animación. */
+.svc-duo .dev-item, .svc-duo .dev-list li:not(:has(button)) { background: #E6EAF4; color: #07182e; }
+.svc-duo .dev-item { cursor: pointer; transition: background-color .25s ease, color .25s ease; }
+.svc-duo .dev-item[aria-pressed="true"] { background: #254CFF; color: #fff; }
+.svc-duo .dev-item:focus-visible { outline: 3px solid #254CFF; outline-offset: 2px; }
+@media (hover: hover) { .svc-duo .dev-item:hover:not([aria-pressed="true"]) { background: #D9DFEE; } }
+/* Tarjeta oscura (diseño web): blanco translúcido; activo en cian con texto navy */
+.svc-duo .web-item, .svc-duo .web-list li:not(:has(button)) { background: rgba(255, 255, 255, .08); color: rgba(255, 255, 255, .72); }
+.svc-duo .web-item::before, .svc-duo .web-n { display: none; }
+.svc-duo .web-item:hover .web-t { transform: none; }
+.svc-duo .web-item[aria-pressed="true"] { background: #00C5E8; color: #07182e; }
+@media (hover: hover) { .svc-duo .web-item:hover:not([aria-pressed="true"]) { background: rgba(255, 255, 255, .14); color: #fff; } }
+
+@media (min-width: 960px) {
+  .svc-duo .dev-panel, .svc-duo .web-panel { border-radius: 32px; }
+}
+@media (min-width: 1024px) {
+  .svc-duo { --stage-h: clamp(260px, 24vw, 340px); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+/* Preguntas frecuentes: la respuesta aparece con un fundido corto al desplegarse (hover o clic) */
+.corporate-home .faq-list details[open] .faq-answer { animation: faq-in .3s ease; }
+@keyframes faq-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .corporate-home .faq-list details[open] .faq-answer { animation: none; } }
+
+/* Botón blanco del bloque final ("Contactar con GoNet"): mismo hover que los de GoBuilder y Diseño web */
+.corporate-home .final-section .button-white { transition: background-color .25s ease, color .25s ease, box-shadow .25s ease; }
+.corporate-home .final-section .button-white .icon { transition: transform .25s ease, background-color .25s ease, color .25s ease; }
+.corporate-home .final-section .button-white:hover { background: #254CFF; color: #fff; box-shadow: 0 10px 20px -12px rgba(37, 76, 255, .55); }
+.corporate-home .final-section .button-white:hover .icon { background: #fff; color: #254CFF; transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce) { .corporate-home .final-section .button-white .icon { transition: none; } }
