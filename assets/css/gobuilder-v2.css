@@ -750,7 +750,7 @@
 
 /* ---- 4. Escritorio (>= 1024px): foto vertical a la derecha que sobresale 40 px por arriba y por abajo */
 @media (min-width: 1024px) {
-  .gobuilder-v2 #precios { padding-top: 56px; }     /* hueco para el saliente superior (la sección base tiene padding-top: 0) */
+  .gobuilder-v2 #precios { padding-top: 56px; margin-bottom: 40px; }     /* hueco para el saliente superior (la sección base tiene padding-top: 0); margin-bottom: aire para el saliente inferior ahora que le sigue «Dedica menos tiempo…» */
   .gobuilder-v2 #precios .pricing-panel {
     --pc-px: 50px;
     --pc-py: 50px;
@@ -855,4 +855,133 @@
   .gobuilder-v2 #precios .pricing-panel > .pc-shot {
     right: calc(var(--pc-px) + 90px);
   }
+}
+
+
+/* ==========================================================================
+   Planes y precios (#planes) · prefijo .plans-*
+   Fondo claro de la página; Build Start y Build Premium en blanco con borde fino y Build Pro en navy
+   (#07182e) con borde superior de 3px #254CFF. Acento por plan: --accent (Start #00C5E8, Pro #254CFF,
+   Premium #7437F5), usado en los checks y en el borde al pasar el cursor.
+   Entrada escalonada (primero la destacada) con animation + fill backwards: al terminar no queda
+   ningún transform fijado, así que el hover (-4px) sigue funcionando. Sin JS o con reduced-motion
+   todo se ve de inmediato.
+   ========================================================================== */
+.gobuilder-v2 .plans-section { padding-block: clamp(64px, 7vw, 96px); }   /* arriba también: ahora le precede el panel navy #diferenciales */
+.gobuilder-v2 .plans-head { max-width: 760px; margin: 0 auto 56px; text-align: center; }
+.gobuilder-v2 .plans-eyebrow { color: #7437F5; font-size: 14px; font-weight: 600; margin-bottom: 18px; }
+.gobuilder-v2 .plans-head h2 { color: var(--navy); }
+.gobuilder-v2 .plans-head > p:last-child { margin: 22px auto 0; max-width: 640px; color: var(--text); font-size: 17px; line-height: 1.6; }
+
+.gobuilder-v2 .plans-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 18px; }
+.gobuilder-v2 .plans-card {
+  --accent: #00C5E8;
+  position: relative; display: flex; flex-direction: column;
+  padding: 32px 28px 30px;
+  color: var(--navy); background: #fff;
+  border: 1px solid var(--border); border-radius: 24px;
+  transition: transform .25s cubic-bezier(.2, .8, .2, 1), border-color .25s, box-shadow .25s;
+}
+.gobuilder-v2 .plans-card--pro { --accent: #254CFF; order: -1; color: #fff; background: #07182e; border-color: #07182e; border-top: 3px solid #254CFF; }
+.gobuilder-v2 .plans-card--premium { --accent: #7437F5; }
+.gobuilder-v2 .plans-card:hover,
+.gobuilder-v2 .plans-card:focus-within {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 22px 44px -26px rgba(7, 24, 46, .4);
+}
+.gobuilder-v2 .plans-card--pro:hover,
+.gobuilder-v2 .plans-card--pro:focus-within { border-color: #254CFF; box-shadow: 0 26px 50px -24px rgba(37, 76, 255, .55); }
+
+.gobuilder-v2 .plans-badge {
+  position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%);
+  padding: 6px 16px; border-radius: 100px;
+  font-size: 13px; font-weight: 600; line-height: 1.4; white-space: nowrap;
+  color: #fff; background: #254CFF;
+}
+.gobuilder-v2 .plans-name { margin: 0; font-size: 26px; font-weight: 400; line-height: 1.2; letter-spacing: -.5px; }
+.gobuilder-v2 .plans-name strong { font-weight: 700; }
+.gobuilder-v2 .plans-price { display: flex; align-items: baseline; gap: 6px; margin: 22px 0 0; font-size: 48px; font-weight: 700; line-height: 1.05; letter-spacing: -1.6px; color: inherit; }
+.gobuilder-v2 .plans-cents { font-size: .5em; letter-spacing: -.5px; }
+.gobuilder-v2 .plans-per { font-size: 17px; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+.gobuilder-v2 .plans-meta { margin: 8px 0 0; font-size: 15px; font-weight: 500; color: var(--muted); }
+.gobuilder-v2 .plans-note { margin: 4px 0 0; font-size: 14px; font-weight: 500; color: #00C5E8; }
+.gobuilder-v2 .plans-desc { margin: 20px 0 0; font-size: 16px; line-height: 1.55; color: var(--text); }
+.gobuilder-v2 .plans-card--pro .plans-per,
+.gobuilder-v2 .plans-card--pro .plans-meta { color: #b9c9da; }
+.gobuilder-v2 .plans-card--pro .plans-desc { color: #d6e3ef; }
+
+.gobuilder-v2 .plans-list { flex: 1 1 auto; display: grid; align-content: start; gap: 13px; margin: 24px 0 28px; padding: 22px 0 0; list-style: none; border-top: 1px solid var(--border); }
+.gobuilder-v2 .plans-card--pro .plans-list { border-top-color: #25405f; }
+.gobuilder-v2 .plans-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 15px; line-height: 1.45; }
+.gobuilder-v2 .plans-check { width: 20px; height: 20px; margin-top: 1px; stroke-width: 2.2; color: var(--accent); }
+.gobuilder-v2 .plans-list .plans-pro-item { margin-inline: -14px; padding: 12px 14px; border-radius: 14px; background: rgba(37, 76, 255, .2); box-shadow: inset 0 0 0 1px rgba(0, 197, 232, .4); }
+.gobuilder-v2 .plans-list .plans-pro-item .plans-bolt { color: #00C5E8; fill: rgba(0, 197, 232, .25); }
+.gobuilder-v2 .plans-pill { display: inline-block; padding: 1px 9px; border-radius: 100px; font-size: 12px; font-weight: 700; line-height: 1.5; letter-spacing: .02em; vertical-align: 1px; color: #07182e; background: #00C5E8; }
+
+/* Botones: <a> o <button>, mismo aspecto. */
+.gobuilder-v2 .plans-btn { width: 100%; font-family: inherit; font-size: 15px; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s, box-shadow .2s; }
+.gobuilder-v2 .plans-btn--outline { color: var(--navy); background: transparent; border: 1.5px solid var(--navy); }
+.gobuilder-v2 .plans-btn--outline:hover { color: #fff; background: var(--navy); border-color: var(--navy); }
+.gobuilder-v2 .plans-btn--primary { color: var(--navy); background: #fff; border: 1.5px solid #fff; }
+.gobuilder-v2 .plans-btn--primary:hover { color: #fff; background: #254CFF; border-color: #254CFF; }
+.gobuilder-v2 .plans-btn:focus-visible { outline: 3px solid #254CFF; outline-offset: 3px; }
+.gobuilder-v2 .plans-card--pro .plans-btn:focus-visible { outline-color: #00C5E8; }
+
+
+.gobuilder-v2 .plans-help { margin: 52px 0 0; text-align: center; font-size: 16px; color: var(--text); }
+.gobuilder-v2 .plans-help .text-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+
+/* Cabecera de Build Pro: título a la izquierda y selector compacto a la derecha; si no cabe, el selector pasa debajo (a la izquierda) */
+.gobuilder-v2 .plans-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 8px; }
+.gobuilder-v2 .plans-card-head + .plans-pricebox .plans-price { margin-top: 16px; }
+
+/* Selector Mensual / Anual (fondo navy): carril translúcido, pastilla blanca que se desliza */
+.gobuilder-v2 .plans-toggle { position: relative; display: inline-flex; flex: 0 0 auto; margin: 0; padding: 2px; border: 1px solid rgba(255, 255, 255, .12); border-radius: 999px; background: rgba(255, 255, 255, .08); }
+.gobuilder-v2 .plans-toggle[hidden] { display: none; }
+/* La pastilla toma ancho y posición de la opción marcada (los pone el JS; así cada opción mide lo que su texto) */
+.gobuilder-v2 .plans-toggle-thumb { position: absolute; top: 2px; bottom: 2px; left: 0; width: 0; border-radius: 999px; background: #fff; }
+.gobuilder-v2 .plans-toggle.is-ready .plans-toggle-thumb { transition: transform .3s cubic-bezier(.4, 0, .2, 1), width .3s cubic-bezier(.4, 0, .2, 1); }
+.gobuilder-v2 .plans-toggle-opt { position: relative; display: flex; z-index: 1; }
+.gobuilder-v2 .plans-toggle-opt input { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.gobuilder-v2 .plans-toggle-face { display: flex; flex: 1; align-items: center; justify-content: center; gap: 5px; min-height: 22px; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1.2; white-space: nowrap; color: rgba(255, 255, 255, .7); transition: color .3s; }
+.gobuilder-v2 .plans-toggle-opt input:checked + .plans-toggle-face { color: #07182e; }
+.gobuilder-v2 .plans-toggle-opt input:focus-visible + .plans-toggle-face { outline: 3px solid #00C5E8; outline-offset: 2px; }
+.gobuilder-v2 .plans-toggle-tag { padding: 2px 6px; border-radius: 100px; font-size: 10px; font-weight: 700; line-height: 1.2; color: #07182e; background: #00C5E8; }
+
+/* Precio de Build Pro: cambio mensual/anual (salida hacia arriba + entrada desde abajo, ~350 ms) */
+.gobuilder-v2 .plans-amount, .gobuilder-v2 .plans-meta { --swap: 14px; }
+.gobuilder-v2 .plans-meta { --swap: 8px; }
+.gobuilder-v2 .plans-swap-out { opacity: 0; transform: translateY(calc(var(--swap) * -1)); transition: opacity .17s ease-in, transform .17s ease-in; }
+.gobuilder-v2 .plans-swap-in { animation: plans-swap-in .19s ease-out; }
+@keyframes plans-swap-in { from { opacity: 0; transform: translateY(var(--swap)); } }
+.gobuilder-v2 .plans-save { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .3s ease, visibility 0s .3s; }
+.gobuilder-v2 .plans-card--pro.is-annual .plans-save { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .3s ease, visibility 0s; }
+.gobuilder-v2 .plans-save-inner { min-height: 0; overflow: hidden; padding-top: 0; }
+.gobuilder-v2 .plans-saving { display: inline-block; margin-top: 12px; padding: 2px 12px; border-radius: 100px; font-size: 13px; font-weight: 700; line-height: 1.5; color: #07182e; background: #00C5E8; }
+
+/* Entrada escalonada (la clase plans-js la añade el JS solo si no hay reduced-motion) */
+html.plans-js .plans-grid:not(.is-in) .plans-card { opacity: 0; }
+html.plans-js .plans-grid.is-in .plans-card { animation: plans-rise .75s cubic-bezier(.2, .8, .2, 1) backwards; }
+html.plans-js .plans-grid.is-in .plans-card:not(.plans-card--pro) { animation-delay: .2s; }
+@keyframes plans-rise { from { opacity: 0; transform: translateY(30px); } }
+
+@media (min-width: 960px) {
+  .gobuilder-v2 .plans-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
+  .gobuilder-v2 .plans-card { padding: 36px 30px 32px; }
+  .gobuilder-v2 .plans-card--pro { order: 0; margin-block: -18px; padding-block: 54px 50px; }
+  /* Premium no lleva línea de detalle bajo el precio: se reserva su altura para alinear las listas. */
+  .gobuilder-v2 .plans-card--premium .plans-price { margin-bottom: 30px; }
+}
+@media (min-width: 960px) and (max-width: 1119px) {
+  .gobuilder-v2 .plans-card { padding-inline: 22px; }
+  .gobuilder-v2 .plans-price { font-size: 42px; }
+  .gobuilder-v2 .plans-list .plans-pro-item { margin-inline: -10px; padding-inline: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gobuilder-v2 .plans-card, .gobuilder-v2 .plans-btn { transition: none; }
+  .gobuilder-v2 .plans-toggle-thumb, .gobuilder-v2 .plans-toggle-face, .gobuilder-v2 .plans-save { transition: none; }
+  .gobuilder-v2 .plans-swap-out { transition: none; }
+  .gobuilder-v2 .plans-swap-in { animation: none; }
+  .gobuilder-v2 .plans-card:hover, .gobuilder-v2 .plans-card:focus-within { transform: none; }
 }
