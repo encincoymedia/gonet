@@ -4,7 +4,7 @@
 .corporate-home .hero-intro { max-width: 870px; }
 .corporate-home .hero .eyebrow { letter-spacing: .6px; }
 .corporate-home .corporate-capabilities { padding-bottom: 0; }
-.corporate-home :is(.corporate-capabilities, .corporate-process) .section-heading { margin-bottom: 36px; }
+.corporate-home :is(.corporate-capabilities, .corporate-process, .dw-cards) .section-heading { margin-bottom: 36px; }
 /* "Nuestro enfoque": mismo diseño que "Qué hacemos" (cabecera en dos columnas y tarjetas benefit-card);
    el número de cada paso va dentro del círculo en lugar del icono. */
 .corporate-home .process-steps { margin: 0; padding: 0; list-style: none; }
@@ -22,9 +22,6 @@
 .corporate-home .corporate-resource-panel p:not(.eyebrow) { max-width: 790px; margin-top: 20px; }
 .corporate-home .corporate-resource-panel .availability-note { font-size: 13px; color: var(--muted); }
 .corporate-home .corporate-resource-panel .text-link { margin-top: 20px; }
-.corporate-home .footer-brand-name { font-weight: 600; color: var(--navy); }
-.corporate-home .footer-language { display: inline-block; margin-top: 22px; color: var(--muted); font-size: 12px; }
-.corporate-home .footer-brand .brand-official img { width: auto; height: 56px; }
 .corporate-home section[tabindex]:focus, .corporate-home .web-list:focus { outline: 0; }
 
 /* "Qué hacemos": las 4 tarjetas con el mismo diseño que las de beneficios de GoBuilder (fondo #F4F6FC, círculo #D5DEFF,
@@ -33,36 +30,36 @@
    Hover (solo con ratón): la tarjeta sube 6 px y pasa a #EEF1FF con sombra azul suave; el círculo se rellena de #254CFF
    con el icono en blanco, que crece y gira un poco; una barra #254CFF se dibuja de izquierda a derecha en la base.
    Solo transform/opacity/color (Safari y Edge); con prefers-reduced-motion no hay movimiento. */
-.corporate-home :is(.corporate-capabilities, .corporate-process) .benefit-card {
+.corporate-home :is(.corporate-capabilities, .corporate-process, .dw-cards) .benefit-card {
   position: relative; overflow: hidden; background: #F4F6FC; color: #07182e;
   transition: transform .4s cubic-bezier(.2, .8, .2, 1), background-color .3s ease, box-shadow .4s ease;
 }
-.corporate-home :is(.corporate-capabilities, .corporate-process) .benefit-card h3 { color: #07182e; }
-.corporate-home :is(.corporate-capabilities, .corporate-process) .benefit-card p { color: var(--text); }
-.corporate-home :is(.corporate-capabilities, .corporate-process) .benefit-card .icon-box {
+.corporate-home :is(.corporate-capabilities, .corporate-process, .dw-cards) .benefit-card h3 { color: #07182e; }
+.corporate-home :is(.corporate-capabilities, .corporate-process, .dw-cards) .benefit-card p { color: var(--text); }
+.corporate-home :is(.corporate-capabilities, .corporate-process, .dw-cards) .benefit-card .icon-box {
   background: #D5DEFF; color: #254CFF;
   transition: background-color .3s ease, color .3s ease, transform .45s cubic-bezier(.2, .8, .2, 1);
 }
-.corporate-home :is(.corporate-capabilities, .corporate-process) .benefit-card .icon-box .icon {
+.corporate-home :is(.corporate-capabilities, .corporate-process, .dw-cards) .benefit-card .icon-box .icon {
   color: inherit; transition: transform .45s cubic-bezier(.2, .8, .2, 1);
 }
-.corporate-home :is(.corporate-capabilities, .corporate-process) .benefit-card::after {
+.corporate-home :is(.corporate-capabilities, .corporate-process, .dw-cards) .benefit-card::after {
   content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #254CFF;
   transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s cubic-bezier(.2, .8, .2, 1);
 }
 @media (hover: hover) {
-  .corporate-home :is(.corporate-capabilities, .corporate-process) .benefit-card:hover {
+  .corporate-home :is(.corporate-capabilities, .corporate-process, .dw-cards) .benefit-card:hover {
     background: #EEF1FF; transform: translateY(-6px); box-shadow: 0 22px 36px -24px rgba(37, 76, 255, .5);
   }
-  .corporate-home :is(.corporate-capabilities, .corporate-process) .benefit-card:hover .icon-box { background: #254CFF; color: #fff; transform: scale(1.1); }
-  .corporate-home :is(.corporate-capabilities, .corporate-process) .benefit-card:hover .icon-box .icon { transform: rotate(-8deg); }
-  .corporate-home :is(.corporate-capabilities, .corporate-process) .benefit-card:hover::after { transform: scaleX(1); }
+  .corporate-home :is(.corporate-capabilities, .corporate-process, .dw-cards) .benefit-card:hover .icon-box { background: #254CFF; color: #fff; transform: scale(1.1); }
+  .corporate-home :is(.corporate-capabilities, .corporate-process, .dw-cards) .benefit-card:hover .icon-box .icon { transform: rotate(-8deg); }
+  .corporate-home :is(.corporate-capabilities, .corporate-process, .dw-cards) .benefit-card:hover::after { transform: scaleX(1); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .corporate-home :is(.corporate-capabilities, .corporate-process) .benefit-card, .corporate-home :is(.corporate-capabilities, .corporate-process) .benefit-card .icon-box,
-  .corporate-home :is(.corporate-capabilities, .corporate-process) .benefit-card .icon-box .icon, .corporate-home :is(.corporate-capabilities, .corporate-process) .benefit-card::after { transition: none; }
-  .corporate-home :is(.corporate-capabilities, .corporate-process) .benefit-card:hover, .corporate-home :is(.corporate-capabilities, .corporate-process) .benefit-card:hover .icon-box,
-  .corporate-home :is(.corporate-capabilities, .corporate-process) .benefit-card:hover .icon-box .icon { transform: none; }
+  .corporate-home :is(.corporate-capabilities, .corporate-process, .dw-cards) .benefit-card, .corporate-home :is(.corporate-capabilities, .corporate-process, .dw-cards) .benefit-card .icon-box,
+  .corporate-home :is(.corporate-capabilities, .corporate-process, .dw-cards) .benefit-card .icon-box .icon, .corporate-home :is(.corporate-capabilities, .corporate-process, .dw-cards) .benefit-card::after { transition: none; }
+  .corporate-home :is(.corporate-capabilities, .corporate-process, .dw-cards) .benefit-card:hover, .corporate-home :is(.corporate-capabilities, .corporate-process, .dw-cards) .benefit-card:hover .icon-box,
+  .corporate-home :is(.corporate-capabilities, .corporate-process, .dw-cards) .benefit-card:hover .icon-box .icon { transform: none; }
 }
 
 /* Botón principal del hero ("Explorar soluciones"): mismo hover que el de la página de GoBuilder.
@@ -388,9 +385,8 @@
    Desarrollo a medida (.dev-*): texto + botón a la izquierda y visual "del código a la herramienta" a la derecha.
    Visual 100 % HTML/CSS (aria-hidden): ventana con editor oscuro que escribe código línea a línea y lienzo blanco donde van
    apareciendo cabecera, formulario, tabla y gráfico (solo skeletons). Un chip cambia de estado (Analizando -> Construyendo ->
-   Listo) sincronizado con la escritura. Estado base = FINAL (sin JS y con reduced-motion todo visible); home.js añade .dev-js
-   (estado previo oculto); la línea de tiempo la dirige la escritura del código (una sola vez al entrar en pantalla; el cursor queda parpadeando).
-   Sin transform en reposo; el tilt (±4°) solo con ratón. El visual sobresale 80 px por debajo del panel en escritorio.
+   Listo) sincronizado con la escritura. La animación (visual, chips y script) es compartida: assets/css/dev-animation.css y
+   assets/js/dev-animation.js. Aquí solo la maquetación de la tarjeta.
    ========================================================================== */
 .dev, .dev-panel { font-family: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; }
 .corporate-home .dev { padding-bottom: 0; }
@@ -401,145 +397,21 @@
 .dev-lead { max-width: 560px; margin: 24px 0 0; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.6; color: var(--text); }
 .dev-copy .button { margin-top: 32px; }
 
-.dev-visual { --u: 1px; position: relative; margin-top: 44px; }
-/* Pantalla de portátil: marco (bisel) oscuro fino y, dentro, la ventana de la app. En escritorio la proporción es 16:10 y TODO
-   el interior se mide en la unidad --u (= ancho de la pantalla / 740), así que escala exacto con el ancho sin cortes. */
-.dev-win { padding: 8px; border-radius: 14px; background: #0c1424; box-shadow: 0 30px 60px -30px rgba(7, 24, 46, .55), 0 0 0 1px rgba(7, 24, 46, .4); }
-.dev-screen { overflow: hidden; border-radius: 6px; background: #fff; }
-.dev-bar { display: flex; align-items: center; gap: calc(7 * var(--u)); height: calc(40 * var(--u)); padding: 0 calc(14 * var(--u)); background: #eef1f7; border-bottom: 1px solid #e0e5ee; }
-.dev-bar i { width: calc(10 * var(--u)); height: calc(10 * var(--u)); border-radius: 50%; background: #cfd6e2; }
-.dev-bar span { flex: 1 1 auto; max-width: 38%; height: calc(18 * var(--u)); margin-left: calc(12 * var(--u)); border-radius: calc(9 * var(--u)); background: #fff; }
-.dev-body { display: grid; }
-.dev-code { padding: calc(18 * var(--u)) calc(16 * var(--u)) calc(22 * var(--u)); background: #07182e; color: rgba(255, 255, 255, .86); font: 500 calc(12 * var(--u)) / 2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow: hidden; }
-.dev-ln { display: block; min-height: calc(24 * var(--u)); margin: 0 calc(-16 * var(--u)); padding: 0 calc(16 * var(--u)); white-space: nowrap; transition: background-color .25s ease; }
-.dev-ln.is-typing { background: rgba(255, 255, 255, .06); }
-.dev-t { display: inline-block; vertical-align: top; overflow: hidden; white-space: pre; }
-.dev-t b { font-weight: 500; }
-.dev-t .k { color: #7437F5; font-weight: 700; }
-.dev-t .t { color: #00C5E8; }
-.dev-t .s { color: #00C5E8; opacity: .8; }
-.dev-t .f { color: #00C5E8; }
-.dev-t .a { color: #254CFF; font-weight: 700; }
-.dev-caret { display: inline-block; width: calc(7 * var(--u)); height: 1.15em; margin-left: 1px; vertical-align: text-bottom; background: #00C5E8; opacity: 0; }
-.dev-last .dev-caret { opacity: 1; animation: dev-blink 1s linear infinite; }
-.dev-canvas { position: relative; display: block; padding: calc(14 * var(--u)); background: #fff; overflow: hidden; transition: box-shadow .5s ease; }
-.dev-canvas.dev-hl { box-shadow: inset 0 0 0 2px var(--hc); }
-.dev-grid { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background-image: radial-gradient(circle, #d7deea 1px, transparent 1.2px); background-size: calc(14 * var(--u)) calc(14 * var(--u)); opacity: .55; pointer-events: none; transition: opacity .6s ease; }
-.dev-loader { position: absolute; top: calc(22 * var(--u)); left: 50%; z-index: 2; display: flex; gap: calc(6 * var(--u)); margin-left: calc(-22 * var(--u)); padding: calc(7 * var(--u)) calc(10 * var(--u)); border-radius: 100px; background: #fff; box-shadow: 0 6px 16px -8px rgba(7, 24, 46, .35), 0 0 0 1px #e5eaf2; opacity: 0; visibility: hidden; transition: opacity .25s ease; }
-.dev-loader i { width: calc(7 * var(--u)); height: calc(7 * var(--u)); border-radius: 50%; background: #254CFF; animation: dev-load .9s ease-in-out infinite; }
-.dev-loader i:nth-child(2) { background: #7437F5; animation-delay: .15s; }
-.dev-loader i:nth-child(3) { background: #00C5E8; animation-delay: .3s; }
-.dev-stack { position: relative; display: grid; align-content: start; gap: calc(12 * var(--u)); padding: calc(12 * var(--u)); border-radius: calc(12 * var(--u)); transition: box-shadow .5s ease; }
-.dev-stack.dev-hl { box-shadow: 0 0 0 2px var(--hc); }
-.dev-border { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.dev-border rect { fill: none; stroke: #cdd5e2; stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1s ease; }
-.dev-c { border: 1px solid #e5eaf2; border-radius: calc(10 * var(--u)); background: #fff; transition: box-shadow .5s ease; }
-.dev-c.dev-hl { box-shadow: 0 0 0 2px var(--hc); }
-.dev-c-head { display: flex; align-items: center; justify-content: space-between; padding: calc(10 * var(--u)) calc(12 * var(--u)); }
-.dev-logo { width: calc(22 * var(--u)); height: calc(22 * var(--u)); border-radius: calc(6 * var(--u)); background: #254CFF; }
-.dev-nav { display: flex; gap: calc(8 * var(--u)); }
-.dev-nav b { width: calc(38 * var(--u)); height: calc(8 * var(--u)); border-radius: calc(4 * var(--u)); background: #dde3ee; }
-.sk { display: block; height: calc(8 * var(--u)); border-radius: calc(4 * var(--u)); background: #dde3ee; }
-.dev-row { display: grid; gap: calc(14 * var(--u)); }
-.dev-c-form { display: grid; align-content: start; gap: calc(10 * var(--u)); padding: calc(12 * var(--u)); }
-.dev-field { display: grid; gap: calc(6 * var(--u)); }
-.dev-field .sk { width: 36%; height: calc(7 * var(--u)); background: #c9d1df; }
-.dev-field em { display: block; height: calc(26 * var(--u)); border: 1px solid #dde3ee; border-radius: calc(6 * var(--u)); }
-.dev-btn { width: calc(96 * var(--u)); height: calc(26 * var(--u)); border-radius: calc(13 * var(--u)); background: #254CFF; }
-.dev-c-table { display: grid; align-content: start; padding: calc(4 * var(--u)) calc(12 * var(--u)) calc(6 * var(--u)); }
-.dev-tr { display: grid; grid-template-columns: calc(20 * var(--u)) minmax(0, 1fr) minmax(0, .6fr) calc(32 * var(--u)); align-items: center; gap: calc(8 * var(--u)); padding: calc(8 * var(--u)) 0; border-top: 1px solid #eef1f6; }
-.dev-th { grid-template-columns: minmax(0, 1fr) minmax(0, .7fr) minmax(0, .5fr); border-top: 0; }
-.dev-th .sk { background: #c9d1df; height: calc(7 * var(--u)); }
-.dev-tr u { width: calc(20 * var(--u)); height: calc(20 * var(--u)); border-radius: 50%; background: #e3e9f2; }
-.dev-tr em { display: block; height: calc(14 * var(--u)); border-radius: calc(7 * var(--u)); background: #e3f6fb; }
-.dev-tr:nth-child(3) em { background: #eee8fa; }
-.dev-c-chart { padding: calc(12 * var(--u)) calc(14 * var(--u)) calc(8 * var(--u)); }
-.dev-bars { display: flex; align-items: flex-end; gap: calc(9 * var(--u)); height: calc(48 * var(--u)); border-bottom: 1px solid #e5eaf2; }
-.dev-bars b { flex: 1 1 0%; height: var(--h); border-radius: calc(4 * var(--u)) calc(4 * var(--u)) 0 0; background: #254CFF; transform-origin: 50% 100%; }
-.dev-bars b:nth-child(2n) { background: #7437F5; }
-.dev-bars b:last-child { background: #00C5E8; }
-
-/* Chip de estado: en la esquina superior derecha de la pantalla, sobresaliendo un poco del marco */
-.dev-chip { position: absolute; top: -16px; right: -12px; z-index: 3; display: grid; padding: 10px 16px; border-radius: 100px; background: #fff; box-shadow: 0 14px 30px -14px rgba(7, 24, 46, .45), 0 0 0 1px rgba(7, 24, 46, .08); font-size: 14px; font-weight: 600; line-height: 1; color: #07182e; white-space: nowrap; }
-.dev-s { display: flex; grid-area: 1 / 1; align-items: center; gap: 9px; opacity: 0; transition: opacity .3s ease; }
-.dev-s3 { opacity: 1; }
-.dev-dot { width: 9px; height: 9px; border-radius: 50%; background: #254CFF; }
-.dev-s2 .dev-dot { background: #7437F5; }
-.dev-ok { position: relative; width: 16px; height: 16px; border-radius: 50%; background: #00C5E8; }
-.dev-ok::after { content: ''; position: absolute; left: 5.5px; top: 3px; width: 4px; height: 8px; border: solid #07182e; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.dev .dev-visual { margin-top: 44px; }
+/* El visual (.dev-win, código, lienzo, chip de estado, estados .dev-js) y los chips .dev-list están en dev-animation.css. */
 
 /* Móvil: editor y lienzo apilados a ancho completo; sin sobresalir por los lados */
 @media (min-width: 640px) {
   .dev-panel { padding: 72px 40px; }
 }
 @media (min-width: 960px) {
-  /* Escritorio: la pantalla (16:10) sobresale por la DERECHA del panel (padding 64 + --dev-bleed, que home.js ajusta para que no
+  /* Escritorio: la pantalla (16:10) sobresale por la DERECHA del panel (padding 64 + --dev-bleed, que dev-animation.js ajusta para que no
      haya scroll lateral) y se centra en vertical con el bloque de texto. */
   .dev-panel { --dev-bleed: 32px; display: grid; grid-template-columns: minmax(0, .44fr) minmax(0, .56fr); column-gap: 48px; align-items: center; margin-bottom: 56px; padding: 96px 64px; border-radius: 32px; }
   .dev-copy h2 { font-size: clamp(44px, 5.2vw, 76px); }
-  .dev-visual { align-self: center; justify-self: start; width: calc(100% + 64px + var(--dev-bleed)); margin: 0; }
-  .dev-win { aspect-ratio: 16 / 10; padding: clamp(6px, .7vw, 10px); }
-  .dev-screen { height: 100%; display: flex; flex-direction: column; }
-  .dev-body { flex: 1 1 0%; min-height: 0; grid-template-columns: minmax(0, 45%) minmax(0, 55%); }
-  .dev-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-}
-@supports (width: 1cqw) {
-  @media (min-width: 960px) {
-    .dev-win { container-type: inline-size; }
-    .dev-screen { --u: calc(100cqw / 740); }
-  }
+  .dev .dev-visual { align-self: center; justify-self: start; width: calc(100% + 64px + var(--dev-bleed)); margin: 0; }
 }
 
-/* Con JS (home.js añade .dev-js): estado previo oculto. La secuencia la dirige la escritura del código: cada línea con
-   data-reveal añade .is-on al elemento del lienzo cuando termina de escribirse (nada aparece antes). El estado base (arriba)
-   es el FINAL, que es lo que ven sin JS y con reduced-motion. */
-.dev-js .dev-t { max-width: 0; }
-.dev-js .no-tr, .dev-js .no-tr * { transition: none !important; }   /* saltos desde los chips: sin transiciones */
-.dev-js .dev-caret { opacity: 0; animation: none; }
-.dev-js .dev-ln.is-typing .dev-caret { opacity: 1; }
-.dev-js .dev-ln.dev-end .dev-caret { opacity: 1; animation: dev-blink 1s linear infinite; }
-.dev-js .dev-chip { opacity: 0; transform: translateY(6px); transition: opacity .4s ease, transform .4s ease; }
-.dev-js .dev-chip.is-on { opacity: 1; transform: translateY(0); }
-.dev-js .dev-s { opacity: 0; }
-.dev-js .dev-chip[data-state="1"] .dev-s1, .dev-js .dev-chip[data-state="2"] .dev-s2, .dev-js .dev-chip[data-state="3"] .dev-s3 { opacity: 1; }
-.dev-js .dev-grid { opacity: 0; }
-.dev-js .dev-canvas.is-on .dev-grid { opacity: .55; }
-.dev-js .dev-loader.is-on { opacity: 1; visibility: visible; }
-.dev-js .dev-border rect { stroke-dashoffset: 1; }
-.dev-js .dev-stack.is-on .dev-border rect { stroke-dashoffset: 0; }
-.dev-js .dev-c { opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s ease; }
-.dev-js .dev-c.is-on { opacity: 1; transform: translateY(0); }
-/* formulario: campo 1, campo 2 y botón, escalonados */
-.dev-js .dev-field, .dev-js .dev-btn { opacity: 0; transform: translateY(8px); transition: opacity .4s ease, transform .4s ease; }
-.dev-js .dev-c-form.is-on .dev-field:nth-child(1) { opacity: 1; transform: none; transition-delay: .2s; }
-.dev-js .dev-c-form.is-on .dev-field:nth-child(2) { opacity: 1; transform: none; transition-delay: .45s; }
-.dev-js .dev-c-form.is-on .dev-btn { opacity: 1; transform: none; transition-delay: .7s; }
-/* tabla: cabecera y luego las 3 filas */
-.dev-js .dev-tr { opacity: 0; transform: translateY(6px); transition: opacity .4s ease, transform .4s ease; }
-.dev-js .dev-c-table.is-on .dev-tr { opacity: 1; transform: none; }
-.dev-js .dev-c-table.is-on .dev-tr:nth-child(1) { transition-delay: .2s; }
-.dev-js .dev-c-table.is-on .dev-tr:nth-child(2) { transition-delay: .45s; }
-.dev-js .dev-c-table.is-on .dev-tr:nth-child(3) { transition-delay: .65s; }
-.dev-js .dev-c-table.is-on .dev-tr:nth-child(4) { transition-delay: .85s; }
-/* gráfico: las barras crecen de una en una */
-.dev-js .dev-bars b { transform: scaleY(0); transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
-.dev-js .dev-c-chart.is-on .dev-bars b { transform: scaleY(1); }
-.dev-js .dev-c-chart.is-on .dev-bars b:nth-child(1) { transition-delay: .2s; }
-.dev-js .dev-c-chart.is-on .dev-bars b:nth-child(2) { transition-delay: .36s; }
-.dev-js .dev-c-chart.is-on .dev-bars b:nth-child(3) { transition-delay: .52s; }
-.dev-js .dev-c-chart.is-on .dev-bars b:nth-child(4) { transition-delay: .68s; }
-.dev-js .dev-c-chart.is-on .dev-bars b:nth-child(5) { transition-delay: .84s; }
-.dev-js .dev-c-chart.is-on .dev-bars b:nth-child(6) { transition-delay: 1s; }
-.dev-chip.dev-hl { box-shadow: 0 14px 30px -14px rgba(7, 24, 46, .45), 0 0 0 2px #254CFF; }
-@media (min-width: 960px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .dev-visual.is-tilt .dev-win { transform: perspective(1600px) rotateY(calc(var(--tx, 0) * 4deg)) rotateX(calc(var(--ty, 0) * -4deg)); transition: transform .3s ease-out; }
-}
-@keyframes dev-blink { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
-@keyframes dev-load { 0%, 100% { transform: translateY(0); opacity: .45; } 50% { transform: translateY(calc(-4 * var(--u))); opacity: 1; } }
-@media (prefers-reduced-motion: reduce) {
-  .dev-last .dev-caret { animation: none; opacity: 1; }
-  .dev-loader i { animation: none; }
-}
 
 /* ==========================================================================
    Diseño web (.web-*): cabecera en dos columnas (texto + lista 01–04) y debajo un portátil y un móvil dibujados en HTML/CSS. En sus pantallas
@@ -689,11 +561,7 @@
 .svc-duo .dev-visual { background: #E6EAF4; }
 .svc-duo .web-stage { background: #0F2440; }
 
-/* Ventana de código: ancho --ill-w, 16:10, interior en --u = ancho de pantalla / 740 en todos los anchos */
-.svc-duo .dev-win { container-type: inline-size; flex: 0 0 auto; width: var(--ill-w); height: calc(var(--ill-w) / 1.6); aspect-ratio: auto; padding: calc(var(--ill-w) * .014); border-radius: calc(var(--ill-w) * .022); }
-.svc-duo .dev-screen { --u: calc(100cqw / 740); display: flex; flex-direction: column; height: 100%; }
-.svc-duo .dev-body { flex: 1 1 0%; min-height: 0; grid-template-columns: minmax(0, 45%) minmax(0, 55%); }
-.svc-duo .dev-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+/* Ventana de código: .dev-fit (dev-animation.css) la dibuja a ancho --ill-w, 16:10, con el interior en --u = ancho / 740 */
 /* Chip dentro de la barra de la ventana, a la derecha (la barra de URL ocupa como mucho el 38%, no se solapan).
    Barra = 40/740 del ancho de pantalla ≈ 5,25% de --ill-w; chip ≈ 4,2% de --ill-w de alto, centrado en ella. */
 .svc-duo .dev-chip {
@@ -725,16 +593,10 @@
    en desarrollo los chips son estáticos (sin estado activo). Solo cambian los colores según la tarjeta. */
 .svc-duo .chip-list { order: 1; display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 28px; padding: 0; list-style: none; }
 .svc-duo .chip-list li { display: block; max-width: 100%; margin: 0; }
-.svc-duo .chip-list .web-item, .svc-duo .chip-list .dev-item, .svc-duo .chip-list li:not(:has(button)) { display: inline-flex; font-family: inherit; align-items: center; width: auto; max-width: 100%; padding: 7px 14px; border: 0; border-radius: 100px; font-size: 14px; font-weight: 500; line-height: 1.3; letter-spacing: 0; text-wrap: balance; }
+.svc-duo .chip-list .web-item, .svc-duo .web-list li:not(:has(button)) { display: inline-flex; font-family: inherit; align-items: center; width: auto; max-width: 100%; padding: 7px 14px; border: 0; border-radius: 100px; font-size: 14px; font-weight: 500; line-height: 1.3; letter-spacing: 0; text-wrap: balance; }
 .svc-duo .chip-list .web-t { font: inherit; letter-spacing: inherit; text-wrap: balance; }
 .svc-duo .dev-lead { margin-bottom: 0; }
-/* Tarjeta clara (desarrollo): gris azulado suave + navy; activo en azul de marca con texto blanco (≈ 6,5:1).
-   home.js convierte cada <li> en <button class="dev-item" aria-pressed> que sigue las fases de la animación. */
-.svc-duo .dev-item, .svc-duo .dev-list li:not(:has(button)) { background: #E6EAF4; color: #07182e; }
-.svc-duo .dev-item { cursor: pointer; transition: background-color .25s ease, color .25s ease; }
-.svc-duo .dev-item[aria-pressed="true"] { background: #254CFF; color: #fff; }
-.svc-duo .dev-item:focus-visible { outline: 3px solid #254CFF; outline-offset: 2px; }
-@media (hover: hover) { .svc-duo .dev-item:hover:not([aria-pressed="true"]) { background: #D9DFEE; } }
+/* Tarjeta clara (desarrollo): los chips .dev-list y su estado activo están en dev-animation.css. */
 /* Tarjeta oscura (diseño web): blanco translúcido; activo en cian con texto navy */
 .svc-duo .web-item, .svc-duo .web-list li:not(:has(button)) { background: rgba(255, 255, 255, .08); color: rgba(255, 255, 255, .72); }
 .svc-duo .web-item::before, .svc-duo .web-n { display: none; }

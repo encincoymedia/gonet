@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow"> <!-- QUITAR noindex al pasar al dominio definitivo -->
   <meta name="theme-color" content="#07182e">
   <link rel="icon" href="data:,">
   <title>GoNet Dynamics Technologies | Software, desarrollo y diseño web</title>
@@ -16,12 +17,13 @@
   <meta property="og:image:width" content="898">
   <meta property="og:image:height" content="367">
   <meta property="og:image:alt" content="GoNet Dynamics Technologies">
-  <!-- Dominio definitivo pendiente: no se añade canonical ni og:url. -->
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/css/styles.css?v=7">
-  <link rel="stylesheet" href="assets/css/brand.css?v=17">
-  <link rel="stylesheet" href="assets/css/home.css?v=92">
-  <script src="assets/js/script.js?v=7" defer></script>
-  <script src="assets/js/home.js?v=22" defer></script>
+  <link rel="stylesheet" href="assets/css/brand.css?v=18">
+  <link rel="stylesheet" href="assets/css/dev-animation.css?v=1">
+  <link rel="stylesheet" href="assets/css/home.css?v=95">
+  <script src="assets/js/script.js?v=8" defer></script>
+  <script src="assets/js/home.js?v=25" defer></script>
+  <script src="assets/js/dev-animation.js?v=1" defer></script>
 </head>
 <body class="corporate-home">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -59,7 +61,7 @@
           <summary aria-controls="menu-servicios" aria-expanded="false">Servicios<svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
           <div id="menu-servicios" class="nav-panel"><div class="nav-panel-heading"><span>Servicios</span><p>Tecnología que se adapta a tu empresa.</p></div><div class="nav-panel-grid">
             <a class="nav-feature" href="diseno-web/"><svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg><strong>Diseño web</strong><span>Sitios corporativos y desarrollo web responsive.</span><span class="nav-feature-arrow" aria-hidden="true">↗</span></a>
-            <a class="nav-feature" href="custom-development/"><svg class="icon" aria-hidden="true"><use href="#icon-connect"/></svg><strong>Desarrollo a medida</strong><span>Soluciones adaptadas a tus procesos.</span><span class="nav-feature-arrow" aria-hidden="true">↗</span></a>
+            <a class="nav-feature" href="desarrollo-a-medida/"><svg class="icon" aria-hidden="true"><use href="#icon-connect"/></svg><strong>Desarrollo a medida</strong><span>Soluciones adaptadas a tus procesos.</span><span class="nav-feature-arrow" aria-hidden="true">↗</span></a>
             <a class="nav-feature" href="become-partner/"><svg class="icon" aria-hidden="true"><use href="#icon-support"/></svg><strong>Partners</strong><span>Conoce el programa de colaboración.</span><span class="nav-feature-arrow" aria-hidden="true">↗</span></a>
           </div></div>
         </details>
@@ -80,7 +82,6 @@
           <p class="hero-intro">En GoNet Dynamics Technologies desarrollamos software empresarial, soluciones a medida y proyectos de diseño web que ayudan a las empresas a digitalizar sus procesos y mejorar su forma de trabajar.</p>
           <div class="button-group"><a class="button button-blue" href="#soluciones">Explorar soluciones <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a><a class="text-link" href="contacto/">Contactar <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a></div>
         </div>
-        <!-- TODO: validar con el cliente (frases y capacidades de las tres tarjetas del acordeón) -->
         <nav class="hs" aria-label="Áreas de GoNet">
           <a class="hs-card hs-card-1 is-open" href="gobuilder-erp/" aria-labelledby="hs-t1" aria-describedby="hs-b1">
             <span class="hs-top"><span class="hs-num">01 /</span><svg class="icon hs-arrow" aria-hidden="true"><use href="#icon-northeast"/></svg></span>
@@ -89,7 +90,7 @@
             <span class="hs-visual hs-shot" aria-hidden="true"><span class="hs-shot-frame"><img src="assets/img/gobuilder-panel-pantalla.jpg" alt="" width="886" height="552" loading="lazy"></span></span>
             <span class="hs-big" aria-hidden="true">01</span>
           </a>
-          <a class="hs-card hs-card-2" href="custom-development/" aria-labelledby="hs-t2" aria-describedby="hs-b2">
+          <a class="hs-card hs-card-2" href="desarrollo-a-medida/" aria-labelledby="hs-t2" aria-describedby="hs-b2">
             <span class="hs-top"><span class="hs-num">02 /</span><svg class="icon hs-arrow" aria-hidden="true"><use href="#icon-northeast"/></svg></span>
             <strong class="hs-title" id="hs-t2">Desarrollo<br>a medida</strong>
             <span class="hs-body" id="hs-b2"><span class="hs-phrase">Desarrollamos las herramientas que tu empresa necesita y que no encuentras hechas.</span><span class="hs-caps"><span>Aplicaciones web</span> <span>Integraciones</span> <span>Automatización de procesos</span></span></span>
@@ -176,16 +177,16 @@
     </section>
 
     <div class="container svc-duo">
-    <section id="desarrollo-a-medida" class="section corporate-development dev" aria-labelledby="development-title" tabindex="-1">
+    <section id="desarrollo-a-medida" class="section corporate-development dev" aria-labelledby="development-title" tabindex="-1" data-dev-anim>
         <div class="dev-panel">
           <div class="dev-copy">
             <p class="eyebrow">Desarrollo a medida</p>
             <h2 id="development-title"><span class="dev-l">Cuando tu empresa</span> <span class="dev-l">necesita algo diferente.</span></h2>
             <p class="dev-lead">Cada negocio tiene sus propios procesos y desafíos. Diseñamos soluciones de software adaptadas a necesidades específicas, con el objetivo de facilitar el trabajo y mejorar la gestión de la información.</p>
             <ul class="chip-list dev-list" aria-label="Qué incluye el desarrollo a medida"><li>Integraciones y APIs</li><li>Aplicaciones web a medida</li><li>Paneles y cuadros de mando</li><li>Automatización de procesos</li></ul>
-            <a class="button button-dark" href="contacto/">Cuéntanos tu proyecto <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            <a class="button button-dark" href="contacto/?servicio=desarrollo-a-medida">Cuéntanos tu proyecto <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
           </div>
-          <div class="dev-visual" aria-hidden="true">
+          <div class="dev-visual dev-fit" aria-hidden="true">
           <div class="dev-chip" data-dev="chip"><span class="dev-s dev-s1"><i class="dev-dot"></i>Analizando tu proceso</span><span class="dev-s dev-s2"><i class="dev-dot"></i>Construyendo</span><span class="dev-s dev-s3"><i class="dev-ok"></i>Listo</span></div>
           <div class="dev-win">
             <div class="dev-screen">
@@ -252,7 +253,6 @@
 
     <section id="enfoque" class="section process-section corporate-process" aria-labelledby="process-title">
       <div class="container"><div class="section-heading split-heading"><div><p class="eyebrow">NUESTRO ENFOQUE</p><h2 id="process-title">La tecnología debe adaptarse a tu negocio. No al revés.</h2></div><p>Nuestro enfoque parte de entender qué necesita tu empresa, identificar las herramientas adecuadas y facilitar su incorporación al trabajo diario.</p></div>
-        <!-- Etapas propuestas para marketing: confirmar alcance comercial antes de publicar compromisos. -->
         <ol class="benefits-grid process-steps"><li class="benefit-card"><span class="icon-box step-box" aria-hidden="true">01</span><h3>Entender</h3><p>Escuchamos tus necesidades y los procesos que quieres mejorar.</p></li><li class="benefit-card"><span class="icon-box step-box" aria-hidden="true">02</span><h3>Definir</h3><p>Identificamos el alcance y la solución tecnológica más apropiada.</p></li><li class="benefit-card"><span class="icon-box step-box" aria-hidden="true">03</span><h3>Construir o configurar</h3><p>Preparamos la solución según el proyecto y sus requisitos.</p></li><li class="benefit-card"><span class="icon-box step-box" aria-hidden="true">04</span><h3>Acompañar</h3><p>Facilitamos orientación y recursos durante la puesta en marcha, según el servicio contratado.</p></li></ol>
       </div>
     </section>
@@ -269,8 +269,8 @@
       <div class="container faq-grid"><div class="faq-heading"><p class="eyebrow">PREGUNTAS FRECUENTES</p><h2 id="faq-title">Resolvemos algunas de tus dudas.</h2></div><div class="faq-list">
         <details open><summary>¿Qué es GoNet Dynamics Technologies?<span class="faq-symbol" aria-hidden="true"></span></summary><div class="faq-answer"><p>Es la marca corporativa desde la que presentamos software empresarial, desarrollo a medida y servicios de diseño web.</p></div></details>
         <details><summary>¿Qué es GoBuilder ERP?<span class="faq-symbol" aria-hidden="true"></span></summary><div class="faq-answer"><p>Es una solución de gestión para empresas constructoras que reúne herramientas de presupuestos, costes, proyectos y documentación.</p></div></details>
-        <details><summary>¿Ofrecéis soluciones personalizadas?<span class="faq-symbol" aria-hidden="true"></span></summary><div class="faq-answer"><p>El desarrollo de software a medida forma parte de nuestros servicios previstos. Puedes contactar para explicar los requisitos de tu proyecto.</p></div></details>
-        <details><summary>¿También realizáis diseño web?<span class="faq-symbol" aria-hidden="true"></span></summary><div class="faq-answer"><p>Sí. Diseño web forma parte de los servicios que GoNet quiere ofrecer, con proyectos corporativos adaptados a cada empresa.</p></div></details>
+        <details><summary>¿Ofrecéis soluciones personalizadas?<span class="faq-symbol" aria-hidden="true"></span></summary><div class="faq-answer"><p>Sí. Desarrollamos aplicaciones, integraciones, automatizaciones y paneles de gestión adaptados a los procesos de cada empresa. Conoce cómo trabajamos en <a href="desarrollo-a-medida/">Desarrollo a medida</a>.</p></div></details>
+        <details><summary>¿También realizáis diseño web?<span class="faq-symbol" aria-hidden="true"></span></summary><div class="faq-answer"><p>Sí. Diseño web forma parte de los servicios de GoNet, con proyectos corporativos adaptados a cada empresa.</p></div></details>
         <details><summary>¿Cómo puedo conocer la solución más adecuada?<span class="faq-symbol" aria-hidden="true"></span></summary><div class="faq-answer"><p>Puedes explorar nuestras soluciones o contactar con el equipo para comentar las necesidades de tu empresa.</p></div></details>
       </div></div>
     </section>
@@ -284,7 +284,7 @@
     <div class="container footer-grid corporate-footer-grid">
       <div class="footer-brand"><a class="brand brand-official" href="./" aria-label="GO NET, inicio"><img src="assets/img/logo_gonet_fondos_blancos.webp" width="898" height="367" alt="GoNet Dynamics Technologies" loading="lazy"></a><p class="footer-brand-name">GoNet Dynamics Technologies</p><p>Software empresarial, desarrollo a medida y diseño web para empresas.</p><span class="footer-language" lang="es">Español</span></div>
       <nav aria-label="Soluciones y funcionalidades"><h2>Soluciones</h2><ul><li><a href="gobuilder-erp/">GoBuilder ERP</a></li></ul><h2 class="footer-subheading">Funcionalidades</h2><ul><li><a href="gestion-financiera/">Gestión financiera</a></li><li><a href="gestion-operativa/">Gestión operativa</a></li><li><a href="gestion-documental/">Gestión documental</a></li></ul></nav>
-      <nav aria-label="Servicios"><h2>Servicios</h2><ul><li><a href="diseno-web/">Diseño web</a></li><li><a href="custom-development/">Desarrollo a medida</a></li><li><a href="become-partner/">Partners</a></li><li><a href="contacto/">Contacto</a></li></ul></nav>
+      <nav aria-label="Servicios"><h2>Servicios</h2><ul><li><a href="diseno-web/">Diseño web</a></li><li><a href="desarrollo-a-medida/">Desarrollo a medida</a></li><li><a href="become-partner/">Partners</a></li><li><a href="contacto/">Contacto</a></li></ul></nav>
       <nav aria-label="Recursos"><h2>Recursos</h2><ul><li><a href="soporte/">Centro de ayuda</a></li><li><span class="footer-pending">Videotutoriales · Próximamente</span></li><li><span class="footer-pending">Soporte remoto · Próximamente</span></li></ul></nav>
     </div>
     <div class="container footer-bottom"><p>© 2026 GoNet Dynamics Technologies. Todos los derechos reservados.</p><nav aria-label="Legal"><a href="https://gosolutions.ch/Home/politica-de-privacidad">Política de privacidad</a><a href="https://gosolutions.ch/Home/terminos-y-condiciones">Términos y condiciones</a><a href="https://gosolutions.ch/Home/cookies">Política de cookies</a></nav></div>

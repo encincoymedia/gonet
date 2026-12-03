@@ -1,0 +1,132 @@
+/* Landing «Diseño web» (/diseno-web/). Se carga después de styles.css, brand.css y home.css, y reutiliza sus componentes:
+   hero .hero de brand.css con la animación .web-* del Home, problem-item, benefit-card (vía .dw-cards en home.css), difference-grid (bloque navy),
+   FAQ y final-section. Aquí solo va lo propio de la página (prefijo .dw-*), con la paleta existente (navy #07182e, azul #254CFF,
+   cian #00C5E8, superficie #F4F6FC, círculo #D5DEFF). */
+
+.dw-page .dw-inline-link { color: #254CFF; text-decoration: underline; text-underline-offset: 3px; }
+.dw-page .dw-inline-link:hover { color: #07182e; }
+
+/* ---- 01 · Hero: componente .hero de brand.css (como Home y GoBuilder). Aquí solo el visual, que ocupa la columna de
+   .hero-product: el portátil + móvil del Home (home.css / home.js) escalado para caber, centrado y con sombra sobre fondo claro. ---- */
+.dw-page .hero-web-visual { grid-template-columns: minmax(0, 1fr); }
+.dw-page .hero-web-visual .web-stage { width: 100%; max-width: var(--dw-hero-vis, 560px); margin: 0 auto; padding: 0; }
+.dw-page .hero-web-visual .web-devices { --off: 14%; --pr: .2326; left: 0; width: 100%; margin: 0; padding-bottom: 0; }
+.dw-page .hero-web-visual .web-lapw { margin-left: 6%; }
+.dw-page .hero-web-visual .web-lid { box-shadow: 0 30px 50px -22px rgba(7, 24, 46, .45), 0 10px 24px -14px rgba(7, 24, 46, .3); }
+@media (min-width: 768px) { .dw-page .hero-web-visual { --dw-hero-vis: 720px; } }
+@media (min-width: 1024px) { .dw-page .hero-web-visual { --dw-hero-vis: 800px; } }
+@media (min-width: 1280px) { .dw-page .hero-web-visual { --dw-hero-vis: 836px; } }
+.dw-page .dw-proof { display: grid; gap: 0 32px; }
+.dw-page .dw-proof li { font-size: 15px; font-weight: 500; color: #07182e; }
+@media (min-width: 768px) { .dw-page .dw-proof { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---- 02 · Problema: cierre destacado ---- */
+.dw-page .dw-closing { margin: 44px 0 0; padding: 22px 26px; border-left: 3px solid #254CFF; border-radius: 0 18px 18px 0; background: #EEF1FF; color: #07182e; font-size: clamp(18px, 1.6vw, 21px); font-weight: 600; line-height: 1.4; }
+
+/* ---- 03 · Tipos de web: tarjetas de «Qué hacemos» en 2×2 ---- */
+.dw-page .dw-types { padding-bottom: 0; }
+.dw-page .dw-cards .section-heading { margin-bottom: 36px; }
+.dw-page .dw-cards .benefit-card { display: flex; flex-direction: column; }
+.dw-page .dw-ideal { margin-top: auto; padding-top: 18px; color: #526981; font-size: 14px; line-height: 1.5; }
+.dw-page .dw-ideal strong { color: #07182e; font-weight: 600; }
+@media (min-width: 768px) {
+  .dw-page .dw-types .benefits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---- 04 · Qué incluye: lista con checks; «Incluido» y «Opcional» como etiquetas ---- */
+.dw-page .dw-inc-panel { padding: 28px 22px; border-radius: 28px; background: #F4F6FC; }
+.dw-page .dw-tag { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 6px 14px; border-radius: 100px; font-size: 13px; font-weight: 600; letter-spacing: .02em; line-height: 1.3; }
+.dw-page .dw-tag .icon { width: 15px; height: 15px; stroke-width: 2.4; }
+.dw-page .dw-tag-on { background: #254CFF; color: #fff; }
+.dw-page .dw-tag-off { border: 1px solid #b9c5dc; color: #07182e; }
+.dw-page .dw-inc-list { display: grid; gap: 22px; margin: 26px 0 0; padding: 0; list-style: none; }
+.dw-page .dw-inc-list li { display: flex; align-items: flex-start; gap: 14px; }
+.dw-page .dw-inc-list li > .icon { flex: 0 0 auto; width: 30px; height: 30px; padding: 7px; border-radius: 50%; background: #D5DEFF; color: #254CFF; stroke-width: 2.4; }
+.dw-page .dw-inc-list h3 { margin: 4px 0 0; color: #07182e; font-size: 17px; line-height: 1.3; }
+.dw-page .dw-inc-list p { margin: 6px 0 0; font-size: 14px; line-height: 1.55; }
+.dw-page .dw-note { color: #526981; }
+.dw-page .dw-optional { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: 32px; padding-top: 26px; border-top: 1px solid #dce2ee; }
+.dw-page .dw-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.dw-page .dw-chips li { padding: 7px 14px; border-radius: 100px; background: #fff; color: #07182e; font-size: 14px; font-weight: 500; line-height: 1.3; box-shadow: inset 0 0 0 1px #dce2ee; }
+@media (min-width: 640px) {
+  .dw-page .dw-inc-panel { padding: 36px; }
+  .dw-page .dw-inc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 32px; }
+}
+@media (min-width: 1100px) {
+  .dw-page .dw-inc-panel { padding: 48px; border-radius: 32px; }
+  .dw-page .dw-inc-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 40px; }
+}
+
+/* ---- 05 · Especialización: bloque navy (difference-grid) con CTA ---- */
+.dw-page .dw-sector { padding-top: var(--space-section); }
+.dw-page .dw-sector .button-group { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 32px; }
+.dw-page .dw-sector .button-white { transition: background-color .25s ease, color .25s ease, box-shadow .25s ease; }
+.dw-page .dw-sector .button-white .icon { transition: transform .25s ease, background-color .25s ease, color .25s ease; }
+.dw-page .dw-sector .button-white:hover { background: #254CFF; color: #fff; box-shadow: 0 10px 20px -12px rgba(37, 76, 255, .55); }
+.dw-page .dw-sector .button-white:hover .icon { background: #fff; color: #254CFF; transform: translateX(3px); }
+.dw-page .dw-light-link { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-size: 15px; font-weight: 600; }
+.dw-page .dw-light-link .icon { width: 18px; height: 18px; color: #00C5E8; transition: transform .25s ease; }
+.dw-page .dw-light-link:hover { color: #00C5E8; }
+.dw-page .dw-light-link:hover .icon { transform: translateX(3px); }
+.dw-page .dw-sector .difference-list h3 { color: #fff; }
+
+/* ---- 06 · Por qué GoNet: 4 columnas con icono, separadas por una línea ---- */
+.dw-page .dw-why { padding-bottom: 0; }
+.dw-page .dw-why .section-heading { margin-bottom: 36px; }
+.dw-page .dw-why-grid { display: grid; gap: 28px; }
+.dw-page .dw-why-grid article { padding-top: 24px; border-top: 1px solid var(--border); }
+.dw-page .dw-why-grid .icon-box { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #D5DEFF; color: #254CFF; }
+.dw-page .dw-why-grid h3 { margin-top: 24px; color: #07182e; font-size: 20px; }
+.dw-page .dw-why-grid p { margin-top: 10px; font-size: 15px; }
+@media (min-width: 768px) { .dw-page .dw-why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; } }
+@media (min-width: 1100px) { .dw-page .dw-why-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ---- 07 · Proceso: raíl con 5 nodos (vertical en móvil, horizontal desde 1024 px).
+   Estado base = final (nodos azules, raíl lleno). Con JS (.dw-js en <html>) parte apagado y se enciende al entrar en pantalla. ---- */
+.dw-page .dw-process:focus { outline: 0; }
+.dw-page .dw-process .section-heading { margin-bottom: 44px; }
+.dw-page .dw-steps { --dw-fill: 1; position: relative; display: grid; gap: 28px; margin: 0; padding: 0; list-style: none; }
+.dw-page .dw-steps::before, .dw-page .dw-steps::after { content: ''; position: absolute; left: 21px; top: 22px; bottom: 22px; width: 2px; background: #D5DEFF; }
+.dw-page .dw-steps::after { background: #254CFF; transform: scaleY(var(--dw-fill)); transform-origin: 50% 0; }
+.dw-page .dw-step { position: relative; display: flex; align-items: flex-start; gap: 20px; }
+.dw-page .dw-node { position: relative; z-index: 1; display: grid; flex: 0 0 auto; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #254CFF; color: #fff; font-size: 15px; font-weight: 600; box-shadow: 0 0 0 6px #fff; }
+.dw-page .dw-step-body { flex: 1 1 auto; min-width: 0; padding-top: 8px; }
+.dw-page .dw-step h3 { color: #07182e; font-size: 19px; line-height: 1.3; }
+.dw-page .dw-step-body > p:not(.dw-get) { margin-top: 8px; font-size: 15px; line-height: 1.55; }
+.dw-page .dw-get { display: grid; gap: 4px; margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: #F4F6FC; color: #07182e; font-size: 14px; font-weight: 600; line-height: 1.4; }
+.dw-page .dw-get span { color: #254CFF; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.dw-page .dw-role { margin-top: 40px; padding: 20px 24px; border: 1px solid var(--border); border-radius: 18px; font-size: 15px; line-height: 1.6; }
+.dw-page .dw-role strong { color: #07182e; }
+@media (min-width: 1024px) {
+  .dw-page .dw-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; }
+  .dw-page .dw-steps::before, .dw-page .dw-steps::after { left: 22px; right: calc(20% - 22px); top: 21px; bottom: auto; width: auto; height: 2px; }
+  .dw-page .dw-steps::after { transform: scaleX(var(--dw-fill)); transform-origin: 0 50%; }
+  .dw-page .dw-step { flex-direction: column; gap: 22px; height: 100%; }
+  .dw-page .dw-step-body { display: flex; flex-direction: column; height: 100%; padding-top: 0; }
+  .dw-page .dw-get { margin-top: auto; }
+  .dw-page .dw-step-body > p:not(.dw-get) { margin-bottom: 16px; }
+}
+/* Pre-estado con JS y animación al entrar (.is-run); cada nodo se enciende cuando le llega el raíl */
+.dw-js .dw-page .dw-steps:not(.is-run) { --dw-fill: 0; }
+.dw-js .dw-page .dw-steps::after { transition: transform 1.8s cubic-bezier(.4, 0, .2, 1); }
+.dw-js .dw-page .dw-node { transition: background-color .35s ease calc(var(--i, 0) * 400ms), color .35s ease calc(var(--i, 0) * 400ms); }
+.dw-js .dw-page .dw-steps:not(.is-run) .dw-node { background: #fff; color: #254CFF; box-shadow: 0 0 0 6px #fff, inset 0 0 0 1.5px #D5DEFF; }
+.dw-js .dw-page .dw-step-body { transition: opacity .5s ease calc(var(--i, 0) * 400ms), transform .5s ease calc(var(--i, 0) * 400ms); }
+.dw-js .dw-page .dw-steps:not(.is-run) .dw-step-body { opacity: 0; transform: translateY(12px); }
+
+/* ---- 08 · Trabajo real ---- */
+.dw-page .dw-work-panel { display: grid; gap: 24px; padding: 32px 24px; border-radius: 28px; background: #F4F6FC; }
+.dw-page .dw-work-panel h2 { color: #07182e; }
+.dw-page .dw-work-panel p:not(.eyebrow) { font-size: 16px; line-height: 1.6; }
+.dw-page .dw-work-panel .dw-chips { margin-top: 20px; }
+.dw-page .dw-work-links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 24px; }
+@media (min-width: 960px) {
+  .dw-page .dw-work-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; padding: 56px; border-radius: 32px; }
+}
+
+/* ---- 09 / 10 · FAQ y CTA final ---- */
+.dw-page .final-content > p.dw-micro { margin: 18px auto 0; color: #c2d5e8; font-size: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dw-page .dw-sector .button-white .icon, .dw-page .dw-light-link .icon { transition: none; }
+}

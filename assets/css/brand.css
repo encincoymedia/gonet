@@ -233,3 +233,8 @@ h3 { letter-spacing: -.55px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Pie corporativo, igual en todas las páginas */
+.site-footer .footer-brand-name { font-weight: 600; color: var(--navy); }
+.site-footer .footer-language { display: inline-block; margin-top: 22px; color: var(--muted); font-size: 12px; }
+.site-footer .footer-brand .brand-official img { width: auto; height: 56px; }

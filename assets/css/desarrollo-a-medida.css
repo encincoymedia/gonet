@@ -1,0 +1,97 @@
+/* Landing «Desarrollo a medida» (/desarrollo-a-medida/). Se carga después de styles.css, brand.css, home.css, gobuilder-v2.css y
+   dev-animation.css, y reutiliza sus componentes: hero .hero (brand.css), animación y chips .dev-* (dev-animation.css), check-list,
+   tarjetas de «Qué hacemos» (.corporate-capabilities, home.css), panel navy difference-section, proceso .pv-timeline (gobuilder-v2.css),
+   FAQ y final-section. Aquí solo la colocación propia de la página y los dos componentes nuevos: .dm-ex (Problema → Solución) y
+   .dm-compare (comparativa de 3 columnas). Paleta existente: navy #07182e, azul #254CFF, cian #00C5E8, superficie #F4F6FC. */
+
+/* ---- 01 · Hero: los chips bajo el H1 y la ventana de código en la columna de .hero-product ---- */
+.dm-page .hero-dev-chips { justify-content: center; margin: 25px auto 0; }
+/* Sobre el fondo del hero (#edf3f7) los chips grises no se distinguen: en reposo van en blanco */
+.dm-page .hero .dev-list .dev-item:not([aria-pressed="true"]), .dm-page .hero .dev-list li:not(:has(button)) { background: #fff; }
+@media (hover: hover) { .dm-page .hero .dev-list .dev-item:hover:not([aria-pressed="true"]) { background: #dde6ee; } }
+.dm-page .hero-intro strong { display: block; margin-bottom: 6px; color: var(--navy); font-weight: 600; }
+/* Ventana 16:10 (.dev-fit) centrada; su alto iguala al de la foto + tarjeta de GoBuilder en cada ancho */
+.dm-page .hero-dev-visual { container-type: inline-size; grid-template-columns: minmax(0, 1fr); }
+.dm-page .hero-dev-visual .dev-visual { --ill-w: min(100cqi, var(--dm-vis-h, 100cqi) * 1.6); width: var(--ill-w); margin: 0 auto; }
+@media (min-width: 1024px) { .dm-page .hero-dev-visual { --dm-vis-h: 456px; } }
+@media (min-width: 1280px) { .dm-page .hero-dev-visual { --dm-vis-h: 481px; } }
+
+/* ---- 02 · Problema y 08 · Garantías: check-list en 2 columnas; cada síntoma se marca al pasar el ratón ---- */
+.dm-page .dm-list-title { margin: 0; color: #07182e; font-size: clamp(19px, 1.6vw, 22px); }
+.dm-page .dm-checks { display: grid; column-gap: 32px; }
+.dm-page .dm-checks li { margin-top: 4px; padding: 10px 14px 10px 40px; border-radius: 14px; color: #07182e; font-size: 16px; transition: background-color .2s ease; }
+.dm-page .dm-checks li::before { left: 18px; top: 15px; }
+@media (hover: hover) { .dm-page .dm-checks li:hover { background: #F4F6FC; } }
+@media (min-width: 768px) { .dm-page .dm-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---- 03 · Qué desarrollamos: 5 tarjetas (3 + 2 en escritorio) ---- */
+.dm-page .dm-capabilities { padding-bottom: var(--space-section); }
+.dm-page .dm-capabilities .benefit-card { display: flex; flex-direction: column; }
+.dm-page .dm-aside { margin: 28px 0 0; color: var(--text); font-size: 16px; }
+.dm-page .dm-aside a { color: #254CFF; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 640px) and (max-width: 1023px) { .dm-page .dm-capabilities .benefit-card:last-child { grid-column: 1 / -1; } }
+@media (min-width: 1024px) {
+  .dm-page .dm-capabilities .benefits-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .dm-page .dm-capabilities .benefit-card { grid-column: span 2; }
+  .dm-page .dm-capabilities .benefit-card:nth-child(n + 4) { grid-column: span 3; }
+}
+
+/* ---- 04 · Por qué GoNet: panel navy con captura de GoBuilder ---- */
+.dm-page .dm-why .difference-list h3 { color: #fff; }
+.dm-page .dm-why-shot { margin: 28px 0 0; overflow: hidden; border-radius: 18px; background: #0f2440; }
+.dm-page .dm-why-shot img { display: block; width: 100%; height: auto; }
+.dm-page .dm-why .button-group { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; margin-top: 28px; }
+.dm-page .dm-why .button-white { transition: background-color .25s ease, color .25s ease, box-shadow .25s ease; }
+.dm-page .dm-why .button-white .icon { transition: transform .25s ease, background-color .25s ease, color .25s ease; }
+.dm-page .dm-why .button-white:hover { background: #254CFF; color: #fff; box-shadow: 0 10px 20px -12px rgba(37, 76, 255, .55); }
+.dm-page .dm-why .button-white:hover .icon { background: #fff; color: #254CFF; transform: translateX(3px); }
+
+/* ---- 05 · Ejemplos (componente nuevo .dm-ex): Problema → Solución. Móvil: una tarjeta por ejemplo, con la flecha hacia abajo
+   entre las dos partes. ≥ 768 px: fila de 2 columnas con la flecha entre ambas. ---- */
+.dm-page .dm-ex { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.dm-page .dm-ex-row { display: grid; }
+.dm-page .dm-ex-cell { padding: 20px 22px; border-radius: 20px; background: #F4F6FC; }
+.dm-page .dm-ex-sol { background: #EEF1FF; }
+.dm-page .dm-ex-key { display: block; margin-bottom: 6px; color: #526981; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.dm-page .dm-ex-sol .dm-ex-key { color: #254CFF; }
+.dm-page .dm-ex-cell p { margin: 0; color: #07182e; font-size: 16px; font-weight: 500; line-height: 1.5; }
+.dm-page .dm-ex-arrow { position: relative; z-index: 1; display: grid; place-items: center; justify-self: center; width: 36px; height: 36px; margin: -10px 0; border: 3px solid #fff; border-radius: 50%; background: #254CFF; color: #fff; transform: rotate(90deg); }
+.dm-page .dm-ex-arrow .icon { width: 16px; height: 16px; stroke-width: 2.2; }
+.dm-page .dm-ex-note { margin: 20px 0 0; color: var(--muted); font-size: 14px; }
+@media (min-width: 768px) {
+  .dm-page .dm-ex { gap: 12px; }
+  .dm-page .dm-ex-row { grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); align-items: stretch; column-gap: 12px; }
+  .dm-page .dm-ex-arrow { align-self: center; margin: 0; border: 0; transform: none; }
+}
+
+/* ---- 06 · Cómo empezamos (.pv-timeline de GoBuilder): solo el «Resultado» de cada fase ---- */
+.dm-page .pv-text .dm-result { margin-top: 12px; color: #07182e; }
+
+/* ---- 07 · ¿A medida o existente? (componente nuevo .dm-compare). Móvil: 3 tarjetas apiladas. ≥ 900 px: 3 columnas con las
+   filas alineadas entre sí (subgrid) para leerla como una tabla. ---- */
+.dm-page .dm-compare { display: grid; gap: 16px; }
+.dm-page .dm-compare-col { padding: 28px; border-radius: 23px; background: #F4F6FC; }
+.dm-page .dm-compare-col h3 { margin: 0 0 8px; color: #07182e; font-size: 21px; }
+.dm-page .dm-compare-col dl { display: grid; margin: 0; }
+.dm-page .dm-compare-col dl > div { padding: 14px 0 0; margin-top: 14px; border-top: 1px solid #dce2ee; }
+.dm-page .dm-compare-col dt { color: #526981; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.dm-page .dm-compare-col dd { margin: 6px 0 0; color: #07182e; font-size: 16px; font-weight: 500; line-height: 1.5; }
+.dm-page .dm-compare-col--ours { box-shadow: inset 0 0 0 2px #254CFF; }
+.dm-page .dm-compare-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-top: 24px; padding: 24px 28px; border-radius: 23px; background: #EEF1FF; }
+.dm-page .dm-compare-cta p { max-width: 640px; margin: 0; color: #07182e; font-size: 16px; line-height: 1.55; }
+.dm-page .dm-compare-cta .text-link { color: #254CFF; font-weight: 600; }
+@media (min-width: 900px) {
+  .dm-page .dm-compare { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @supports (grid-template-rows: subgrid) {
+    .dm-page .dm-compare { grid-template-rows: repeat(4, auto); row-gap: 0; }
+    .dm-page .dm-compare-col { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+    .dm-page .dm-compare-col dl { display: contents; }
+  }
+}
+
+/* ---- 10 · CTA final: microcopy bajo el botón ---- */
+.dm-page .final-content > p.dm-micro { margin: 18px auto 0; color: #c2d5e8; font-size: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dm-page .dm-checks li, .dm-page .dm-why .button-white, .dm-page .dm-why .button-white .icon { transition: none; }
+}

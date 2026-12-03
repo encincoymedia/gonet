@@ -46,7 +46,6 @@
   var saving = card.querySelector('[data-plans-saving]');
   if (!amount || !meta || !saving) return;
 
-  // TODO: confirmar descuento anual del 20 % con el cliente
   var PRICES = { monthly: 39.99, annualTotal: 383.90, annualPerMonth: 31.99, savings: 95.98 };
 
   var NBSP = '\u00a0';

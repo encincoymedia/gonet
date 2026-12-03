@@ -2,8 +2,7 @@
 (() => {
   'use strict';
   /* Enlace de registro de GoBuilder: se define aquí, una sola vez, y se aplica a todo enlace con data-signup
-     («Empezar gratis»). Se abre en la misma pestaña y sin parámetros.
-     TODO: URL provisional; cambiar cuando GoBuilder tenga su dominio definitivo. */
+     («Empezar gratis»). Se abre en la misma pestaña y sin parámetros. */
   const SIGNUP_URL = 'https://www.gosolutions.ch/gobuilder/Home/Signup';
   document.querySelectorAll('a[data-signup]').forEach(link => link.setAttribute('href', SIGNUP_URL));
 })();

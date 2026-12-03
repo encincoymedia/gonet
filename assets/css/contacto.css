@@ -1,0 +1,69 @@
+/* Página de Contacto (/contacto/): formulario cualificado. Paleta existente: navy #07182e, azul #254CFF, superficie #F4F6FC,
+   círculo #D5DEFF. Prefijo .ct-* */
+.ct-page .ct-section { padding-top: clamp(40px, 6vw, 80px); }
+.ct-grid { display: grid; gap: 40px; align-items: start; }
+.ct-intro .eyebrow { margin-bottom: 18px; }
+.ct-intro h1 { margin: 0; color: #07182e; font-size: clamp(36px, 5vw, 60px); line-height: 1.04; letter-spacing: -.02em; }
+.ct-lead { max-width: 520px; margin-top: 22px; font-size: 17px; line-height: 1.6; }
+.ct-points { display: grid; gap: 12px; margin: 28px 0 0; padding: 0; list-style: none; }
+.ct-points li { display: flex; align-items: center; gap: 12px; color: #07182e; font-size: 15px; font-weight: 500; }
+.ct-points .icon { flex: 0 0 auto; width: 26px; height: 26px; padding: 6px; border-radius: 50%; background: #D5DEFF; color: #254CFF; stroke-width: 2.4; }
+.ct-alt { margin-top: 28px; font-size: 14px; }
+.ct-alt a { color: #254CFF; font-weight: 600; }
+
+/* Formulario */
+.ct-form, .ct-done { padding: 24px 20px; border-radius: 28px; background: #F4F6FC; }
+.ct-form { display: grid; gap: 18px; }
+.ct-row { display: grid; gap: 18px; }
+.ct-field { display: grid; gap: 8px; min-width: 0; }
+.ct-field > label, .ct-label { color: #07182e; font-size: 14px; font-weight: 600; }
+.ct-req { color: #254CFF; }
+.ct-opt { color: #526981; font-weight: 400; }
+.ct-form input[type="text"], .ct-form input[type="email"], .ct-form input[type="tel"], .ct-form input[type="url"], .ct-form select, .ct-form textarea {
+  width: 100%; min-height: 50px; padding: 12px 16px; border: 1px solid #cfd8e8; border-radius: 14px; background: #fff; color: #07182e;
+  font: inherit; font-size: 16px; line-height: 1.4; transition: border-color .2s ease, box-shadow .2s ease;
+}
+.ct-form textarea { min-height: 132px; resize: vertical; }
+.ct-form select { appearance: none; padding-right: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2307182e' stroke-width='1.6'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; background-size: 16px; }
+.ct-form :is(input, select, textarea):focus { border-color: #254CFF; outline: 0; box-shadow: 0 0 0 3px rgba(37, 76, 255, .18); }
+.ct-form :is(input, select, textarea)[aria-invalid="true"] { border-color: #c4314b; box-shadow: 0 0 0 3px rgba(196, 49, 75, .12); }
+.ct-form ::placeholder { color: #8293a8; }
+
+.ct-web { display: grid; gap: 18px; margin: 4px 0 0; padding: 20px; border: 1px solid #dce2ee; border-radius: 20px; background: #fff; }
+.ct-web legend { padding: 0 8px; color: #254CFF; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.ct-web[hidden] { display: none; }
+.ct-web :is(input, select) { background-color: #F4F6FC; }
+.ct-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.ct-choices label { position: relative; cursor: pointer; }
+.ct-choices input { position: absolute; opacity: 0; pointer-events: none; }
+.ct-choices span { display: inline-flex; padding: 9px 16px; border-radius: 100px; background: #F4F6FC; color: #07182e; font-size: 14px; font-weight: 500; box-shadow: inset 0 0 0 1px #dce2ee; transition: background-color .2s ease, color .2s ease; }
+.ct-choices input:checked + span { background: #254CFF; color: #fff; box-shadow: none; }
+.ct-choices input:focus-visible + span { outline: 3px solid #254CFF; outline-offset: 2px; }
+@media (hover: hover) { .ct-choices label:hover input:not(:checked) + span { background: #E6EAF4; } }
+
+.ct-check { display: flex; align-items: flex-start; gap: 12px; color: #07182e; font-size: 14px; line-height: 1.5; cursor: pointer; }
+.ct-check input { flex: 0 0 auto; width: 20px; height: 20px; margin: 1px 0 0; accent-color: #254CFF; }
+.ct-check a { color: #254CFF; text-decoration: underline; text-underline-offset: 2px; }
+.ct-error { margin: 0; padding: 12px 16px; border-radius: 12px; background: #fdecef; color: #a3253c; font-size: 14px; font-weight: 500; }
+.ct-submit { justify-self: start; }
+.ct-small { margin: 0; color: #526981; font-size: 13px; }
+
+/* Confirmación */
+.ct-done:focus { outline: 0; }
+.ct-done-ico { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #254CFF; color: #fff; }
+.ct-done-ico .icon { width: 24px; height: 24px; stroke-width: 2.4; }
+.ct-done h2 { margin-top: 24px; color: #07182e; font-size: clamp(26px, 3vw, 34px); }
+.ct-done p:not(.ct-alt) { margin-top: 14px; font-size: 16px; line-height: 1.6; }
+
+@media (min-width: 640px) {
+  .ct-form, .ct-done { padding: 36px; }
+  .ct-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .ct-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 72px; }
+  .ct-intro { position: sticky; top: 120px; }
+  .ct-form, .ct-done { padding: 44px; border-radius: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct-form :is(input, select, textarea), .ct-choices span { transition: none; }
+}
