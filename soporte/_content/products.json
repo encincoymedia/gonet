@@ -1,0 +1,24 @@
+{
+  "products": [
+    {
+      "id": "gobuilder",
+      "name": "GoBuilder ERP",
+      "icon": "icon-project",
+      "kicker": "Software empresarial",
+      "description": "Software de gestión para empresas constructoras. Aprende a configurar tu cuenta, facturar, llevar la contabilidad y gestionar empleados y almacén.",
+      "intro": "Guías paso a paso para sacar el máximo partido a GoBuilder.",
+      "sections": [
+        { "id": "primeros-pasos", "name": "Primeros pasos", "icon": "sp-rocket" },
+        { "id": "ventas", "name": "Ventas", "icon": "sp-receipt" },
+        { "id": "compras", "name": "Compras", "icon": "sp-cart" },
+        { "id": "importacion", "name": "Importación", "icon": "sp-upload" },
+        { "id": "informes-documentos", "name": "Informes y documentos", "icon": "sp-file" },
+        { "id": "impuestos-normativa", "name": "Impuestos y normativa", "icon": "sp-scale" },
+        { "id": "finanzas", "name": "Finanzas", "icon": "sp-wallet" },
+        { "id": "contabilidad", "name": "Contabilidad", "icon": "sp-ledger" },
+        { "id": "empleados", "name": "Empleados", "icon": "sp-users" },
+        { "id": "almacen", "name": "Almacén", "icon": "sp-box" }
+      ]
+    }
+  ]
+}
