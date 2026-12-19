@@ -4,3 +4,7 @@ _revisar/
 Logotipo y variantes/
 .claude/
 docs/
+node_modules/
+soporte/_content/_originales/
+soporte/_content/sources.json
+soporte/_content/INFORME.md
