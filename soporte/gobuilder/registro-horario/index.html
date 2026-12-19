@@ -1,0 +1,161 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"> <!-- QUITAR noindex cuando se aprueben los textos del Centro de ayuda --><link rel="icon" href="data:,"><title>Registro horario y fichajes de empleados en GoBuilder | Centro de ayuda GO NET</title><meta name="description" content="Vincula cada empleado con su usuario para que fiche entradas, descansos y salidas en GoBuilder, y consulta, corrige y exporta el histórico de fichajes."><link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../../../assets/css/styles.css?v=7"><link rel="stylesheet" href="../../../assets/css/brand.css?v=18"><link rel="stylesheet" href="../../../soporte/assets/soporte.css?v=1"><script src="../../../assets/js/script.js?v=8" defer></script><script src="../../../soporte/assets/soporte.js?v=1" defer></script></head><body class="sp-body sp-body-article"><a class="skip-link" href="#contenido">Saltar al contenido</a><svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+      <symbol id="icon-northeast" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="icon-finance" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2m4 0h2m-8 4h2m4 0h2"/></symbol>
+      <symbol id="icon-project" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 8h.01M15 8h.01M9 12h.01M15 12h.01"/></symbol>
+      <symbol id="icon-folder" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h4l3 3h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M3 10h18"/></symbol>
+      <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M4 3v17h17M8 15l4-5 4 2 5-7"/></symbol>
+      <symbol id="icon-connect" viewBox="0 0 24 24"><rect x="8" y="8" width="8" height="8" rx="2"/><path d="M12 3v5m0 8v5M3 12h5m8 0h5M5 5l3 3m8 8 3 3M19 5l-3 3M8 16l-3 3"/></symbol>
+      <symbol id="icon-mobile" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 5h4m-3 14h2"/></symbol>
+      <symbol id="icon-support" viewBox="0 0 24 24"><path d="M4 14v-3a8 8 0 0 1 16 0v6a4 4 0 0 1-4 4h-3"/><rect x="2" y="10" width="5" height="8" rx="2"/><rect x="17" y="10" width="5" height="8" rx="2"/></symbol>
+      <symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 5v16M3 3l9 2 9-2v16l-9 2-9-2V3Z"/></symbol>
+      <symbol id="icon-play" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 8 6 4-6 4V8Z"/></symbol>
+      <symbol id="icon-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8l10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol>
+      <symbol id="icon-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m3 17 5-5 4 4 4-6 5 7M8 8h.01"/></symbol>
+      <symbol id="sp-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.1 2.1 0 0 0-2.9-.1ZM12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2Z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0m1 7v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></symbol>
+      <symbol id="sp-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+      <symbol id="sp-cart" viewBox="0 0 24 24"><path d="M3 4h2.2l2.3 11h10.3L20 7H6.1"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></symbol>
+      <symbol id="sp-upload" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+      <symbol id="sp-file" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+      <symbol id="sp-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14"/><path d="m5 7-3 7a3 3 0 0 0 6 0L5 7ZM19 7l-3 7a3 3 0 0 0 6 0l-3-7Z"/></symbol>
+      <symbol id="sp-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h12v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2Z"/><path d="M16 14.5h.01"/></symbol>
+      <symbol id="sp-ledger" viewBox="0 0 24 24"><path d="M5 19V5a2 2 0 0 1 2-2h12v14H7a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h12"/><path d="M9 7h6M9 11h6"/></symbol>
+      <symbol id="sp-users" viewBox="0 0 24 24"><path d="M16 20v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1"/><circle cx="9" cy="7" r="4"/><path d="M22 20v-1a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+      <symbol id="sp-box" viewBox="0 0 24 24"><path d="m21 8-9-5-9 5v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+      <symbol id="sp-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+      <symbol id="sp-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+      <symbol id="sp-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+      <symbol id="sp-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+      <symbol id="sp-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+      <symbol id="sp-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="sp-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+      <symbol id="sp-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="sp-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    </defs>
+  </svg><header class="site-header">
+    <div class="container header-inner">
+      <a class="brand brand-official" href="../../../" aria-label="GO NET, inicio"><img src="../../../assets/img/logo_gonet_fondos_blancos.webp" width="898" height="367" alt="GoNet Dynamics Technologies"></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navegacion-principal" hidden><span class="menu-label">Menú</span><span class="menu-lines" aria-hidden="true"></span></button>
+      <nav id="navegacion-principal" class="main-nav" aria-label="Navegación principal">
+        <a class="nav-direct nav-home" href="../../../">Inicio</a>
+        <details class="nav-dropdown">
+          <summary aria-controls="menu-soluciones" aria-expanded="false">Soluciones<svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
+          <div id="menu-soluciones" class="nav-panel"><a class="nav-solution nav-solution-link" href="../../../gobuilder-erp/" aria-label="GoBuilder ERP"><div><p class="nav-kicker">Software empresarial</p><span class="nav-product-link">GoBuilder ERP <span aria-hidden="true">↗</span></span><p>Software de gestión para empresas constructoras.</p></div><ul class="nav-product-features"><li>Presupuestos</li><li>Control de costes</li><li>Gestión de proyectos</li><li>Documentación de obra</li></ul></a></div>
+        </details>
+        <details class="nav-dropdown">
+          <summary aria-controls="menu-servicios" aria-expanded="false">Servicios<svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
+          <div id="menu-servicios" class="nav-panel"><div class="nav-panel-heading"><span>Servicios</span><p>Tecnología que se adapta a tu empresa.</p></div><div class="nav-panel-grid">
+            <a class="nav-feature" href="../../../diseno-web/"><svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg><strong>Diseño web</strong><span>Sitios corporativos y desarrollo web responsive.</span><span class="nav-feature-arrow" aria-hidden="true">↗</span></a>
+            <a class="nav-feature" href="../../../desarrollo-a-medida/"><svg class="icon" aria-hidden="true"><use href="#icon-connect"/></svg><strong>Desarrollo a medida</strong><span>Soluciones adaptadas a tus procesos.</span><span class="nav-feature-arrow" aria-hidden="true">↗</span></a>
+            <a class="nav-feature" href="../../../become-partner/"><svg class="icon" aria-hidden="true"><use href="#icon-support"/></svg><strong>Partners</strong><span>Conoce el programa de colaboración.</span><span class="nav-feature-arrow" aria-hidden="true">↗</span></a>
+          </div></div>
+        </details>
+        <a class="nav-direct" href="../../" aria-current="page">Recursos</a>
+        <a class="nav-direct" href="../../../gobuilder-erp/#planes">Precios</a>
+        <a class="nav-direct corporate-contact-link" href="../../../contacto/">Contacto</a>
+        <a class="button button-small button-dark header-cta" href="../../../contacto/">Hablar con nosotros <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+      </nav>
+    </div>
+  </header><main id="contenido" class="sp-main" tabindex="-1">
+
+<div class="container sp-article-layout">
+  <nav class="sp-breadcrumb" aria-label="Ruta de navegación"><ol><li><a href="../../">Centro de ayuda</a></li><li><a href="../">GoBuilder ERP</a></li><li><span aria-current="page">Empleados</span></li></ol></nav>
+  <aside class="sp-aside" aria-label="Artículos de Empleados">
+    <details class="sp-aside-mobile">
+      <summary><svg class="icon" aria-hidden="true"><use href="#sp-list"/></svg><span>En esta sección <small>Empleados · 4 artículos</small></span><svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
+      <ul class="sp-aside-list"><li><a href="./" aria-current="page">Cómo configurar y registrar la jornada laboral de empleados</a></li><li><a href="../contratos-nominas/">Cómo crear contratos a empleados y gestionar nóminas</a></li><li><a href="../alta-empleados/">Cómo crear y configurar empleados</a></li><li><a href="../calendario-laboral/">Cómo gestionar el calendario laboral de empleados en GoBuilder</a></li></ul>
+    </details>
+    <nav class="sp-aside-desktop" aria-label="Empleados">
+      <p class="sp-aside-title"><svg class="icon" aria-hidden="true"><use href="#sp-users"/></svg>Empleados</p>
+      <ul class="sp-aside-list"><li><a href="./" aria-current="page">Cómo configurar y registrar la jornada laboral de empleados</a></li><li><a href="../contratos-nominas/">Cómo crear contratos a empleados y gestionar nóminas</a></li><li><a href="../alta-empleados/">Cómo crear y configurar empleados</a></li><li><a href="../calendario-laboral/">Cómo gestionar el calendario laboral de empleados en GoBuilder</a></li></ul>
+      <a class="sp-aside-back" href="../"><svg class="icon" aria-hidden="true"><use href="#sp-chevron-left"/></svg>Todas las guías de GoBuilder ERP</a>
+    </nav>
+  </aside>
+  <article class="sp-article">
+    <header class="sp-article-header">
+      <p class="eyebrow">Empleados</p>
+      <h1>Cómo configurar y registrar la jornada laboral de empleados</h1>
+    </header>
+    <div class="sp-prose">
+<p>Con GoBuilder, tus empleados registran su jornada laboral desde la propia aplicación: quedan guardados los fichajes de entrada, de descanso, de fin de descanso y de salida.</p>
+<p>Para que un empleado pueda fichar, antes tiene que estar bien creado y vinculado al usuario con el que entra en GoBuilder.</p>
+<h4 id="1-crear-o-editar-el-empleado">1. Crear o editar el empleado</h4>
+<p>Lo primero es vincular al empleado con su usuario. Para ello, entra en el apartado de empleados desde el menú superior:</p>
+<p><strong>Menú superior → Empleados</strong></p>
+<p>En esta pantalla puedes dar de alta un empleado o editar uno que ya exista.</p>
+<p>En la ficha del empleado, revisa bien el apartado <strong>Usuario</strong>: ahí tienes que elegir el usuario de la aplicación que le corresponde.</p>
+<p>Este vínculo es imprescindible para que GoBuilder sepa qué empleado está usando la aplicación y le muestre el control horario en su panel de inicio.</p>
+<h4 id="2-registro-horario-desde-el-widget-del-dashboard-o-pantalla-de-registro-horario">2. Registro horario desde el widget del dashboard o pantalla de Registro horario</h4>
+<p>Con el empleado ya vinculado a su usuario, cuando inicie sesión verá en el dashboard de inicio un bloque para registrar su jornada.</p>
+<p>Desde ese panel, el empleado puede:</p>
+<ul>
+<li>Iniciar la jornada.</li>
+<li>Registrar descansos.</li>
+<li>Finalizar descansos.</li>
+<li>Finalizar la jornada.</li>
+</ul>
+<p>El sistema va mostrando el tiempo trabajado, los descansos y los registros del día.</p>
+<p>Si el empleado aún no ha fichado, aparece un mensaje que indica que todavía no hay registros.</p>
+<p>Aparte del dashboard, también puedes llegar al registro horario desde <strong>Empleados -&gt; Registro horario</strong>.</p>
+<figure class="sp-figure sp-figure--natural" style="--w:459px"><a class="sp-zoom" href="../../assets/img/gobuilder/registro-horario/01.webp" aria-label="Ampliar imagen: Panel de registro horario con el botón Iniciar, el tiempo trabajado y los descansos"><img src="../../assets/img/gobuilder/registro-horario/01.webp" alt="Panel de registro horario con el botón Iniciar, el tiempo trabajado y los descansos" width="459" height="483" loading="lazy" decoding="async"></a></figure>
+<h4 id="3-consultar-el-historico-de-fichajes">3. Consultar el histórico de fichajes</h4>
+<p>Los fichajes de toda la plantilla se consultan en el histórico de fichajes:</p>
+<p><strong>Empleados → Histórico de fichajes</strong></p>
+<p>En esta pantalla puedes revisar las entradas, los descansos, los fines de descanso y las salidas de cada empleado.</p>
+<p>Además, puedes filtrar por empleado, ver periodos concretos y exportar los datos a Excel.</p>
+<h4 id="4-modificacion-de-fichajes-por-un-usuario-administrador">4. Modificación de fichajes por un usuario administrador</h4>
+<p>Un usuario administrador puede corregir un fichaje cuando haga falta; por ejemplo, si a un empleado se le ha olvidado registrar una entrada, una salida o un descanso.</p>
+<p>Para hacerlo, tiene que ir al <strong>histórico de fichajes</strong>, buscar el registro y usar la opción <strong>Acciones → Editar fichaje</strong>.</p>
+<p>Esta corrección solo es posible mientras no hayan pasado <strong>7 días</strong> desde que se registró el fichaje.</p>
+<p>Eso sí, GoBuilder guarda la trazabilidad de los cambios: el sistema conserva el registro original junto a la modificación y señala que el fichaje se ha modificado.</p>
+<p>Así no se pierde ningún registro original y queda constancia de cualquier cambio, lo que ayuda a cumplir la normativa sobre el registro horario obligatorio.</p>
+<figure class="sp-figure"><a class="sp-zoom" href="../../assets/img/gobuilder/registro-horario/02.webp" aria-label="Ampliar imagen: Histórico de fichajes con el tipo, la hora, la geolocalización y el estado de modificación de cada registro"><img src="../../assets/img/gobuilder/registro-horario/02.webp" alt="Histórico de fichajes con el tipo, la hora, la geolocalización y el estado de modificación de cada registro" width="1200" height="336" loading="lazy" decoding="async"></a></figure>
+<h4 id="5-consulta-desde-el-calendario-laboral">5. Consulta desde el calendario laboral</h4>
+<p>Además del histórico, en GoBuilder puedes consultar esta información en el calendario laboral:</p>
+<p><strong>Empleados → Calendario laboral</strong></p>
+<p>Ahí ves los fichajes, las vacaciones, las bajas y las ausencias de los empleados.</p>
+<p>Los días con fichajes aparecen en verde. Si haces clic en uno de ellos, verás las horas imputadas y el detalle de la jornada registrada.</p>
+<figure class="sp-figure"><a class="sp-zoom" href="../../assets/img/gobuilder/registro-horario/03.webp" aria-label="Ampliar imagen: Calendario laboral con el detalle de los fichajes de un día trabajado"><img src="../../assets/img/gobuilder/registro-horario/03.webp" alt="Calendario laboral con el detalle de los fichajes de un día trabajado" width="1200" height="632" loading="lazy" decoding="async"></a></figure>
+<h4 id="6-cumplimiento-y-conservacion-de-registros">6. Cumplimiento y conservación de registros</h4>
+<p>El registro horario de GoBuilder está pensado para ayudarte a cumplir la normativa vigente, porque te permite:</p>
+<ul>
+<li>Registrar la jornada de cada empleado día a día.</li>
+<li>Guardar los fichajes que se hacen.</li>
+<li>Mantener la trazabilidad de las modificaciones.</li>
+<li>Conservar los registros originales.</li>
+<li>Consultar el histórico de fichajes por empleado y por periodo.</li>
+<li>Exportar los registros a Excel cuando lo necesites.</li>
+</ul>
+<p>Gracias a ello, tu empresa lleva un control horario ordenado, fácil de consultar y trazable desde la propia aplicación.</p>
+
+    </div>
+    <section class="sp-related" aria-labelledby="sp-related-title"><h2 id="sp-related-title">Artículos relacionados</h2><ul><li><a href="../contratos-nominas/"><svg class="icon" aria-hidden="true"><use href="#icon-book"/></svg><span>Cómo crear contratos a empleados y gestionar nóminas</span></a></li><li><a href="../alta-empleados/"><svg class="icon" aria-hidden="true"><use href="#icon-book"/></svg><span>Cómo crear y configurar empleados</span></a></li><li><a href="../calendario-laboral/"><svg class="icon" aria-hidden="true"><use href="#icon-book"/></svg><span>Cómo gestionar el calendario laboral de empleados en GoBuilder</span></a></li></ul></section>
+    <nav class="sp-pager" aria-label="Artículo anterior y siguiente">
+      <a class="sp-pager-prev" href="../libros-oficiales-legalia/" rel="prev"><span><svg class="icon" aria-hidden="true"><use href="#sp-chevron-left"/></svg>Anterior</span><strong>Cómo preparar los libros oficiales y exportarlos a Legalia 2</strong></a>
+      <a class="sp-pager-next" href="../contratos-nominas/" rel="next"><span>Siguiente<svg class="icon" aria-hidden="true"><use href="#sp-chevron-right"/></svg></span><strong>Cómo crear contratos a empleados y gestionar nóminas</strong></a>
+    </nav>
+    
+<section class="sp-cta" aria-labelledby="sp-cta-title">
+  <div>
+    <h2 id="sp-cta-title">¿No encuentras lo que buscas?</h2>
+    <p>Escríbenos y nuestro equipo te ayudará con tu consulta.</p>
+  </div>
+  <a class="button button-white" href="../../../contacto/">Contactar <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+</section>
+  </article>
+</div>
+<div class="sp-lightbox" data-lightbox hidden>
+  <button class="sp-lightbox-close" type="button" aria-label="Cerrar imagen"><svg class="icon" aria-hidden="true"><use href="#sp-close"/></svg></button>
+  <img alt="">
+</div>
+</main><footer class="site-footer">
+    <div class="container footer-grid corporate-footer-grid">
+      <div class="footer-brand"><a class="brand brand-official" href="../../../" aria-label="GO NET, inicio"><img src="../../../assets/img/logo_gonet_fondos_blancos.webp" width="898" height="367" alt="GoNet Dynamics Technologies" loading="lazy"></a><p class="footer-brand-name">GoNet Dynamics Technologies</p><p>Software empresarial, desarrollo a medida y diseño web para empresas.</p><span class="footer-language" lang="es">Español</span></div>
+      <nav aria-label="Soluciones y funcionalidades"><h2>Soluciones</h2><ul><li><a href="../../../gobuilder-erp/">GoBuilder ERP</a></li></ul><h2 class="footer-subheading">Funcionalidades</h2><ul><li><a href="../../../gestion-financiera/">Gestión financiera</a></li><li><a href="../../../gestion-operativa/">Gestión operativa</a></li><li><a href="../../../gestion-documental/">Gestión documental</a></li></ul></nav>
+      <nav aria-label="Servicios"><h2>Servicios</h2><ul><li><a href="../../../diseno-web/">Diseño web</a></li><li><a href="../../../desarrollo-a-medida/">Desarrollo a medida</a></li><li><a href="../../../become-partner/">Partners</a></li><li><a href="../../../contacto/">Contacto</a></li></ul></nav>
+      <nav aria-label="Recursos"><h2>Recursos</h2><ul><li><a href="../../">Centro de ayuda</a></li><li><span class="footer-pending">Videotutoriales · Próximamente</span></li><li><span class="footer-pending">Soporte remoto · Próximamente</span></li></ul></nav>
+    </div>
+    <div class="container footer-bottom"><p>© 2026 GoNet Dynamics Technologies. Todos los derechos reservados.</p><nav aria-label="Legal"><a href="https://gosolutions.ch/Home/politica-de-privacidad">Política de privacidad</a><a href="https://gosolutions.ch/Home/terminos-y-condiciones">Términos y condiciones</a><a href="https://gosolutions.ch/Home/cookies">Política de cookies</a></nav></div>
+  </footer></body></html>
