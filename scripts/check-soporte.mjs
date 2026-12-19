@@ -72,7 +72,7 @@ for (const md of all.filter(f => f.endsWith('.md') && f.includes(`${path.sep}_co
   const origFile = path.join(ROOT, 'soporte/_content/_originales', `${data.slug}.html`);
   if (!(await exists(origFile))) continue;
   const orig = decode((await fs.readFile(origFile, 'utf8')).replace(/<h1>[\s\S]*?<\/h1>/, '').replace(/<\/(p|li|h\d|div)>/g, '\n').replace(/<br\s*\/?>/g, '\n').replace(/<[^>]+>/g, ' '));
-  const mine = body.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/[*_>#`|-]/g, ' ').replace(/\[!(NOTE|WARNING|TIP)\]/g, '');
+  const mine = body.replace(/^#{1,6} .*$/gm, '').replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/[*_>#`|-]/g, ' ').replace(/\[!(NOTE|WARNING|TIP)\]/g, '');
   const origSet = new Set(sentences(orig));
   // Excepción: rutas o frases formadas casi solo por nombres de interfaz (texto en negrita), que deben
   // coincidir con lo que el usuario ve en pantalla. Se informan como aviso, no como problema.

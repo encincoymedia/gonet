@@ -1,0 +1,202 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"> <!-- QUITAR noindex cuando se aprueben los textos del Centro de ayuda --><link rel="icon" href="data:,"><title>Conciliación bancaria con Norma 43 en GoBuilder ERP | Centro de ayuda GO NET</title><meta name="description" content="Importa tus movimientos bancarios (Norma 43 o pegando desde Excel), configura reglas automáticas y concilia cobros, pagos y gastos en GoBuilder."><link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../../../assets/css/styles.css?v=7"><link rel="stylesheet" href="../../../assets/css/brand.css?v=18"><link rel="stylesheet" href="../../../soporte/assets/soporte.css?v=1"><script src="../../../assets/js/script.js?v=8" defer></script><script src="../../../soporte/assets/soporte.js?v=1" defer></script></head><body class="sp-body sp-body-article"><a class="skip-link" href="#contenido">Saltar al contenido</a><svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+      <symbol id="icon-northeast" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="icon-finance" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2m4 0h2m-8 4h2m4 0h2"/></symbol>
+      <symbol id="icon-project" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 8h.01M15 8h.01M9 12h.01M15 12h.01"/></symbol>
+      <symbol id="icon-folder" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h4l3 3h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M3 10h18"/></symbol>
+      <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M4 3v17h17M8 15l4-5 4 2 5-7"/></symbol>
+      <symbol id="icon-connect" viewBox="0 0 24 24"><rect x="8" y="8" width="8" height="8" rx="2"/><path d="M12 3v5m0 8v5M3 12h5m8 0h5M5 5l3 3m8 8 3 3M19 5l-3 3M8 16l-3 3"/></symbol>
+      <symbol id="icon-mobile" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 5h4m-3 14h2"/></symbol>
+      <symbol id="icon-support" viewBox="0 0 24 24"><path d="M4 14v-3a8 8 0 0 1 16 0v6a4 4 0 0 1-4 4h-3"/><rect x="2" y="10" width="5" height="8" rx="2"/><rect x="17" y="10" width="5" height="8" rx="2"/></symbol>
+      <symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 5v16M3 3l9 2 9-2v16l-9 2-9-2V3Z"/></symbol>
+      <symbol id="icon-play" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 8 6 4-6 4V8Z"/></symbol>
+      <symbol id="icon-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8l10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol>
+      <symbol id="icon-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m3 17 5-5 4 4 4-6 5 7M8 8h.01"/></symbol>
+      <symbol id="sp-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.1 2.1 0 0 0-2.9-.1ZM12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2Z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0m1 7v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></symbol>
+      <symbol id="sp-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+      <symbol id="sp-cart" viewBox="0 0 24 24"><path d="M3 4h2.2l2.3 11h10.3L20 7H6.1"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></symbol>
+      <symbol id="sp-upload" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+      <symbol id="sp-file" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+      <symbol id="sp-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14"/><path d="m5 7-3 7a3 3 0 0 0 6 0L5 7ZM19 7l-3 7a3 3 0 0 0 6 0l-3-7Z"/></symbol>
+      <symbol id="sp-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h12v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2Z"/><path d="M16 14.5h.01"/></symbol>
+      <symbol id="sp-ledger" viewBox="0 0 24 24"><path d="M5 19V5a2 2 0 0 1 2-2h12v14H7a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h12"/><path d="M9 7h6M9 11h6"/></symbol>
+      <symbol id="sp-users" viewBox="0 0 24 24"><path d="M16 20v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1"/><circle cx="9" cy="7" r="4"/><path d="M22 20v-1a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+      <symbol id="sp-box" viewBox="0 0 24 24"><path d="m21 8-9-5-9 5v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+      <symbol id="sp-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+      <symbol id="sp-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+      <symbol id="sp-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+      <symbol id="sp-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+      <symbol id="sp-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+      <symbol id="sp-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="sp-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+      <symbol id="sp-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="sp-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    </defs>
+  </svg><header class="site-header">
+    <div class="container header-inner">
+      <a class="brand brand-official" href="../../../" aria-label="GO NET, inicio"><img src="../../../assets/img/logo_gonet_fondos_blancos.webp" width="898" height="367" alt="GoNet Dynamics Technologies"></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navegacion-principal" hidden><span class="menu-label">Menú</span><span class="menu-lines" aria-hidden="true"></span></button>
+      <nav id="navegacion-principal" class="main-nav" aria-label="Navegación principal">
+        <a class="nav-direct nav-home" href="../../../">Inicio</a>
+        <details class="nav-dropdown">
+          <summary aria-controls="menu-soluciones" aria-expanded="false">Soluciones<svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
+          <div id="menu-soluciones" class="nav-panel"><a class="nav-solution nav-solution-link" href="../../../gobuilder-erp/" aria-label="GoBuilder ERP"><div><p class="nav-kicker">Software empresarial</p><span class="nav-product-link">GoBuilder ERP <span aria-hidden="true">↗</span></span><p>Software de gestión para empresas constructoras.</p></div><ul class="nav-product-features"><li>Presupuestos</li><li>Control de costes</li><li>Gestión de proyectos</li><li>Documentación de obra</li></ul></a></div>
+        </details>
+        <details class="nav-dropdown">
+          <summary aria-controls="menu-servicios" aria-expanded="false">Servicios<svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
+          <div id="menu-servicios" class="nav-panel"><div class="nav-panel-heading"><span>Servicios</span><p>Tecnología que se adapta a tu empresa.</p></div><div class="nav-panel-grid">
+            <a class="nav-feature" href="../../../diseno-web/"><svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg><strong>Diseño web</strong><span>Sitios corporativos y desarrollo web responsive.</span><span class="nav-feature-arrow" aria-hidden="true">↗</span></a>
+            <a class="nav-feature" href="../../../desarrollo-a-medida/"><svg class="icon" aria-hidden="true"><use href="#icon-connect"/></svg><strong>Desarrollo a medida</strong><span>Soluciones adaptadas a tus procesos.</span><span class="nav-feature-arrow" aria-hidden="true">↗</span></a>
+            <a class="nav-feature" href="../../../become-partner/"><svg class="icon" aria-hidden="true"><use href="#icon-support"/></svg><strong>Partners</strong><span>Conoce el programa de colaboración.</span><span class="nav-feature-arrow" aria-hidden="true">↗</span></a>
+          </div></div>
+        </details>
+        <a class="nav-direct" href="../../" aria-current="page">Recursos</a>
+        <a class="nav-direct" href="../../../gobuilder-erp/#planes">Precios</a>
+        <a class="nav-direct corporate-contact-link" href="../../../contacto/">Contacto</a>
+        <a class="button button-small button-dark header-cta" href="../../../contacto/">Hablar con nosotros <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+      </nav>
+    </div>
+  </header><main id="contenido" class="sp-main" tabindex="-1">
+
+<div class="container sp-article-layout">
+  <nav class="sp-breadcrumb" aria-label="Ruta de navegación"><ol><li><a href="../../">Centro de ayuda</a></li><li><a href="../">GoBuilder ERP</a></li><li><span aria-current="page">Finanzas</span></li></ol></nav>
+  <aside class="sp-aside" aria-label="Artículos de Finanzas">
+    <details class="sp-aside-mobile">
+      <summary><svg class="icon" aria-hidden="true"><use href="#sp-list"/></svg><span>En esta sección <small>Finanzas · 7 artículos</small></span><svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
+      <ul class="sp-aside-list"><li><a href="../tarifas-compra/">Cómo configurar tarifas de compra</a></li><li><a href="../tarifas-venta/">Cómo configurar tarifas de venta</a></li><li><a href="../remesas-cobro-sepa/">Cómo crear una remesa de cobro y descargar el fichero SEPA en GoBuilder</a></li><li><a href="../remesas-pago/">Cómo crear una remesa de pago de facturas de compra</a></li><li><a href="./" aria-current="page">Conciliación bancaria: cómo conciliar movimientos bancarios en GoBuilder</a></li><li><a href="../packs/">Creación y uso de packs</a></li><li><a href="../vencimientos-cobros-pagos/">Cómo gestionar vencimientos, cobros y pagos</a></li></ul>
+    </details>
+    <nav class="sp-aside-desktop" aria-label="Finanzas">
+      <p class="sp-aside-title"><svg class="icon" aria-hidden="true"><use href="#sp-wallet"/></svg>Finanzas</p>
+      <ul class="sp-aside-list"><li><a href="../tarifas-compra/">Cómo configurar tarifas de compra</a></li><li><a href="../tarifas-venta/">Cómo configurar tarifas de venta</a></li><li><a href="../remesas-cobro-sepa/">Cómo crear una remesa de cobro y descargar el fichero SEPA en GoBuilder</a></li><li><a href="../remesas-pago/">Cómo crear una remesa de pago de facturas de compra</a></li><li><a href="./" aria-current="page">Conciliación bancaria: cómo conciliar movimientos bancarios en GoBuilder</a></li><li><a href="../packs/">Creación y uso de packs</a></li><li><a href="../vencimientos-cobros-pagos/">Cómo gestionar vencimientos, cobros y pagos</a></li></ul>
+      <a class="sp-aside-back" href="../"><svg class="icon" aria-hidden="true"><use href="#sp-chevron-left"/></svg>Todas las guías de GoBuilder ERP</a>
+    </nav>
+  </aside>
+  <article class="sp-article">
+    <header class="sp-article-header">
+      <p class="eyebrow">Finanzas</p>
+      <h1>Conciliación bancaria: cómo conciliar movimientos bancarios en GoBuilder</h1>
+    </header>
+    <div class="sp-prose">
+<p>Con la conciliación bancaria comparas los movimientos reales de tu banco con los cobros, los pagos y las facturas que tienes registrados en GoBuilder.</p>
+<p>En este proceso puedes <strong>marcar facturas como cobradas o pagadas, vincular movimientos del banco con documentos que ya existen y, cuando haga falta, crear facturas de compra a partir de un movimiento bancario.</strong></p>
+<p>Para empezar una conciliación, primero tienes que importar los movimientos de la cuenta bancaria que quieres revisar.</p>
+<p><strong>Acceso</strong></p>
+<p>Para llegar a las conciliaciones bancarias, ve desde el menú superior a:</p>
+<p><strong>Finanzas &gt; Conciliaciones bancarias</strong></p>
+<p>Ya dentro, elige arriba la <strong>cuenta bancaria</strong> con la que quieres trabajar.</p>
+<p>Cada cuenta bancaria tiene sus propios movimientos importados y sus propias conciliaciones.</p>
+<figure class="sp-figure"><a class="sp-zoom" href="../../assets/img/gobuilder/conciliacion-bancaria/01.webp" aria-label="Ampliar imagen: Pantalla Conciliaciones bancarias con la cuenta seleccionada y los botones Importar norma43, Importar pegando y Configuración"><img src="../../assets/img/gobuilder/conciliacion-bancaria/01.webp" alt="Pantalla Conciliaciones bancarias con la cuenta seleccionada y los botones Importar norma43, Importar pegando y Configuración" width="1086" height="314" loading="lazy" decoding="async"></a></figure>
+<h4 id="importar-movimientos-bancarios">Importar movimientos bancarios</h4>
+<p>En la pantalla de conciliaciones bancarias puedes importar movimientos de dos maneras:</p>
+<p><strong>Importar Norma 43</strong></p>
+<p>La <strong>Norma 43</strong> es un fichero bancario con los movimientos de una cuenta.</p>
+<p>Normalmente lo descargas desde la banca online de tu banco, en opciones como:</p>
+<ul>
+<li><strong>Movimientos</strong></li>
+<li><strong>Extractos</strong></li>
+<li><strong>Descarga de ficheros</strong></li>
+<li><strong>Exportación bancaria</strong></li>
+<li><strong>Norma 43 / Cuaderno 43</strong></li>
+</ul>
+<p>Cuando lo tengas descargado de la web del banco, haz clic en <strong>Importar norma43</strong> y elige el archivo.</p>
+<p>GoBuilder leerá el fichero y cargará los movimientos bancarios para que después puedas revisarlos y conciliarlos.</p>
+<figure class="sp-figure"><a class="sp-zoom" href="../../assets/img/gobuilder/conciliacion-bancaria/02.webp" aria-label="Ampliar imagen: Ventana Importar Norma 43 para seleccionar o arrastrar el fichero"><img src="../../assets/img/gobuilder/conciliacion-bancaria/02.webp" alt="Ventana Importar Norma 43 para seleccionar o arrastrar el fichero" width="870" height="503" loading="lazy" decoding="async"></a></figure>
+<p><strong>Importar pegando movimientos</strong></p>
+<p>Otra opción es copiar los movimientos desde Excel y pegarlos directamente en GoBuilder.</p>
+<p>Te vendrá bien si no tienes el fichero Norma 43 o si tu banco te deja exportar los movimientos a Excel.</p>
+<p>Para ello, haz clic en <strong>Importar pegando</strong> y pega los movimientos con el formato que te indica el sistema.</p>
+<figure class="sp-figure"><a class="sp-zoom" href="../../assets/img/gobuilder/conciliacion-bancaria/03.webp" aria-label="Ampliar imagen: Ventana Importar líneas para pegar los movimientos copiados desde Excel"><img src="../../assets/img/gobuilder/conciliacion-bancaria/03.webp" alt="Ventana Importar líneas para pegar los movimientos copiados desde Excel" width="823" height="507" loading="lazy" decoding="async"></a></figure>
+<h4 id="configuracion-de-conciliacion">Configuración de conciliación</h4>
+<p>Antes de ponerte a revisar movimientos, puedes entrar en la configuración haciendo clic en <strong>Configuración</strong>.</p>
+<p>En esa ventana ajustas algunos parámetros que ayudan al sistema a conciliar.</p>
+<p><strong>Tolerancia (€)</strong></p>
+<p>La tolerancia es la diferencia máxima que se admite al comparar importes.</p>
+<p>Puede venirte bien, por ejemplo, cuando hay pequeñas diferencias por redondeos, comisiones u otros ajustes menores.</p>
+<p>Si no quieres admitir ninguna diferencia entre importes, deja la tolerancia en <strong>0,00</strong>.</p>
+<p><strong>Reglas automáticas</strong></p>
+<p>Con las reglas automáticas, GoBuilder reconoce los movimientos bancarios habituales y los vincula a un proveedor.</p>
+<p>En esta sección indicas que, cuando el concepto de un movimiento contenga un texto determinado, el sistema le asigne automáticamente un proveedor concreto.</p>
+<p>Si, por ejemplo, en el banco te aparece a menudo un cargo con el texto <strong>FLORES LOPEZ SL</strong>, puedes crear una regla para que GoBuilder asigne ese movimiento a su proveedor.</p>
+<p>Para crear una regla:</p>
+<ol>
+<li>Haz clic en <strong>Añadir regla</strong>.</li>
+<li>En el campo <strong>Si el concepto contiene</strong>, escribe el texto que hay que buscar en el concepto del movimiento.</li>
+<li>En <strong>Asignar al proveedor</strong>, elige el proveedor que corresponda.</li>
+<li>Guarda la configuración.</li>
+</ol>
+<figure class="sp-figure"><a class="sp-zoom" href="../../assets/img/gobuilder/conciliacion-bancaria/04.webp" aria-label="Ampliar imagen: Ventana Configuración de conciliación con la tolerancia y una regla automática"><img src="../../assets/img/gobuilder/conciliacion-bancaria/04.webp" alt="Ventana Configuración de conciliación con la tolerancia y una regla automática" width="811" height="464" loading="lazy" decoding="async"></a></figure>
+<p>A partir de entonces, cuando importes un movimiento cuyo concepto encaje con esa regla, GoBuilder te podrá proponer ese proveedor automáticamente.</p>
+<p>Además, si al confirmar la conciliación el movimiento es un gasto que aún no tiene factura, GoBuilder podrá crear por sí solo una factura de compra para ese proveedor.</p>
+<p>Es muy práctico para gastos que se repiten, como suministros, seguros, cuotas, servicios externos u otros pagos habituales que siempre aparecen en el banco con un concepto parecido.</p>
+<h4 id="conciliacion-automatica">Conciliación automática</h4>
+<p>Tras importar los movimientos, GoBuilder analiza el extracto y busca coincidencias con la información que tienes en el sistema.</p>
+<p>El sistema te puede proponer automáticamente:</p>
+<ul>
+<li><strong>Cobros de facturas de venta</strong></li>
+<li><strong>Pagos de facturas de compra o gastos</strong></li>
+<li><strong>Creación de nuevos gastos o facturas de compra</strong>, si el movimiento encaja con una regla automática que hayas configurado.</li>
+</ul>
+<p>Estas propuestas te ayudan a ir más rápido, pero la conciliación no se confirma hasta que tú la revisas y la aceptas.</p>
+<h4 id="pantalla-de-conciliacion">Pantalla de conciliación</h4>
+<p>Al abrir los movimientos importados, la pantalla aparece dividida en dos zonas.</p>
+<p>A la izquierda está el <strong>extracto bancario</strong>, con los movimientos que has importado del banco.</p>
+<p>De cada movimiento ves el concepto, la fecha, el importe y su estado de conciliación, entre otros datos.</p>
+<p>A la derecha tienes el detalle del movimiento seleccionado y las coincidencias que ha encontrado GoBuilder.</p>
+<p>Si eliges, por ejemplo, un pago del banco, GoBuilder te puede mostrar una factura de compra o un gasto con ese mismo importe. Y si el movimiento encaja con una regla automática, también te puede proponer crear un gasto nuevo para el proveedor asignado.</p>
+<figure class="sp-figure"><a class="sp-zoom" href="../../assets/img/gobuilder/conciliacion-bancaria/05.webp" aria-label="Ampliar imagen: Pantalla de conciliación con el extracto bancario a la izquierda y las coincidencias a la derecha"><img src="../../assets/img/gobuilder/conciliacion-bancaria/05.webp" alt="Pantalla de conciliación con el extracto bancario a la izquierda y las coincidencias a la derecha" width="1200" height="600" loading="lazy" decoding="async"></a></figure>
+<p><strong>Revisar las sugerencias</strong></p>
+<p>Cuando seleccionas un movimiento del extracto bancario, GoBuilder te enseña las sugerencias que tiene.</p>
+<p>Pueden ser:</p>
+<ul>
+<li><strong>Una factura que ya existe</strong>, para dejarla como cobrada o pagada.</li>
+<li><strong>Un gasto ya registrado</strong>, para vincularlo al movimiento bancario.</li>
+<li><strong>Crear nuevo gasto</strong>, si el movimiento es un pago que aún no está registrado en GoBuilder.</li>
+</ul>
+<p>Antes de confirmar, asegúrate de que el documento propuesto se corresponde de verdad con el movimiento seleccionado.</p>
+<h4 id="conciliar-manualmente">Conciliar manualmente</h4>
+<p>Si la sugerencia automática no es la buena, puedes cambiar la conciliación a mano.</p>
+<p>Busca documentos con el campo de búsqueda de la derecha o arrastra movimientos o documentos para vincularlos con el movimiento bancario que corresponda.</p>
+<p>También puedes elegir varios documentos para conciliarlos con un mismo movimiento; por ejemplo, cuando un pago del banco reúne varias facturas o varios gastos.</p>
+<p>Abajo, GoBuilder te muestra el importe conciliado frente al importe total del movimiento, para que compruebes si lo que has seleccionado cuadra.</p>
+<p><strong>Crear un nuevo gasto desde un movimiento</strong></p>
+<p>Si el movimiento bancario es un gasto que todavía no está en GoBuilder, usa la opción <strong>Crear nuevo gasto</strong>.</p>
+<p>Con ella generas una factura de compra o un gasto a partir del propio movimiento.</p>
+<p>Si hay una regla automática configurada para ese concepto, GoBuilder podrá asignarle directamente el proveedor.</p>
+<h4 id="confirmar-la-conciliacion">Confirmar la conciliación</h4>
+<p>Cuando hayas comprobado que el movimiento y el documento elegido son correctos, haz clic en <strong>Conciliar seleccionados</strong>.</p>
+<p>Así el movimiento bancario queda vinculado a la factura, el cobro, el pago o el gasto que corresponda.</p>
+<p>Cuando acabes de revisar los movimientos, haz clic en <strong>Aceptar conciliación</strong> para confirmar el proceso.</p>
+<p>Si quieres que el sistema vuelva a buscar coincidencias, usa el botón <strong>Actualizar sugerencias</strong>.</p>
+<p>Los movimientos que no puedas conciliar en ese momento pueden quedarse pendientes para revisarlos más tarde.</p>
+
+    </div>
+    <section class="sp-related" aria-labelledby="sp-related-title"><h2 id="sp-related-title">Artículos relacionados</h2><ul><li><a href="../packs/"><svg class="icon" aria-hidden="true"><use href="#icon-book"/></svg><span>Creación y uso de packs</span></a></li><li><a href="../vencimientos-cobros-pagos/"><svg class="icon" aria-hidden="true"><use href="#icon-book"/></svg><span>Cómo gestionar vencimientos, cobros y pagos</span></a></li><li><a href="../tarifas-compra/"><svg class="icon" aria-hidden="true"><use href="#icon-book"/></svg><span>Cómo configurar tarifas de compra</span></a></li></ul></section>
+    <nav class="sp-pager" aria-label="Artículo anterior y siguiente">
+      <a class="sp-pager-prev" href="../remesas-pago/" rel="prev"><span><svg class="icon" aria-hidden="true"><use href="#sp-chevron-left"/></svg>Anterior</span><strong>Cómo crear una remesa de pago de facturas de compra</strong></a>
+      <a class="sp-pager-next" href="../packs/" rel="next"><span>Siguiente<svg class="icon" aria-hidden="true"><use href="#sp-chevron-right"/></svg></span><strong>Creación y uso de packs</strong></a>
+    </nav>
+    
+<section class="sp-cta" aria-labelledby="sp-cta-title">
+  <div>
+    <h2 id="sp-cta-title">¿No encuentras lo que buscas?</h2>
+    <p>Escríbenos y nuestro equipo te ayudará con tu consulta.</p>
+  </div>
+  <a class="button button-white" href="../../../contacto/">Contactar <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+</section>
+  </article>
+</div>
+<div class="sp-lightbox" data-lightbox hidden>
+  <button class="sp-lightbox-close" type="button" aria-label="Cerrar imagen"><svg class="icon" aria-hidden="true"><use href="#sp-close"/></svg></button>
+  <img alt="">
+</div>
+</main><footer class="site-footer">
+    <div class="container footer-grid corporate-footer-grid">
+      <div class="footer-brand"><a class="brand brand-official" href="../../../" aria-label="GO NET, inicio"><img src="../../../assets/img/logo_gonet_fondos_blancos.webp" width="898" height="367" alt="GoNet Dynamics Technologies" loading="lazy"></a><p class="footer-brand-name">GoNet Dynamics Technologies</p><p>Software empresarial, desarrollo a medida y diseño web para empresas.</p><span class="footer-language" lang="es">Español</span></div>
+      <nav aria-label="Soluciones y funcionalidades"><h2>Soluciones</h2><ul><li><a href="../../../gobuilder-erp/">GoBuilder ERP</a></li></ul><h2 class="footer-subheading">Funcionalidades</h2><ul><li><a href="../../../gestion-financiera/">Gestión financiera</a></li><li><a href="../../../gestion-operativa/">Gestión operativa</a></li><li><a href="../../../gestion-documental/">Gestión documental</a></li></ul></nav>
+      <nav aria-label="Servicios"><h2>Servicios</h2><ul><li><a href="../../../diseno-web/">Diseño web</a></li><li><a href="../../../desarrollo-a-medida/">Desarrollo a medida</a></li><li><a href="../../../become-partner/">Partners</a></li><li><a href="../../../contacto/">Contacto</a></li></ul></nav>
+      <nav aria-label="Recursos"><h2>Recursos</h2><ul><li><a href="../../">Centro de ayuda</a></li><li><span class="footer-pending">Videotutoriales · Próximamente</span></li><li><span class="footer-pending">Soporte remoto · Próximamente</span></li></ul></nav>
+    </div>
+    <div class="container footer-bottom"><p>© 2026 GoNet Dynamics Technologies. Todos los derechos reservados.</p><nav aria-label="Legal"><a href="https://gosolutions.ch/Home/politica-de-privacidad">Política de privacidad</a><a href="https://gosolutions.ch/Home/terminos-y-condiciones">Términos y condiciones</a><a href="https://gosolutions.ch/Home/cookies">Política de cookies</a></nav></div>
+  </footer></body></html>
