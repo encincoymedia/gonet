@@ -131,7 +131,12 @@ async function renderBody(md, product, slug, imagesUrl) {
   html = html.replace(/<p>\s*(\u0000IMG\d+\u0000[^\u0000]*\u0000[^\u0000]*\u0000)\s*<\/p>/g, '$1');
   html = html.replace(/\u0000IMG(\d+)\u0000([^\u0000]*)\u0000([^\u0000]*)\u0000/g, (_, i, src, alt) => {
     const s = sizes[+i] || {};
-    return `<figure class="sp-figure"><a class="sp-zoom" href="${src}" aria-label="Ampliar imagen: ${alt}"><img src="${src}" alt="${alt}" width="${s.width}" height="${s.height}" loading="lazy" decoding="async"></a></figure>`;
+    const img = `<img src="${src}" alt="${alt}" width="${s.width}" height="${s.height}" loading="lazy" decoding="async">`;
+    // Iconos (< 100 px): a su tamaño, sin zoom. Capturas medianas (< 600 px): a su tamaño, con zoom.
+    // Capturas grandes: a ancho completo del cuerpo, con zoom.
+    if (s.width < 100) return `<figure class="sp-figure sp-figure--icon">${img}</figure>`;
+    const size = s.width < 600 ? ` sp-figure--natural" style="--w:${s.width}px` : '';
+    return `<figure class="sp-figure${size}"><a class="sp-zoom" href="${src}" aria-label="Ampliar imagen: ${alt}">${img}</a></figure>`;
   });
 
   // Avisos: «> [!NOTE]» y «> [!WARNING]».

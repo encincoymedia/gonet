@@ -152,6 +152,10 @@
 .sp-zoom img { display: block; width: 100%; height: auto; transition: transform .35s ease; }
 .sp-zoom:hover img { transform: scale(1.01); }
 .sp-zoom:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+.sp-figure--natural .sp-zoom { display: inline-block; max-width: 100%; vertical-align: top; }
+.sp-figure--natural .sp-zoom img { width: var(--w); max-width: 100%; height: auto; }
+.sp-figure--icon { margin-top: 12px; }
+.sp-figure--icon img { display: block; }
 
 .sp-lightbox { position: fixed; z-index: 200; inset: 0; display: grid; place-items: center; padding: 56px 16px 16px; background: rgba(7, 24, 46, .88); cursor: zoom-out; }
 .sp-lightbox[hidden] { display: none; }

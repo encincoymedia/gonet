@@ -1,0 +1,151 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"> <!-- QUITAR noindex cuando se aprueben los textos del Centro de ayuda --><link rel="icon" href="data:,"><title>Cómo importar servicios desde Excel a GoBuilder | Centro de ayuda GO NET</title><meta name="description" content="Importa tus servicios a GoBuilder con la plantilla de Excel y consulta los valores de estado, IVA y grupo contable de cada campo."><link rel="preload" href="../../../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../../../assets/css/styles.css?v=7"><link rel="stylesheet" href="../../../assets/css/brand.css?v=18"><link rel="stylesheet" href="../../../soporte/assets/soporte.css?v=1"><script src="../../../assets/js/script.js?v=8" defer></script><script src="../../../soporte/assets/soporte.js?v=1" defer></script></head><body class="sp-body sp-body-article"><a class="skip-link" href="#contenido">Saltar al contenido</a><svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+      <symbol id="icon-northeast" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="icon-finance" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2m4 0h2m-8 4h2m4 0h2"/></symbol>
+      <symbol id="icon-project" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 8h.01M15 8h.01M9 12h.01M15 12h.01"/></symbol>
+      <symbol id="icon-folder" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h4l3 3h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M3 10h18"/></symbol>
+      <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M4 3v17h17M8 15l4-5 4 2 5-7"/></symbol>
+      <symbol id="icon-connect" viewBox="0 0 24 24"><rect x="8" y="8" width="8" height="8" rx="2"/><path d="M12 3v5m0 8v5M3 12h5m8 0h5M5 5l3 3m8 8 3 3M19 5l-3 3M8 16l-3 3"/></symbol>
+      <symbol id="icon-mobile" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 5h4m-3 14h2"/></symbol>
+      <symbol id="icon-support" viewBox="0 0 24 24"><path d="M4 14v-3a8 8 0 0 1 16 0v6a4 4 0 0 1-4 4h-3"/><rect x="2" y="10" width="5" height="8" rx="2"/><rect x="17" y="10" width="5" height="8" rx="2"/></symbol>
+      <symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 5v16M3 3l9 2 9-2v16l-9 2-9-2V3Z"/></symbol>
+      <symbol id="icon-play" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 8 6 4-6 4V8Z"/></symbol>
+      <symbol id="icon-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8l10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol>
+      <symbol id="icon-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m3 17 5-5 4 4 4-6 5 7M8 8h.01"/></symbol>
+      <symbol id="sp-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.1 2.1 0 0 0-2.9-.1ZM12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2Z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0m1 7v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></symbol>
+      <symbol id="sp-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+      <symbol id="sp-cart" viewBox="0 0 24 24"><path d="M3 4h2.2l2.3 11h10.3L20 7H6.1"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></symbol>
+      <symbol id="sp-upload" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+      <symbol id="sp-file" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+      <symbol id="sp-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14"/><path d="m5 7-3 7a3 3 0 0 0 6 0L5 7ZM19 7l-3 7a3 3 0 0 0 6 0l-3-7Z"/></symbol>
+      <symbol id="sp-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h12v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2Z"/><path d="M16 14.5h.01"/></symbol>
+      <symbol id="sp-ledger" viewBox="0 0 24 24"><path d="M5 19V5a2 2 0 0 1 2-2h12v14H7a2 2 0 0 0-2 2Zm0 0a2 2 0 0 0 2 2h12"/><path d="M9 7h6M9 11h6"/></symbol>
+      <symbol id="sp-users" viewBox="0 0 24 24"><path d="M16 20v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1"/><circle cx="9" cy="7" r="4"/><path d="M22 20v-1a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+      <symbol id="sp-box" viewBox="0 0 24 24"><path d="m21 8-9-5-9 5v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
+      <symbol id="sp-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+      <symbol id="sp-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+      <symbol id="sp-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+      <symbol id="sp-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+      <symbol id="sp-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+      <symbol id="sp-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="sp-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+      <symbol id="sp-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="sp-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    </defs>
+  </svg><header class="site-header">
+    <div class="container header-inner">
+      <a class="brand brand-official" href="../../../" aria-label="GO NET, inicio"><img src="../../../assets/img/logo_gonet_fondos_blancos.webp" width="898" height="367" alt="GoNet Dynamics Technologies"></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navegacion-principal" hidden><span class="menu-label">Menú</span><span class="menu-lines" aria-hidden="true"></span></button>
+      <nav id="navegacion-principal" class="main-nav" aria-label="Navegación principal">
+        <a class="nav-direct nav-home" href="../../../">Inicio</a>
+        <details class="nav-dropdown">
+          <summary aria-controls="menu-soluciones" aria-expanded="false">Soluciones<svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
+          <div id="menu-soluciones" class="nav-panel"><a class="nav-solution nav-solution-link" href="../../../gobuilder-erp/" aria-label="GoBuilder ERP"><div><p class="nav-kicker">Software empresarial</p><span class="nav-product-link">GoBuilder ERP <span aria-hidden="true">↗</span></span><p>Software de gestión para empresas constructoras.</p></div><ul class="nav-product-features"><li>Presupuestos</li><li>Control de costes</li><li>Gestión de proyectos</li><li>Documentación de obra</li></ul></a></div>
+        </details>
+        <details class="nav-dropdown">
+          <summary aria-controls="menu-servicios" aria-expanded="false">Servicios<svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
+          <div id="menu-servicios" class="nav-panel"><div class="nav-panel-heading"><span>Servicios</span><p>Tecnología que se adapta a tu empresa.</p></div><div class="nav-panel-grid">
+            <a class="nav-feature" href="../../../diseno-web/"><svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg><strong>Diseño web</strong><span>Sitios corporativos y desarrollo web responsive.</span><span class="nav-feature-arrow" aria-hidden="true">↗</span></a>
+            <a class="nav-feature" href="../../../desarrollo-a-medida/"><svg class="icon" aria-hidden="true"><use href="#icon-connect"/></svg><strong>Desarrollo a medida</strong><span>Soluciones adaptadas a tus procesos.</span><span class="nav-feature-arrow" aria-hidden="true">↗</span></a>
+            <a class="nav-feature" href="../../../become-partner/"><svg class="icon" aria-hidden="true"><use href="#icon-support"/></svg><strong>Partners</strong><span>Conoce el programa de colaboración.</span><span class="nav-feature-arrow" aria-hidden="true">↗</span></a>
+          </div></div>
+        </details>
+        <a class="nav-direct" href="../../" aria-current="page">Recursos</a>
+        <a class="nav-direct" href="../../../gobuilder-erp/#planes">Precios</a>
+        <a class="nav-direct corporate-contact-link" href="../../../contacto/">Contacto</a>
+        <a class="button button-small button-dark header-cta" href="../../../contacto/">Hablar con nosotros <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+      </nav>
+    </div>
+  </header><main id="contenido" class="sp-main" tabindex="-1">
+
+<div class="container sp-article-layout">
+  <nav class="sp-breadcrumb" aria-label="Ruta de navegación"><ol><li><a href="../../">Centro de ayuda</a></li><li><a href="../">GoBuilder ERP</a></li><li><span aria-current="page">Importación</span></li></ol></nav>
+  <aside class="sp-aside" aria-label="Artículos de Importación">
+    <details class="sp-aside-mobile">
+      <summary><svg class="icon" aria-hidden="true"><use href="#sp-list"/></svg><span>En esta sección <small>Importación · 5 artículos</small></span><svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
+      <ul class="sp-aside-list"><li><a href="../importar-contactos/">Cómo importar contactos desde Excel</a></li><li><a href="../importar-productos/">Cómo importar productos desde Excel</a></li><li><a href="./" aria-current="page">Cómo importar servicios desde Excel</a></li><li><a href="../importar-facturas-venta/">Cómo importar facturas de venta desde Excel</a></li><li><a href="../importar-facturas-compra/">Cómo importar facturas de compra desde Excel</a></li></ul>
+    </details>
+    <nav class="sp-aside-desktop" aria-label="Importación">
+      <p class="sp-aside-title"><svg class="icon" aria-hidden="true"><use href="#sp-upload"/></svg>Importación</p>
+      <ul class="sp-aside-list"><li><a href="../importar-contactos/">Cómo importar contactos desde Excel</a></li><li><a href="../importar-productos/">Cómo importar productos desde Excel</a></li><li><a href="./" aria-current="page">Cómo importar servicios desde Excel</a></li><li><a href="../importar-facturas-venta/">Cómo importar facturas de venta desde Excel</a></li><li><a href="../importar-facturas-compra/">Cómo importar facturas de compra desde Excel</a></li></ul>
+      <a class="sp-aside-back" href="../"><svg class="icon" aria-hidden="true"><use href="#sp-chevron-left"/></svg>Todas las guías de GoBuilder ERP</a>
+    </nav>
+  </aside>
+  <article class="sp-article">
+    <header class="sp-article-header">
+      <p class="eyebrow">Importación</p>
+      <h1>Cómo importar servicios desde Excel</h1>
+    </header>
+    <div class="sp-prose">
+<p><strong>Si vienes de otro sistema, seguramente quieras traer tus servicios a GoBuilder.</strong> Puedes hacerlo por tu cuenta subiendo una plantilla de Excel muy sencilla.</p>
+<h4 id="acceso">Acceso</h4>
+<p>Para llegar, ve a:</p>
+<p><strong>Ventas → Servicios</strong></p>
+<ol>
+<li>En la parte superior de la pantalla, haz clic en <strong>Ventas</strong>.</li>
+<li>En el menú desplegable, elige <strong>Servicios</strong>.</li>
+<li>En el listado, haz clic en <strong>Acciones &gt; Importar datos</strong>.</li>
+</ol>
+<figure class="sp-figure sp-figure--natural" style="--w:262px"><a class="sp-zoom" href="../../assets/img/gobuilder/importar-servicios/01.webp" aria-label="Ampliar imagen: Menú Acciones del listado de servicios con la opción Importar datos"><img src="../../assets/img/gobuilder/importar-servicios/01.webp" alt="Menú Acciones del listado de servicios con la opción Importar datos" width="262" height="190" loading="lazy" decoding="async"></a></figure>
+<p>Se abrirá la pantalla de importación. Después, sigue estos pasos:</p>
+<ol>
+<li>Haz clic en <strong>Descargar plantilla</strong> para obtener el archivo Excel que tendrás que completar.</li>
+<li><strong>Completa la plantilla</strong> con los datos de tus servicios.</li>
+<li><strong>Guarda el archivo Excel y ciérralo.</strong></li>
+<li><strong>Vuelve a la pantalla de importación</strong> y arrastra el Excel ya completado a la zona de subida de archivos.</li>
+<li>Haz clic en <strong>Importar</strong> para que empiece la carga de los datos.</li>
+</ol>
+<h3 id="campos-relevantes-de-la-plantilla">Campos relevantes de la plantilla</h3>
+<aside class="sp-callout sp-callout--note" role="note" aria-label="Nota"><svg class="icon sp-callout-icon" aria-hidden="true"><use href="#sp-info"/></svg><div><p><strong>Solo es obligatorio un campo: Nombre.</strong><br>
+Si dejas vacíos otros campos importantes para el sistema, como el código, el IVA o el grupo contable, se rellenarán con sus valores por defecto.</p>
+</div></aside>
+
+<ol>
+<li><strong>Código:</strong> el código del servicio. Si no lo indicas, el sistema le asigna uno automáticamente.</li>
+<li><strong>Nombre:</strong> el nombre o la descripción del servicio.</li>
+<li><strong>Estado:</strong> escribe <strong>0</strong> si el servicio está activo o <strong>1</strong> si está inactivo.</li>
+<li><strong>IVA:</strong> el IVA que lleva el servicio. Puedes usar estos valores:<ul>
+<li><strong>G</strong> =&gt; IVA general 21%.</li>
+<li><strong>R</strong> =&gt; IVA reducido 10%.</li>
+<li><strong>SR</strong> =&gt; IVA superreducido 4%.</li>
+<li><strong>E</strong> =&gt; Exento de IVA.</li>
+<li><strong>SUPLIDO</strong> =&gt; Para los servicios que son suplidos.</li>
+</ul>
+</li>
+<li><strong>Grupo contable:</strong> el grupo contable del servicio, que puede ser <strong>Mercadería</strong> o <strong>Servicios</strong>.
+En los servicios, el grupo predeterminado es <strong>Servicios</strong>.</li>
+</ol>
+<p>Si la plantilla no indica el IVA, el sistema aplicará el IVA general.</p>
+<p>Los porcentajes de IVA de este ejemplo son los de España. Si la dirección fiscal de tu empresa está en otro país, se usarán los porcentajes de ese país.</p>
+
+    </div>
+    <section class="sp-related" aria-labelledby="sp-related-title"><h2 id="sp-related-title">Artículos relacionados</h2><ul><li><a href="../importar-facturas-venta/"><svg class="icon" aria-hidden="true"><use href="#icon-book"/></svg><span>Cómo importar facturas de venta desde Excel</span></a></li><li><a href="../importar-facturas-compra/"><svg class="icon" aria-hidden="true"><use href="#icon-book"/></svg><span>Cómo importar facturas de compra desde Excel</span></a></li><li><a href="../importar-contactos/"><svg class="icon" aria-hidden="true"><use href="#icon-book"/></svg><span>Cómo importar contactos desde Excel</span></a></li></ul></section>
+    <nav class="sp-pager" aria-label="Artículo anterior y siguiente">
+      <a class="sp-pager-prev" href="../importar-productos/" rel="prev"><span><svg class="icon" aria-hidden="true"><use href="#sp-chevron-left"/></svg>Anterior</span><strong>Cómo importar productos desde Excel</strong></a>
+      <a class="sp-pager-next" href="../importar-facturas-venta/" rel="next"><span>Siguiente<svg class="icon" aria-hidden="true"><use href="#sp-chevron-right"/></svg></span><strong>Cómo importar facturas de venta desde Excel</strong></a>
+    </nav>
+    
+<section class="sp-cta" aria-labelledby="sp-cta-title">
+  <div>
+    <h2 id="sp-cta-title">¿No encuentras lo que buscas?</h2>
+    <p>Escríbenos y nuestro equipo te ayudará con tu consulta.</p>
+  </div>
+  <a class="button button-white" href="../../../contacto/">Contactar <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+</section>
+  </article>
+</div>
+<div class="sp-lightbox" data-lightbox hidden>
+  <button class="sp-lightbox-close" type="button" aria-label="Cerrar imagen"><svg class="icon" aria-hidden="true"><use href="#sp-close"/></svg></button>
+  <img alt="">
+</div>
+</main><footer class="site-footer">
+    <div class="container footer-grid corporate-footer-grid">
+      <div class="footer-brand"><a class="brand brand-official" href="../../../" aria-label="GO NET, inicio"><img src="../../../assets/img/logo_gonet_fondos_blancos.webp" width="898" height="367" alt="GoNet Dynamics Technologies" loading="lazy"></a><p class="footer-brand-name">GoNet Dynamics Technologies</p><p>Software empresarial, desarrollo a medida y diseño web para empresas.</p><span class="footer-language" lang="es">Español</span></div>
+      <nav aria-label="Soluciones y funcionalidades"><h2>Soluciones</h2><ul><li><a href="../../../gobuilder-erp/">GoBuilder ERP</a></li></ul><h2 class="footer-subheading">Funcionalidades</h2><ul><li><a href="../../../gestion-financiera/">Gestión financiera</a></li><li><a href="../../../gestion-operativa/">Gestión operativa</a></li><li><a href="../../../gestion-documental/">Gestión documental</a></li></ul></nav>
+      <nav aria-label="Servicios"><h2>Servicios</h2><ul><li><a href="../../../diseno-web/">Diseño web</a></li><li><a href="../../../desarrollo-a-medida/">Desarrollo a medida</a></li><li><a href="../../../become-partner/">Partners</a></li><li><a href="../../../contacto/">Contacto</a></li></ul></nav>
+      <nav aria-label="Recursos"><h2>Recursos</h2><ul><li><a href="../../">Centro de ayuda</a></li><li><span class="footer-pending">Videotutoriales · Próximamente</span></li><li><span class="footer-pending">Soporte remoto · Próximamente</span></li></ul></nav>
+    </div>
+    <div class="container footer-bottom"><p>© 2026 GoNet Dynamics Technologies. Todos los derechos reservados.</p><nav aria-label="Legal"><a href="https://gosolutions.ch/Home/politica-de-privacidad">Política de privacidad</a><a href="https://gosolutions.ch/Home/terminos-y-condiciones">Términos y condiciones</a><a href="https://gosolutions.ch/Home/cookies">Política de cookies</a></nav></div>
+  </footer></body></html>
