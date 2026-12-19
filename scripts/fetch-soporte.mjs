@@ -50,11 +50,13 @@ async function fetchArticle(product, slug, entry) {
   const title = decode(titleRaw).replace(/\s*\|\s*[^|]*$/, '').trim();
   // Cuerpo: los <article> interiores de <article class="… doc-article">, hasta el <hr> que precede
   // a «Entradas relacionadas». El cuerpo puede venir partido en varios <article> consecutivos.
-  const outer = html.indexOf('doc-article');
-  const start = html.indexOf('<article>', outer);
-  let end = html.search(/<hr class="my-4"/);
-  if (end < start) end = html.indexOf('</main>', start);
-  if (outer < 0 || start < 0 || end < 0) throw new Error('estructura no reconocida');
+  // A veces no hay <article> interior y el cuerpo va directamente en el exterior.
+  const outerMatch = html.match(/<article\b[^>]*class="[^"]*doc-article[^"]*"[^>]*>/);
+  if (!outerMatch) throw new Error('estructura no reconocida');
+  const start = outerMatch.index + outerMatch[0].length;
+  let end = html.slice(start).search(/<hr class="my-4"/);
+  end = end < 0 ? html.indexOf('</main>', start) : start + end;
+  if (end < 0) throw new Error('estructura no reconocida');
   const body = html.slice(start, end).replace(/<\/?article\b[^>]*>/gi, '').trim();
   if (body.replace(/<[^>]+>/g, '').trim().length < 80) throw new Error('cuerpo vacío o demasiado corto');
 

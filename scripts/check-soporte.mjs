@@ -74,7 +74,15 @@ for (const md of all.filter(f => f.endsWith('.md') && f.includes(`${path.sep}_co
   const orig = decode((await fs.readFile(origFile, 'utf8')).replace(/<h1>[\s\S]*?<\/h1>/, '').replace(/<\/(p|li|h\d|div)>/g, '\n').replace(/<br\s*\/?>/g, '\n').replace(/<[^>]+>/g, ' '));
   const mine = body.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/[*_>#`|-]/g, ' ').replace(/\[!(NOTE|WARNING|TIP)\]/g, '');
   const origSet = new Set(sentences(orig));
-  const same = sentences(mine).filter(s => origSet.has(s));
+  // Excepción: rutas o frases formadas casi solo por nombres de interfaz (texto en negrita), que deben
+  // coincidir con lo que el usuario ve en pantalla. Se informan como aviso, no como problema.
+  const uiWords = new Set([...body.matchAll(/\*\*([^*]+)\*\*/g)].flatMap(m => norm(m[1]).split(' ')));
+  const isUiPath = s => s.split(' ').filter(w => !uiWords.has(w) && !/^(el|la|los|las|de|del|en|y|o|a|→|boton|bloque|menu|icono|desde|haz|clic)$/.test(w)).length <= 2;
+  const same = [];
+  for (const s of sentences(mine).filter(x => origSet.has(x))) {
+    if (isUiPath(s)) console.log(`  · ${data.slug}: ruta de interfaz igual al original (permitido): «${s}»`);
+    else same.push(s);
+  }
   // Secuencias de 8 palabras seguidas compartidas, dentro de un mismo bloque (párrafo, elemento de lista
   // o encabezado), para no contar uniones entre un encabezado y el párrafo siguiente.
   const grams = text => {
