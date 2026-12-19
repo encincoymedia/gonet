@@ -72,8 +72,18 @@ async function fetchArticle(product, slug, entry) {
     await sleep(DELAY_MS);
     const r = await fetch(url, { headers: { 'User-Agent': UA } });
     if (!r.ok) { images.push({ n, url, error: `HTTP ${r.status}` }); continue; }
-    const buf = Buffer.from(await r.arrayBuffer());
-    const ext = (path.extname(new URL(url).pathname) || '.webp').toLowerCase();
+    let buf = Buffer.from(await r.arrayBuffer());
+    let ext = (path.extname(new URL(url).pathname) || '.webp').toLowerCase();
+    // El sitio usa WebP: se convierte cualquier otro formato (PNG, JPEG) a WebP.
+    if (ext !== '.webp') {
+      try {
+        const { default: sharp } = await import('sharp');
+        buf = await sharp(buf).webp({ quality: 86 }).toBuffer();
+        ext = '.webp';
+      } catch (err) {
+        console.warn(`  ! ${slug} imagen ${n}: no se pudo convertir a WebP (${err.message}); se guarda en su formato original`);
+      }
+    }
     const file = `${String(n).padStart(2, '0')}${ext}`;
     const dir = path.join(ROOT, 'soporte/assets/img', product, slug);
     await fs.mkdir(dir, { recursive: true });
