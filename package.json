@@ -1,0 +1,13 @@
+{
+  "name": "gonet-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "soporte:fetch": "node scripts/fetch-soporte.mjs",
+    "soporte:build": "node scripts/build-soporte.mjs",
+    "soporte:check": "node scripts/check-soporte.mjs"
+  },
+  "devDependencies": {
+    "marked": "^14.1.4"
+  }
+}
