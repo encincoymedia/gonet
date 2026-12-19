@@ -35,15 +35,15 @@ En cuanto se valide el certificado, GoBuilder podrá usarlo para firmar los regi
 
 #### 2. Configurar mediante acuerdo de representación
 
-La segunda opción es firmar con nosotros un **acuerdo de representación**.
+La segunda opción es firmar un **acuerdo de representación**.
 
 Con este acuerdo, GoBuilder puede enviar los registros de facturación en nombre de tu empresa.
 
-Podemos hacerlo porque somos **colaboradores sociales de la AEAT** gracias a un acuerdo de colaboración.
+Esto es posible porque el proveedor del sistema es **colaborador social de la AEAT** mediante un acuerdo de colaboración.
 
 Si eliges esta vía para activar VeriFactu, descarga el PDF del acuerdo desde la pantalla de configuración, complétalo con los datos que se piden y fírmalo digitalmente.
 
-Cuando revisemos y validemos el acuerdo, el sistema dejará VeriFactu habilitado.
+Cuando el acuerdo se haya revisado y validado, el sistema dejará VeriFactu habilitado.
 
 ### Activación en el sistema
 
@@ -87,6 +87,6 @@ Funciona como un histórico de control: te permite ver qué acciones se han hech
 
 La pestaña **Declaración responsable** contiene la certificación del sistema según la normativa VeriFactu.
 
-Con esta declaración certificamos que el sistema está adaptado a los requisitos de la normativa VeriFactu y los cumple, de acuerdo con el **Real Decreto 1007/2023**.
+Esta declaración certifica que el sistema está adaptado a los requisitos de la normativa VeriFactu y los cumple, de acuerdo con el **Real Decreto 1007/2023**.
 
 La declaración acredita que GoBuilder está preparado para funcionar con los requisitos técnicos que se exigen a los sistemas informáticos de facturación.
